@@ -58,8 +58,8 @@ Everything that must not be lost lives in `brains`. Existing atlas folders stay 
 
 UI plugins:
 - **Bases** — already enabled (core).
-- **Notebook Navigator** — install next.
-- **Templater** — install next.
+- **Notebook Navigator 3.6.2** — installed and enabled.
+- **Templater 2.27.0** — installed and enabled; template folder set to `60 Templates`.
 - Optional later, only when needed: Media Extended + SourceLayer Import (video study), Excalidraw, K-plex, Waypoint, Folder Notes. Atlas VTT belongs on the fun shelf, not in core.
 
 ### Layer 2 — Capture
@@ -154,18 +154,18 @@ Clip, OpenNotes, NX18, AppContainer, Octotree, AllChat, Turnitout Humanizer, Hyp
 - `60 Templates/Capture.md` and `60 Templates/Brief.md` created.
 - `.gitignore` added for `.DS_Store`, `.trash/`, `.smart-env/`, workspace files, logs.
 - Local git repo initialized; first commit `475e409`.
-- Bases core plugin already enabled; Study Atlas City plugin already installed.
+- Bases core plugin already enabled. Notebook Navigator 3.6.2 and Templater 2.27.0 installed and enabled. Study Atlas City data is present, but its custom plugin has no manifest/main.js in the active vault and is not loaded.
 - `git`, `uv`, `tmux`, `ssh` available; current SSH aliases found: `peabrain`, `pibrain`, `prebrain`.
 - Raw compute access roster saved locally (outside vault) at `~/.config/neo/compute-access.local.md`.
 
 ## What is next
 
 1. **GitHub backup**: public repo `Misiere/brains` created and pushed (you authorized public). Contains study notes/assets only; the local-only access roster is not included.
-2. Install **Notebook Navigator** and **Templater** in Obsidian.
-3. Build the Notion cockpit: Now + Tasks, optional graph view.
-4. Install **Handy** for quick voice; **Buzz** later for long audio.
-5. Add **MarkItDown** and test on one PDF; test one NotebookLM pack.
-6. Configure compute profiles and run one harmless burst job.
+2. Build the Notion cockpit: Now + Tasks, optional graph view.
+3. Install **Handy** for quick voice; **Buzz** later for long audio.
+4. Add **MarkItDown** and test on one PDF; test one NotebookLM pack.
+5. Configure compute profiles and run one harmless burst job.
+6. Optional: reconstruct the Study Atlas City plugin manifest if you want its City view back.
 
 See `02 - Setup Queue.md` for the exact order and commands.
 

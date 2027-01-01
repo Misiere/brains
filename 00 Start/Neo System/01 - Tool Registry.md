@@ -16,11 +16,11 @@ This is the exhaustive inventory. It is generated from `registry.json`; edit tha
 
 | Status | Count |
 |---|---:|
-| done | 9 |
-| next | 4 |
+| done | 10 |
+| next | 2 |
 | planned | 13 |
 | burst | 9 |
-| bench | 15 |
+| bench | 16 |
 | separate | 9 |
 | skip | 9 |
 | reference | 7 |
@@ -40,10 +40,10 @@ This is the exhaustive inventory. It is generated from `registry.json`; edit tha
 | ID | Tool | Status | One job | Where output goes / boundary | Setup note |
 |---|---|---|---|---|---|
 | `obsidian` | [Obsidian + Study Atlas vault](https://obsidian.md) | `done` | Knowledge engine: notes, atlas, graph, Canvas, study loop; single source of truth. | brains in iCloud; all canonical notes live here. | Installed. Active vault at ~/Library/Mobile Documents/com~apple~CloudDocs/brains. Added 05 Inbox, 35 Briefs, templates, .gitignore, git. |
-| `study-atlas-city` | Study Atlas City plugin | `done` | Existing interactive City map / preserved 3D City for the study atlas. | Vault plugin and 90 Assets/Study Atlas. | Already installed in .obsidian/plugins/study-atlas-city. |
+| `study-atlas-city` | Study Atlas City plugin (data + old code) | `bench` | Existing interactive City map / preserved 3D City for the study atlas. | Vault data at .obsidian/plugins/study-atlas-city/atlas-data.json. | Data is present in the active vault. The custom plugin has no manifest/main.js there; old main.js/atlas-map.js sit in brains 2 without a manifest and are not loaded. |
 | `bases` | Bases (Obsidian core) | `done` | Database-style views and dashboards from note properties inside Obsidian. | Vault views; reads note frontmatter. | Already enabled in .obsidian/core-plugins.json (`bases`: true). No install needed. |
-| `notebook-navigator` | Notebook Navigator | `next` | Navigation/home: file browsing, tags, daily notes, customizations. | Obsidian UI only. | Community plugins → Browse → search “Notebook Navigator” → Install → Enable. |
-| `templater` | Templater | `next` | Powerful template insertion/automation for Capture and Brief notes. | 60 Templates/Capture.md and Brief.md; notes created in 05 Inbox / 35 Briefs. | Community plugins → Browse → search “Templater” → Install → Enable. Set template folder to 60 Templates. |
+| `notebook-navigator` | [Notebook Navigator](https://github.com/johansan/notebook-navigator) | `done` | Navigation/home: file browsing, tags, daily notes, customizations. | Obsidian UI only. | Installed 3.6.2 in .obsidian/plugins/notebook-navigator; enabled in community-plugins.json. |
+| `templater` | [Templater](https://github.com/SilentVoid13/Templater) | `done` | Powerful template insertion/automation for Capture and Brief notes. | 60 Templates/Capture.md and Brief.md; notes created in 05 Inbox / 35 Briefs. | Installed 2.27.0 in .obsidian/plugins/templater-obsidian; enabled; .obsidian/templates.json points to 60 Templates. |
 | `media-extended` | Media Extended | `planned` | Play video inside Obsidian and drop timestamp links into notes. | Notes in 30 Concepts / 35 Briefs with timestamped source links. | Install only if you study from video. Community plugin. |
 | `sourcelayer-import` | [SourceLayer Import](https://community.obsidian.md/plugins/sourcelayer-import) | `planned` | Import a map of a YouTube video’s key ideas, each linked to its timestamp. | Draft notes in 35 Briefs; verify against the video before promoting. | Install only if studying from video; community plugin by the Media Extended commenter. |
 | `excalidraw` | Excalidraw | `planned` | Hand-drawn diagrams and visual notes inside Obsidian. | Drawings embedded in notes or 40 Maps. | Install later if Canvas/drawing is not enough. |

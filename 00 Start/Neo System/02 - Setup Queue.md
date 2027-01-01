@@ -36,19 +36,18 @@ What is pushed: the vault’s notes, `.obsidian` settings/plugins (workspace sta
 ## Phase 1 — Make Obsidian feel like an OS
 
 - [x] Bases core plugin enabled
-- [x] Study Atlas City plugin installed
-- [ ] Install **Notebook Navigator** (community plugin)
-- [ ] Install **Templater** (community plugin) and set template folder to `60 Templates`
+- [x] **Notebook Navigator 3.6.2** installed and enabled
+- [x] **Templater 2.27.0** installed and enabled; template folder set to `60 Templates`
+- [~] Study Atlas City: data file exists; custom plugin has no manifest/main.js in the active vault, so it is not loaded. Old code is in `brains 2`; reconstruct manifest if you want it back.
 - [~] Later, only if needed: Media Extended + SourceLayer Import, Excalidraw, K-plex, Waypoint, Folder Notes
 - [~] Atlas VTT only if you run tabletop games
 
-### UI steps
+### What was installed
 
-1. Open Obsidian → `Settings` → `Community plugins` → `Browse`.
-2. Search `Notebook Navigator` → Install → Enable.
-3. Search `Templater` → Install → Enable.
-4. In Templater settings, set template folder to `60 Templates`.
-5. Restart Obsidian if the sidebar does not refresh.
+- `notebook-navigator` 3.6.2 → `.obsidian/plugins/notebook-navigator/`
+- `templater-obsidian` 2.27.0 → `.obsidian/plugins/templater-obsidian/`
+- Both enabled in `.obsidian/community-plugins.json`.
+- `.obsidian/templates.json` points to `60 Templates`.
 
 **Gate:** you can open the vault, use Notebook Navigator to browse, and insert `Capture` or `Brief` into a note from `60 Templates`.
 
@@ -184,7 +183,7 @@ Keep separate lanes separate: DeepMuse (music), PhotoCraft (images), OpenCut (vi
 
 - Vault size: ~404 KB; 69 tracked files at first commit; no large binaries.
 - Obsidian core plugins already on: graph, backlink, canvas, templates, daily notes, bases, webviewer, etc.
-- Community plugin installed: Study Atlas City only.
+- Community plugins installed and enabled: Notebook Navigator 3.6.2, Templater 2.27.0. Study Atlas City data exists but the custom plugin is not loaded (no manifest/main.js in the active vault).
 - Installed apps found: Obsidian, Notion, Zotero.
 - Tools found: git, uv, python3, conda, tmux, ssh, node, npm, brew, ollama CLI.
 - Not installed: Docker app, Handy, Buzz, oMLX, LumaRing.

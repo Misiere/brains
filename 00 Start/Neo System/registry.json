@@ -74,14 +74,14 @@
   {
     "layer": "1-canon",
     "id": "study-atlas-city",
-    "name": "Study Atlas City plugin",
+    "name": "Study Atlas City plugin (data + old code)",
     "url": "local",
     "kind": "plugin",
-    "status": "done",
+    "status": "bench",
     "role": "Existing interactive City map / preserved 3D City for the study atlas.",
-    "route": "Vault plugin and 90 Assets/Study Atlas.",
-    "setup": "Already installed in .obsidian/plugins/study-atlas-city.",
-    "notes": "Keep it. No change needed."
+    "route": "Vault data at .obsidian/plugins/study-atlas-city/atlas-data.json.",
+    "setup": "Data is present in the active vault. The custom plugin has no manifest/main.js there; old main.js/atlas-map.js sit in brains 2 without a manifest and are not loaded.",
+    "notes": "Reconstruct a manifest and copy the old code back if you want the City view; optional."
   },
   {
     "layer": "1-canon",
@@ -99,25 +99,25 @@
     "layer": "1-canon",
     "id": "notebook-navigator",
     "name": "Notebook Navigator",
-    "url": "obsidian://settings/plugins",
+    "url": "https://github.com/johansan/notebook-navigator",
     "kind": "plugin",
-    "status": "next",
+    "status": "done",
     "role": "Navigation/home: file browsing, tags, daily notes, customizations.",
     "route": "Obsidian UI only.",
-    "setup": "Community plugins → Browse → search “Notebook Navigator” → Install → Enable.",
-    "notes": "Top recommendation in the r/ObsidianMD plugins thread. Read its setup prompts before enabling."
+    "setup": "Installed 3.6.2 in .obsidian/plugins/notebook-navigator; enabled in community-plugins.json.",
+    "notes": "Top recommendation in the r/ObsidianMD plugins thread. Requires Obsidian 1.13+; app is 1.15.1."
   },
   {
     "layer": "1-canon",
     "id": "templater",
     "name": "Templater",
-    "url": "obsidian://settings/plugins",
+    "url": "https://github.com/SilentVoid13/Templater",
     "kind": "plugin",
-    "status": "next",
+    "status": "done",
     "role": "Powerful template insertion/automation for Capture and Brief notes.",
     "route": "60 Templates/Capture.md and Brief.md; notes created in 05 Inbox / 35 Briefs.",
-    "setup": "Community plugins → Browse → search “Templater” → Install → Enable. Set template folder to 60 Templates.",
-    "notes": "Core Templates already enabled; Templater is optional if core insertion feels sufficient. Pick one workflow."
+    "setup": "Installed 2.27.0 in .obsidian/plugins/templater-obsidian; enabled; .obsidian/templates.json points to 60 Templates.",
+    "notes": "Core Templates also enabled; use one insertion workflow to avoid duplicate template menus."
   },
   {
     "layer": "1-canon",
