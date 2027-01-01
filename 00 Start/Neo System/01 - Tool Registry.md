@@ -16,9 +16,9 @@ This is the exhaustive inventory. It is generated from `registry.json`; edit tha
 
 | Status | Count |
 |---|---:|
-| done | 13 |
+| done | 14 |
 | next | 0 |
-| planned | 12 |
+| planned | 11 |
 | burst | 9 |
 | bench | 16 |
 | separate | 9 |
@@ -73,7 +73,7 @@ This is the exhaustive inventory. It is generated from `registry.json`; edit tha
 | ID | Tool | Status | One job | Where output goes / boundary | Setup note |
 |---|---|---|---|---|---|
 | `study-loop` | Study loop (human) | `done` | Retrieve → solve → classify error → correct → schedule another retrieval. | Concept/Error review notes; mastery fields. | Already in 50 Learning Methods/Study loop.md; use one rep per day. |
-| `notebooklm` | [NotebookLM](https://notebooklm.google.com) | `planned` | Source-grounded reading room for a bounded pack: source map, contradictions, recall questions, brief. | Brief → 35 Briefs as draft, with sources; verify before promoting. | No account setup needed if you already use it. Export pack to 90 Assets/exports/notebooklm/<date-topic>/. |
+| `notebooklm` | [NotebookLM](https://notebooklm.google.com) | `done` | Source-grounded reading room for a bounded pack: source map, contradictions, recall questions, brief. | Brief → 35 Briefs as draft, with sources; verify before promoting. | No account setup needed if you already use it. Export pack to 90 Assets/exports/notebooklm/<date-topic>/. |
 | `omlx` | [jundot/omlx](https://github.com/jundot/omlx) | `planned` | LLM inference optimized for Mac; continuous batching, tiered KV cache, menu-bar management. | Local drafts, tags, summaries → 35 Briefs / 05 Inbox; loopback only. | Install Mac app later; choose a small/medium model; keep server on 127.0.0.1. |
 | `mcp` | [MCP (vault + Zotero + Notion)](https://modelcontextprotocol.io) | `planned` | Narrow connector layer for agents to read/search and create drafts. | Vault server: read/search/create in 05 Inbox/35 Briefs; Zotero search; Notion task rows. | Start with three local stdio servers. No SSH MCP, no NotebookLM scraper. |
 | `graphify` | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | `bench` | Claude Code skill that builds a multimodal knowledge graph over a project folder; exports graph.html/Obsidian. | Scoped graphify-out/ in the project folder; never replaces Study Atlas graph. | Use only for a specific corpus; install skill in Claude Code when needed. |

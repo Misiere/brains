@@ -94,9 +94,9 @@ Open `one.md`, check structure, then move the raw extraction to `99 Provenance/`
 
 - [x] Export one NotebookLM pack into `90 Assets/exports/notebooklm/2027-01-01-study-methods/` (7 study-method notes)
 - [x] Add a `manifest.json` with vault paths + sha256 hashes
-- [ ] Generate one brief and one question set
-- [ ] Save only the brief to `35 Briefs` with frontmatter and sources
-- [ ] Verify one claim and promote it to the right concept note
+- [x] Generate one brief and one question set in NotebookLM (`Study Methods — 2027-01-01`)
+- [x] Save only the brief to `35 Briefs` with frontmatter and sources (`2027-01-01 Study Methods Brief.md`)
+- [x] Verify one claim and promote it: five error categories checked against `Study loop.md`; question set saved separately in `50 Learning Methods`
 - [ ] Run three study-loop reps and log one error review
 - [~] Install oMLX later and test one private summary
 

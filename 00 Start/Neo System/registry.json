@@ -293,7 +293,7 @@
     "name": "NotebookLM",
     "url": "https://notebooklm.google.com",
     "kind": "platform",
-    "status": "planned",
+    "status": "done",
     "role": "Source-grounded reading room for a bounded pack: source map, contradictions, recall questions, brief.",
     "route": "Brief → 35 Briefs as draft, with sources; verify before promoting.",
     "setup": "No account setup needed if you already use it. Export pack to 90 Assets/exports/notebooklm/<date-topic>/.",

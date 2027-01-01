@@ -160,14 +160,14 @@ Clip, OpenNotes, NX18, AppContainer, Octotree, AllChat, Turnitout Humanizer, Hyp
 - Notion cockpit built: `Now` page (https://www.notion.so/Now-448442f258d88021b55cf79417b7247b) and `Tasks` database (https://www.notion.so/448442f258d88041acddc609bae724bb) with `Task`, `Status`, `Due`, `Vault link`, `Project`, `Next action`; 3 real tasks added. Optional graph/widgets not built.
 - **Handy 0.10.3** installed and tested; default push-to-talk is `Option+Space`.
 - **MarkItDown 0.1.10** installed via `uv tool install "markitdown[all]"`; one test PDF converted to `~/Documents/NeoStaging/one.md` (held outside the public vault pending privacy review).
-- NotebookLM test pack prepared in `90 Assets/exports/notebooklm/2027-01-01-study-methods/`: 7 study-method notes + `manifest.json` with vault paths and sha256 hashes. No brief generated yet.
+- NotebookLM test pack prepared in `90 Assets/exports/notebooklm/2027-01-01-study-methods/`: 7 study-method notes + `manifest.json` with vault paths and sha256 hashes. NotebookLM notebook `Study Methods — 2027-01-01` created with all 7 sources; brief saved to `35 Briefs/2027-01-01 Study Methods Brief.md`, question set saved to `50 Learning Methods/2027-01-01 Study Methods Retrieval Questions.md`. One claim (five error categories) checked and promoted to `Study loop.md`.
 
 ## What is next
 
 1. **GitHub backup**: public repo `Misiere/brains` created and pushed (you authorized public). Contains study notes/assets only; the local-only access roster is not included.
 2. Notion cockpit built: Now + Tasks (links above). Optional graph view/widgets remain later.
 3. Handy installed and tested; **Buzz** later for long audio.
-4. MarkItDown installed and tested; next: privacy-check the staged extraction, then test one NotebookLM pack.
+4. MarkItDown installed and tested; NotebookLM test loop completed (pack → brief → one verified claim). Next: three study-loop reps and log one error review.
 5. Configure compute profiles and run one harmless burst job.
 6. Optional: reconstruct the Study Atlas City plugin manifest if you want its City view back.
 
