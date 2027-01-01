@@ -12,7 +12,7 @@ Legend: `[x]` done, `[ ]` pending, `[~]` optional/bench.
 - [x] `05 Inbox/` and `35 Briefs/` created
 - [x] `60 Templates/Capture.md` and `60 Templates/Brief.md` created
 - [x] `.gitignore` added
-- [x] Local git repo initialized, first commit `615b972`
+- [x] Local git repo initialized, first commit `475e409`
 - [x] Compute access roster copied to `~/.config/neo/compute-access.local.md` (local only, chmod 600)
 - [x] Public GitHub repo `Misiere/brains` created and pushed (you authorized public visibility)
 - [ ] Restore test from the remote clone on a second location

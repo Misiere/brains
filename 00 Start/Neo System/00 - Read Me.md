@@ -153,7 +153,7 @@ Clip, OpenNotes, NX18, AppContainer, Octotree, AllChat, Turnitout Humanizer, Hyp
 - `05 Inbox/` and `35 Briefs/` created.
 - `60 Templates/Capture.md` and `60 Templates/Brief.md` created.
 - `.gitignore` added for `.DS_Store`, `.trash/`, `.smart-env/`, workspace files, logs.
-- Local git repo initialized; first commit `615b972`.
+- Local git repo initialized; first commit `475e409`.
 - Bases core plugin already enabled; Study Atlas City plugin already installed.
 - `git`, `uv`, `tmux`, `ssh` available; current SSH aliases found: `peabrain`, `pibrain`, `prebrain`.
 - Raw compute access roster saved locally (outside vault) at `~/.config/neo/compute-access.local.md`.
