@@ -105,7 +105,7 @@
     "role": "Navigation/home: file browsing, tags, daily notes, customizations.",
     "route": "Obsidian UI only.",
     "setup": "Installed 3.6.2 in .obsidian/plugins/notebook-navigator; enabled in community-plugins.json.",
-    "notes": "Top recommendation in the r/ObsidianMD plugins thread. Requires Obsidian 1.13+; app is 1.15.1."
+    "notes": "Top recommendation in the r/ObsidianMD plugins thread. Requires Obsidian 1.13+; app updated to 1.16.2 on reopen."
   },
   {
     "layer": "1-canon",

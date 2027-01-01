@@ -183,7 +183,7 @@ Keep separate lanes separate: DeepMuse (music), PhotoCraft (images), OpenCut (vi
 
 - Vault size: ~404 KB; 69 tracked files at first commit; no large binaries.
 - Obsidian core plugins already on: graph, backlink, canvas, templates, daily notes, bases, webviewer, etc.
-- Community plugins installed and enabled: Notebook Navigator 3.6.2, Templater 2.27.0. Study Atlas City data exists but the custom plugin is not loaded (no manifest/main.js in the active vault).
+- Obsidian app updated to 1.16.2 on reopen. Community plugins installed and enabled: Notebook Navigator 3.6.2, Templater 2.27.0. Study Atlas City data exists but the custom plugin is not loaded (no manifest/main.js in the active vault).
 - Installed apps found: Obsidian, Notion, Zotero.
 - Tools found: git, uv, python3, conda, tmux, ssh, node, npm, brew, ollama CLI.
 - Not installed: Docker app, Handy, Buzz, oMLX, LumaRing.

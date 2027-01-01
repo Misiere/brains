@@ -154,7 +154,7 @@ Clip, OpenNotes, NX18, AppContainer, Octotree, AllChat, Turnitout Humanizer, Hyp
 - `60 Templates/Capture.md` and `60 Templates/Brief.md` created.
 - `.gitignore` added for `.DS_Store`, `.trash/`, `.smart-env/`, workspace files, logs.
 - Local git repo initialized; first commit `475e409`.
-- Bases core plugin already enabled. Notebook Navigator 3.6.2 and Templater 2.27.0 installed and enabled. Study Atlas City data is present, but its custom plugin has no manifest/main.js in the active vault and is not loaded.
+- Bases core plugin already enabled. Obsidian updated to 1.16.2 on reopen. Notebook Navigator 3.6.2 and Templater 2.27.0 installed and enabled. Study Atlas City data is present, but its custom plugin has no manifest/main.js in the active vault and is not loaded.
 - `git`, `uv`, `tmux`, `ssh` available; current SSH aliases found: `peabrain`, `pibrain`, `prebrain`.
 - Raw compute access roster saved locally (outside vault) at `~/.config/neo/compute-access.local.md`.
 
