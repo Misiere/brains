@@ -76,10 +76,10 @@ Open `one.md`, check structure, then move the raw extraction to `99 Provenance/`
 
 ## Phase 3 — Build the Notion cockpit
 
-- [ ] Create one **Now** page
-- [ ] Create one **Tasks** database
-- [ ] Fields: `Task` (title), `Status` (select), `Due` (date), `Project` (select), `Vault link` (URL), `Next action` (text)
-- [ ] Add 3–5 current tasks only; don’t migrate everything
+- [x] Create one **Now** page — https://www.notion.so/Now-448442f258d88021b55cf79417b7247b
+- [x] Create one **Tasks** database — https://www.notion.so/448442f258d88041acddc609bae724bb
+- [x] Fields: `Task` (title), `Status` (select), `Due` (date), `Project` (select), `Vault link` (URL), `Next action` (text)
+- [x] Add 3 current tasks only (Handy install, NotebookLM pack, one study-loop rep); don’t migrate everything
 - [ ] Export old Notion note pages to Markdown; archive in `99 Provenance/notion-export/`
 - [ ] Move unique notes into Obsidian; delete duplicate trackers
 - [ ] Choose **Notion or Obsidian** for tasks; not both

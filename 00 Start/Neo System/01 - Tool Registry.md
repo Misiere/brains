@@ -16,8 +16,8 @@ This is the exhaustive inventory. It is generated from `registry.json`; edit tha
 
 | Status | Count |
 |---|---:|
-| done | 10 |
-| next | 2 |
+| done | 11 |
+| next | 1 |
 | planned | 13 |
 | burst | 9 |
 | bench | 16 |
@@ -83,7 +83,7 @@ This is the exhaustive inventory. It is generated from `registry.json`; edit tha
 
 | ID | Tool | Status | One job | Where output goes / boundary | Setup note |
 |---|---|---|---|---|---|
-| `notion` | [Notion cockpit](https://www.notion.so) | `next` | Visual cockpit: Now page, Tasks, synced graph view, widgets, project status. | Notion holds metadata + links; note bodies/PDFs/raw sources stay in Obsidian or canonical storage. | Build one Now page and one Tasks DB. Optional graph custom block mapped to synced metadata. Export old pages once. |
+| `notion` | [Notion cockpit](https://www.notion.so) | `done` | Visual cockpit: Now page, Tasks, synced graph view, widgets, project status. | Notion holds metadata + links; note bodies/PDFs/raw sources stay in Obsidian or canonical storage. | Build one Now page and one Tasks DB. Optional graph custom block mapped to synced metadata. Export old pages once. |
 | `notion-graph-block` | [Notion graph custom block (community pattern)](https://www.reddit.com/r/Notion/comments/1ymrirh/rebuilt_obsidian_graph_inside_notion_all_data/) | `bench` | Custom-block page mapped to a Notion database so graph and data stay in sync. | Derived graph view in Notion; each node opens the vault note. | Custom blocks are beta; author had not released code. Use only if you accept rebuilding it. |
 | `notion-mail-clone` | [Notion Mail-inspired client (WIP)](https://www.reddit.com/r/Notion/comments/1ync289/build_my_own_notion_mail_inspired_mail_client/) | `bench` | Separate local React + Rust Mac mail client with mixed inboxes/IMAP; cross-platform planned. | Not part of the vault. If adopted later, decisions/tasks go to Notion; knowledge to 05 Inbox. | Unreleased work-in-progress; no roadmap. Don’t depend on it. |
 | `notion-photoshop` | [Photoshop inside Notion (custom blocks)](https://www.reddit.com/r/Notion/comments/1ypeasw/i_built_a_working_photoshop_inside_notion/) | `skip` | Novelty custom-block image editor; impressive demo, not a workflow tool. | None; use PhotoCraft if you need image editing. | No install (not released). |

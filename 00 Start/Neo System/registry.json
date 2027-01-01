@@ -353,7 +353,7 @@
     "name": "Notion cockpit",
     "url": "https://www.notion.so",
     "kind": "platform",
-    "status": "next",
+    "status": "done",
     "role": "Visual cockpit: Now page, Tasks, synced graph view, widgets, project status.",
     "route": "Notion holds metadata + links; note bodies/PDFs/raw sources stay in Obsidian or canonical storage.",
     "setup": "Build one Now page and one Tasks DB. Optional graph custom block mapped to synced metadata. Export old pages once.",
