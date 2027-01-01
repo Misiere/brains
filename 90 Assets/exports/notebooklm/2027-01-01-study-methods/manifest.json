@@ -1,0 +1,49 @@
+{
+  "pack": "study-methods",
+  "created": "2027-01-01",
+  "purpose": "Bounded NotebookLM test pack: MCAT study-method reports and the study loop",
+  "sources": [
+    {
+      "name": "1pr4gfg - learning-and-memory-study-principles-524-report.md",
+      "vault_path": "50 Learning Methods/1pr4gfg - learning-and-memory-study-principles-524-report.md",
+      "bytes": 652,
+      "sha256": "6fb3f5c2acd3e80c8192136dd17fbf74f674f6759addc08120a3f40a0356fd6c"
+    },
+    {
+      "name": "1puy1sa - mcat-plateaus-and-language-fluency-524-report.md",
+      "vault_path": "50 Learning Methods/1puy1sa - mcat-plateaus-and-language-fluency-524-report.md",
+      "bytes": 690,
+      "sha256": "1512b90fdccb283df81acf06dc4b69f3c847ce65903c0069a6922bbf15cc5536"
+    },
+    {
+      "name": "1was7pp - 503-diagnostic-to-520-in-10-weeks.md",
+      "vault_path": "50 Learning Methods/1was7pp - 503-diagnostic-to-520-in-10-weeks.md",
+      "bytes": 680,
+      "sha256": "bb1e7196f96d5430affd80fb421e50011fe4c64af10a366505050686f2c1d029"
+    },
+    {
+      "name": "1wz5peo - 510-in-less-than-one-month.md",
+      "vault_path": "50 Learning Methods/1wz5peo - 510-in-less-than-one-month.md",
+      "bytes": 615,
+      "sha256": "ad6f998344503240aea686bcc84069828ba55fa29f08674d10146f16b76dc47f"
+    },
+    {
+      "name": "1yacf43 - dear-crammers.md",
+      "vault_path": "50 Learning Methods/1yacf43 - dear-crammers.md",
+      "bytes": 451,
+      "sha256": "994765c858c42b38b0c79d8f745b1f6beb24bc901fe396172a3f367d9fc9546e"
+    },
+    {
+      "name": "1yd5wk3 - mcat-with-zero-prep-and-zero-stem-background.md",
+      "vault_path": "50 Learning Methods/1yd5wk3 - mcat-with-zero-prep-and-zero-stem-background.md",
+      "bytes": 542,
+      "sha256": "a1bd611079d172e53fab6057e832f8715bc517691848ed130538c0152520f6b9"
+    },
+    {
+      "name": "Study loop.md",
+      "vault_path": "50 Learning Methods/Study loop.md",
+      "bytes": 745,
+      "sha256": "873fca7c2c97f3ba1bc34aa6c0cbb279d4fa1196bf857b5587a0d3f599de4c39"
+    }
+  ]
+}

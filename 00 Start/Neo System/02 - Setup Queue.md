@@ -92,8 +92,8 @@ Open `one.md`, check structure, then move the raw extraction to `99 Provenance/`
 
 ## Phase 4 — One thinking loop
 
-- [ ] Export one NotebookLM pack into `90 Assets/exports/notebooklm/<date-topic>/`
-- [ ] Add a `manifest.json` with vault paths + sha256 hashes
+- [x] Export one NotebookLM pack into `90 Assets/exports/notebooklm/2027-01-01-study-methods/` (7 study-method notes)
+- [x] Add a `manifest.json` with vault paths + sha256 hashes
 - [ ] Generate one brief and one question set
 - [ ] Save only the brief to `35 Briefs` with frontmatter and sources
 - [ ] Verify one claim and promote it to the right concept note

@@ -160,6 +160,7 @@ Clip, OpenNotes, NX18, AppContainer, Octotree, AllChat, Turnitout Humanizer, Hyp
 - Notion cockpit built: `Now` page (https://www.notion.so/Now-448442f258d88021b55cf79417b7247b) and `Tasks` database (https://www.notion.so/448442f258d88041acddc609bae724bb) with `Task`, `Status`, `Due`, `Vault link`, `Project`, `Next action`; 3 real tasks added. Optional graph/widgets not built.
 - **Handy 0.10.3** installed and tested; default push-to-talk is `Option+Space`.
 - **MarkItDown 0.1.10** installed via `uv tool install "markitdown[all]"`; one test PDF converted to `~/Documents/NeoStaging/one.md` (held outside the public vault pending privacy review).
+- NotebookLM test pack prepared in `90 Assets/exports/notebooklm/2027-01-01-study-methods/`: 7 study-method notes + `manifest.json` with vault paths and sha256 hashes. No brief generated yet.
 
 ## What is next
 
