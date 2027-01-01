@@ -55,10 +55,10 @@ What is pushed: the vault’s notes, `.obsidian` settings/plugins (workspace sta
 
 ## Phase 2 — Capture and ingest one item end to end
 
-- [ ] Install **Handy** from its GitHub release; grant microphone/accessibility; test one 20-second dictation
+- [x] Install **Handy** 0.10.3; grant microphone/accessibility; test one 20-second dictation
 - [ ] Install **Buzz** later for a long lecture/meeting; test one short audio file
-- [ ] Install **MarkItDown** and convert one ordinary PDF to Markdown
-- [ ] Drop the raw output into `99 Provenance` and write one distilled note
+- [x] Install **MarkItDown** 0.1.10 and convert one ordinary PDF to Markdown
+- [ ] Drop the raw output into `99 Provenance` and write one distilled note (staged in `~/Documents/NeoStaging/one.md`; hold until public-repo privacy check)
 
 ### MarkItDown test
 

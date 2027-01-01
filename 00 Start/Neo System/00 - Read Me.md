@@ -158,13 +158,15 @@ Clip, OpenNotes, NX18, AppContainer, Octotree, AllChat, Turnitout Humanizer, Hyp
 - `git`, `uv`, `tmux`, `ssh` available; current SSH aliases found: `peabrain`, `pibrain`, `prebrain`.
 - Raw compute access roster saved locally (outside vault) at `~/.config/neo/compute-access.local.md`.
 - Notion cockpit built: `Now` page (https://www.notion.so/Now-448442f258d88021b55cf79417b7247b) and `Tasks` database (https://www.notion.so/448442f258d88041acddc609bae724bb) with `Task`, `Status`, `Due`, `Vault link`, `Project`, `Next action`; 3 real tasks added. Optional graph/widgets not built.
+- **Handy 0.10.3** installed and tested; default push-to-talk is `Option+Space`.
+- **MarkItDown 0.1.10** installed via `uv tool install "markitdown[all]"`; one test PDF converted to `~/Documents/NeoStaging/one.md` (held outside the public vault pending privacy review).
 
 ## What is next
 
 1. **GitHub backup**: public repo `Misiere/brains` created and pushed (you authorized public). Contains study notes/assets only; the local-only access roster is not included.
 2. Notion cockpit built: Now + Tasks (links above). Optional graph view/widgets remain later.
-3. Install **Handy** for quick voice; **Buzz** later for long audio.
-4. Add **MarkItDown** and test on one PDF; test one NotebookLM pack.
+3. Handy installed and tested; **Buzz** later for long audio.
+4. MarkItDown installed and tested; next: privacy-check the staged extraction, then test one NotebookLM pack.
 5. Configure compute profiles and run one harmless burst job.
 6. Optional: reconstruct the Study Atlas City plugin manifest if you want its City view back.
 

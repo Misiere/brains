@@ -16,9 +16,9 @@ This is the exhaustive inventory. It is generated from `registry.json`; edit tha
 
 | Status | Count |
 |---|---:|
-| done | 11 |
-| next | 1 |
-| planned | 13 |
+| done | 13 |
+| next | 0 |
+| planned | 12 |
 | burst | 9 |
 | bench | 16 |
 | separate | 9 |
@@ -56,7 +56,7 @@ This is the exhaustive inventory. It is generated from `registry.json`; edit tha
 
 | ID | Tool | Status | One job | Where output goes / boundary | Setup note |
 |---|---|---|---|---|---|
-| `handy` | [cjpais/Handy](https://github.com/cjpais/Handy) | `next` | Free, open-source, offline speech-to-text; press a shortcut and dictate into any text field. | Transcript → 05 Inbox. | Download macOS release from GitHub; grant microphone/accessibility permissions; pick model. |
+| `handy` | [cjpais/Handy](https://github.com/cjpais/Handy) | `done` | Free, open-source, offline speech-to-text; press a shortcut and dictate into any text field. | Transcript → 05 Inbox. | Download macOS release from GitHub; grant microphone/accessibility permissions; pick model. |
 | `buzz` | [chidiwilliams/buzz](https://github.com/chidiwilliams/buzz) | `planned` | Offline transcription/translation of audio, video, YouTube links; speaker ID; live transcription. | Transcript → 05 Inbox, raw audio/file reference → 99 Provenance. | Install Mac app later. Apple Silicon supported; large models need disk/RAM. |
 | `obsidian-116` | [Obsidian 1.16 release](https://www.reddit.com/r/ObsidianMD/comments/1yrcm89/obsidian_116_native_ios_and_android_interface/) | `reference` | Native mobile UI, Markdown Gamepad, drawing, scanning, Quick Capture, Voice Capture. | Mostly mobile capture; on MacBook use desktop features only. | Update Obsidian when convenient; no extra config. |
 
@@ -64,7 +64,7 @@ This is the exhaustive inventory. It is generated from `registry.json`; edit tha
 
 | ID | Tool | Status | One job | Where output goes / boundary | Setup note |
 |---|---|---|---|---|---|
-| `markitdown` | [microsoft/markitdown](https://github.com/microsoft/markitdown) | `planned` | Lightweight converter for PDFs, Office docs, slides, web pages into Markdown for LLMs. | Extraction → 99 Provenance; distilled note → 10/20/30. | Install in a uv tool env (`uv tool install markitdown` or project env); test on one PDF. |
+| `markitdown` | [microsoft/markitdown](https://github.com/microsoft/markitdown) | `done` | Lightweight converter for PDFs, Office docs, slides, web pages into Markdown for LLMs. | Extraction → 99 Provenance; distilled note → 10/20/30. | Install in a uv tool env (`uv tool install markitdown` or project env); test on one PDF. |
 | `mineru` | [opendatalab/MinerU](https://github.com/opendatalab/MinerU) | `burst` | Heavy PDF/OFD/Office/EPUB OCR and extraction to Markdown/JSON; tables, formulas, figures, page/block citations. | Remote result + manifest → 90 Assets / 99 Provenance; distilled note in atlas. | Install on the remote environment; run via burst profile. Not the first local install. |
 | `zotero` | [Zotero](https://www.zotero.org) | `done` | Citations, PDF library, BibTeX keys. | PDFs stay in Zotero; notes link by citation key; don’t duplicate the library. | Installed. Optional: Zotero Integration/Obsidian citation plugin and Better BibTeX later. |
 
