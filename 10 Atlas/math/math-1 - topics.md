@@ -1,0 +1,131 @@
+---
+type: atlas-section
+source: study.html#math-1
+subject: math
+tags:
+- atlas/subject/math
+---
+
+# Topics
+
+- Multivariable Calculus Systems
+- 3D Coordinate Spaces
+- Vector Mechanics & Coordinate Realities
+- Dot Product Projection & Inner Product Calculations
+- Cross Product Orthogonality & Torque Vectoring
+- Equations of Lines in Multi-Dimensional Space
+- Planes & Normal Vectors
+- Quadratic Functions & Elliptic Surfaces
+- Lumped Systems Analysis
+- Vector-Valued Functions & Particle Kinematics
+- Matrices, Linear Operators, & Transform Matrices
+- Arc Length & Curvature Computations
+- Functions of Several Independent Variables
+- Limits, Continuity, & Multi-Variable Derivatives
+- Cartan Formula
+- Partial Derivatives & Local Change Rates
+- Tangent Planes & Linear Approximations
+- Multivariate Chain Rule Applications
+- Directional Derivatives & The Gradient Vector Field
+- Maximum and Minimum Values (Optimization Theory)
+- Lagrange Multipliers (Constrained Optimization)
+- Double Integrals (Polar and Default Coordinate Planes)
+- Triple Integrals in Extended Volumes
+- Cylindrical Coordinates (Axially Symmetric Volumes)
+- Spherical Coordinates (Radially Symmetric Volumes)
+- Vector Fields, Flow Lines, & Force Gradients
+- Line Integrals across Scalar and Vector Curves
+- Green’s Theorem (Planar Curl and Circulation Loops)
+- Curl (Local Rotational Vorticity)
+- Divergence (Local Volumetric Flux Expansion)
+- Parametric Surfaces & Grid Coordinates
+- Flux Integrals Across Complex Enclosures
+- Stokes’ Theorem (Boundary Circulation to Surface Integrals)
+- Divergence Theorem (Closed Bound Surface Flux to Volumetric Expansion)
+- Surface Integrals of Scalar and Vector Fields
+- Conservative Vector Fields & Path Independence
+- Taylor Series Expansion of Sine and Tracing Functions
+- Ratio Test for Infinite Series Convergence
+- Radius & Interval of Convergence
+- P-Series Convergence Behavior
+- Geometric Series Convergence and Ratios
+- Integral Test for Monotonic Series
+- Alternating Series Estimation Theorem
+- Arc Length Reparameterization for Normalization
+- Dimensionality Reduction Protocols
+- Dimensional Analysis Verification
+- Prime Number Distributions & Cryptographic Steps
+- Bode Plots (Frequency Response Mechanics)
+- Root Locus Control Profiles
+- Control System Stability Networks
+- Nonlinear Dynamic Differential Equations
+- Systems of Multi-Variable Equations
+- Systems of Ordinary Differential Equations (ODEs)
+- Hamiltonian Mechanics & Energy Conservation Fields
+- Metric Spaces & Topological Spaces Theory
+- Kissing Numbers in High-Dimensional Geometry
+- Linear Dynamical Feedback Systems
+- Quaternions & Four-Dimensional Spatial Rotations
+- Eigenvectors & Principal Matrix Axes
+
+## Individual items
+
+- [[20 Atlas Items/math/math-1-001 - multivariable-calculus-systems|math-1-001]]
+- [[20 Atlas Items/math/math-1-002 - 3d-coordinate-spaces|math-1-002]]
+- [[20 Atlas Items/math/math-1-003 - vector-mechanics-coordinate-realities|math-1-003]]
+- [[20 Atlas Items/math/math-1-004 - dot-product-projection-inner-product-calculations|math-1-004]]
+- [[20 Atlas Items/math/math-1-005 - cross-product-orthogonality-torque-vectoring|math-1-005]]
+- [[20 Atlas Items/math/math-1-006 - equations-of-lines-in-multi-dimensional-space|math-1-006]]
+- [[20 Atlas Items/math/math-1-007 - planes-normal-vectors|math-1-007]]
+- [[20 Atlas Items/math/math-1-008 - quadratic-functions-elliptic-surfaces|math-1-008]]
+- [[20 Atlas Items/math/math-1-009 - lumped-systems-analysis|math-1-009]]
+- [[20 Atlas Items/math/math-1-010 - vector-valued-functions-particle-kinematics|math-1-010]]
+- [[20 Atlas Items/math/math-1-011 - matrices-linear-operators-transform-matrices|math-1-011]]
+- [[20 Atlas Items/math/math-1-012 - arc-length-curvature-computations|math-1-012]]
+- [[20 Atlas Items/math/math-1-013 - functions-of-several-independent-variables|math-1-013]]
+- [[20 Atlas Items/math/math-1-014 - limits-continuity-multi-variable-derivatives|math-1-014]]
+- [[20 Atlas Items/math/math-1-015 - cartan-formula|math-1-015]]
+- [[20 Atlas Items/math/math-1-016 - partial-derivatives-local-change-rates|math-1-016]]
+- [[20 Atlas Items/math/math-1-017 - tangent-planes-linear-approximations|math-1-017]]
+- [[20 Atlas Items/math/math-1-018 - multivariate-chain-rule-applications|math-1-018]]
+- [[20 Atlas Items/math/math-1-019 - directional-derivatives-the-gradient-vector-field|math-1-019]]
+- [[20 Atlas Items/math/math-1-020 - maximum-and-minimum-values-optimization-theory|math-1-020]]
+- [[20 Atlas Items/math/math-1-021 - lagrange-multipliers-constrained-optimization|math-1-021]]
+- [[20 Atlas Items/math/math-1-022 - double-integrals-polar-and-default-coordinate-planes|math-1-022]]
+- [[20 Atlas Items/math/math-1-023 - triple-integrals-in-extended-volumes|math-1-023]]
+- [[20 Atlas Items/math/math-1-024 - cylindrical-coordinates-axially-symmetric-volumes|math-1-024]]
+- [[20 Atlas Items/math/math-1-025 - spherical-coordinates-radially-symmetric-volumes|math-1-025]]
+- [[20 Atlas Items/math/math-1-026 - vector-fields-flow-lines-force-gradients|math-1-026]]
+- [[20 Atlas Items/math/math-1-027 - line-integrals-across-scalar-and-vector-curves|math-1-027]]
+- [[20 Atlas Items/math/math-1-028 - greens-theorem-planar-curl-and-circulation-loops|math-1-028]]
+- [[20 Atlas Items/math/math-1-029 - curl-local-rotational-vorticity|math-1-029]]
+- [[20 Atlas Items/math/math-1-030 - divergence-local-volumetric-flux-expansion|math-1-030]]
+- [[20 Atlas Items/math/math-1-031 - parametric-surfaces-grid-coordinates|math-1-031]]
+- [[20 Atlas Items/math/math-1-032 - flux-integrals-across-complex-enclosures|math-1-032]]
+- [[20 Atlas Items/math/math-1-033 - stokes-theorem-boundary-circulation-to-surface-integrals|math-1-033]]
+- [[20 Atlas Items/math/math-1-034 - divergence-theorem-closed-bound-surface-flux-to-volumetric-expansion|math-1-034]]
+- [[20 Atlas Items/math/math-1-035 - surface-integrals-of-scalar-and-vector-fields|math-1-035]]
+- [[20 Atlas Items/math/math-1-036 - conservative-vector-fields-path-independence|math-1-036]]
+- [[20 Atlas Items/math/math-1-037 - taylor-series-expansion-of-sine-and-tracing-functions|math-1-037]]
+- [[20 Atlas Items/math/math-1-038 - ratio-test-for-infinite-series-convergence|math-1-038]]
+- [[20 Atlas Items/math/math-1-039 - radius-interval-of-convergence|math-1-039]]
+- [[20 Atlas Items/math/math-1-040 - p-series-convergence-behavior|math-1-040]]
+- [[20 Atlas Items/math/math-1-041 - geometric-series-convergence-and-ratios|math-1-041]]
+- [[20 Atlas Items/math/math-1-042 - integral-test-for-monotonic-series|math-1-042]]
+- [[20 Atlas Items/math/math-1-043 - alternating-series-estimation-theorem|math-1-043]]
+- [[20 Atlas Items/math/math-1-044 - arc-length-reparameterization-for-normalization|math-1-044]]
+- [[20 Atlas Items/math/math-1-045 - dimensionality-reduction-protocols|math-1-045]]
+- [[20 Atlas Items/math/math-1-046 - dimensional-analysis-verification|math-1-046]]
+- [[20 Atlas Items/math/math-1-047 - prime-number-distributions-cryptographic-steps|math-1-047]]
+- [[20 Atlas Items/math/math-1-048 - bode-plots-frequency-response-mechanics|math-1-048]]
+- [[20 Atlas Items/math/math-1-049 - root-locus-control-profiles|math-1-049]]
+- [[20 Atlas Items/math/math-1-050 - control-system-stability-networks|math-1-050]]
+- [[20 Atlas Items/math/math-1-051 - nonlinear-dynamic-differential-equations|math-1-051]]
+- [[20 Atlas Items/math/math-1-052 - systems-of-multi-variable-equations|math-1-052]]
+- [[20 Atlas Items/math/math-1-053 - systems-of-ordinary-differential-equations-odes|math-1-053]]
+- [[20 Atlas Items/math/math-1-054 - hamiltonian-mechanics-energy-conservation-fields|math-1-054]]
+- [[20 Atlas Items/math/math-1-055 - metric-spaces-topological-spaces-theory|math-1-055]]
+- [[20 Atlas Items/math/math-1-056 - kissing-numbers-in-high-dimensional-geometry|math-1-056]]
+- [[20 Atlas Items/math/math-1-057 - linear-dynamical-feedback-systems|math-1-057]]
+- [[20 Atlas Items/math/math-1-058 - quaternions-four-dimensional-spatial-rotations|math-1-058]]
+- [[20 Atlas Items/math/math-1-059 - eigenvectors-principal-matrix-axes|math-1-059]]

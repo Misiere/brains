@@ -1,0 +1,256 @@
+{
+  "nodes": [
+    {
+      "id": "membrane",
+      "type": "file",
+      "file": "30 Concepts/cells-and-genes/membrane - fluid-mosaic-membrane.md",
+      "x": 1800,
+      "y": 1700,
+      "width": 360,
+      "height": 170,
+      "color": "#a8e6a3"
+    },
+    {
+      "id": "fick",
+      "type": "file",
+      "file": "30 Concepts/cells-and-genes/fick - diffusion-and-fick-s-law.md",
+      "x": 2220,
+      "y": 1700,
+      "width": 360,
+      "height": 170,
+      "color": "#a8e6a3"
+    },
+    {
+      "id": "osmosis",
+      "type": "file",
+      "file": "30 Concepts/cells-and-genes/osmosis - osmosis-and-tonicity.md",
+      "x": 2640,
+      "y": 1700,
+      "width": 360,
+      "height": 170,
+      "color": "#a8e6a3"
+    },
+    {
+      "id": "transport",
+      "type": "file",
+      "file": "30 Concepts/cells-and-genes/transport - channels-carriers-and-pumps.md",
+      "x": 3060,
+      "y": 1700,
+      "width": 360,
+      "height": 170,
+      "color": "#a8e6a3"
+    },
+    {
+      "id": "dna",
+      "type": "file",
+      "file": "30 Concepts/cells-and-genes/dna - the-dna-double-helix.md",
+      "x": 1800,
+      "y": 1930,
+      "width": 360,
+      "height": 170,
+      "color": "#a8e6a3"
+    },
+    {
+      "id": "replication",
+      "type": "file",
+      "file": "30 Concepts/cells-and-genes/replication - dna-replication.md",
+      "x": 2220,
+      "y": 1930,
+      "width": 360,
+      "height": 170,
+      "color": "#a8e6a3"
+    },
+    {
+      "id": "transcription",
+      "type": "file",
+      "file": "30 Concepts/cells-and-genes/transcription - transcription.md",
+      "x": 2640,
+      "y": 1930,
+      "width": 360,
+      "height": 170,
+      "color": "#a8e6a3"
+    },
+    {
+      "id": "translation",
+      "type": "file",
+      "file": "30 Concepts/cells-and-genes/translation - translation-and-the-genetic-code.md",
+      "x": 3060,
+      "y": 1930,
+      "width": 360,
+      "height": 170,
+      "color": "#a8e6a3"
+    },
+    {
+      "id": "dogma",
+      "type": "file",
+      "file": "30 Concepts/cells-and-genes/dogma - central-dogma.md",
+      "x": 1800,
+      "y": 2160,
+      "width": 360,
+      "height": 170,
+      "color": "#a8e6a3"
+    },
+    {
+      "id": "mendel",
+      "type": "file",
+      "file": "30 Concepts/cells-and-genes/mendel - mendelian-inheritance.md",
+      "x": 2220,
+      "y": 2160,
+      "width": 360,
+      "height": 170,
+      "color": "#a8e6a3"
+    },
+    {
+      "id": "meiosis",
+      "type": "file",
+      "file": "30 Concepts/cells-and-genes/meiosis - meiosis-and-recombination.md",
+      "x": 2640,
+      "y": 2160,
+      "width": 360,
+      "height": 170,
+      "color": "#a8e6a3"
+    },
+    {
+      "id": "cellcycle",
+      "type": "file",
+      "file": "30 Concepts/cells-and-genes/cellcycle - cell-cycle-checkpoints.md",
+      "x": 3060,
+      "y": 2160,
+      "width": 360,
+      "height": 170,
+      "color": "#a8e6a3"
+    },
+    {
+      "id": "mitochondria",
+      "type": "file",
+      "file": "30 Concepts/cells-and-genes/mitochondria - mitochondria-and-endosymbiosis.md",
+      "x": 1800,
+      "y": 2390,
+      "width": 360,
+      "height": 170,
+      "color": "#a8e6a3"
+    },
+    {
+      "id": "trafficking",
+      "type": "file",
+      "file": "30 Concepts/cells-and-genes/trafficking - er-golgi-and-secretion.md",
+      "x": 2220,
+      "y": 2390,
+      "width": 360,
+      "height": 170,
+      "color": "#a8e6a3"
+    },
+    {
+      "id": "pcr",
+      "type": "file",
+      "file": "30 Concepts/cells-and-genes/pcr - polymerase-chain-reaction.md",
+      "x": 2640,
+      "y": 2390,
+      "width": 360,
+      "height": 170,
+      "color": "#a8e6a3"
+    },
+    {
+      "id": "crispr",
+      "type": "file",
+      "file": "30 Concepts/cells-and-genes/crispr - crispr-gene-editing.md",
+      "x": 3060,
+      "y": 2390,
+      "width": 360,
+      "height": 170,
+      "color": "#a8e6a3"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-75",
+      "fromNode": "membrane",
+      "fromSide": "right",
+      "toNode": "transport",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "contains — Proteins in the bilayer carry what lipids block."
+    },
+    {
+      "id": "edge-78",
+      "fromNode": "dna",
+      "fromSide": "right",
+      "toNode": "replication",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "copied by — Complementary pairing lets each strand template a new one."
+    },
+    {
+      "id": "edge-79",
+      "fromNode": "dna",
+      "fromSide": "right",
+      "toNode": "transcription",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "read by — RNA polymerase copies one strand into mRNA."
+    },
+    {
+      "id": "edge-80",
+      "fromNode": "transcription",
+      "fromSide": "right",
+      "toNode": "translation",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "followed by — mRNA codons are read on ribosomes."
+    },
+    {
+      "id": "edge-81",
+      "fromNode": "dogma",
+      "fromSide": "right",
+      "toNode": "transcription",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "names — DNA → RNA is the first arrow of the central dogma."
+    },
+    {
+      "id": "edge-83",
+      "fromNode": "translation",
+      "fromSide": "right",
+      "toNode": "trafficking",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "feeds — Proteins made on the rough ER enter the secretory pathway."
+    },
+    {
+      "id": "edge-84",
+      "fromNode": "mendel",
+      "fromSide": "right",
+      "toNode": "meiosis",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "explained by — Segregation and independent assortment happen in meiosis."
+    },
+    {
+      "id": "edge-85",
+      "fromNode": "replication",
+      "fromSide": "right",
+      "toNode": "cellcycle",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "happens in — DNA is copied in S phase."
+    },
+    {
+      "id": "edge-86",
+      "fromNode": "replication",
+      "fromSide": "right",
+      "toNode": "pcr",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "copied in vitro — PCR repeats replication with a heat-stable polymerase."
+    },
+    {
+      "id": "edge-88",
+      "fromNode": "crispr",
+      "fromSide": "right",
+      "toNode": "dna",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "edits — Cas9 cuts at the sequence the guide RNA matches."
+    }
+  ]
+}

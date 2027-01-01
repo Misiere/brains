@@ -1,0 +1,294 @@
+{
+  "nodes": [
+    {
+      "id": "kinematics",
+      "type": "file",
+      "file": "30 Concepts/physics/kinematics - kinematics.md",
+      "x": 3600,
+      "y": 0,
+      "width": 360,
+      "height": 170,
+      "color": "#b9e3e6"
+    },
+    {
+      "id": "newton",
+      "type": "file",
+      "file": "30 Concepts/physics/newton - newton-s-laws.md",
+      "x": 4020,
+      "y": 0,
+      "width": 360,
+      "height": 170,
+      "color": "#b9e3e6"
+    },
+    {
+      "id": "work",
+      "type": "file",
+      "file": "30 Concepts/physics/work - work-and-energy.md",
+      "x": 4440,
+      "y": 0,
+      "width": 360,
+      "height": 170,
+      "color": "#b9e3e6"
+    },
+    {
+      "id": "energycons",
+      "type": "file",
+      "file": "30 Concepts/physics/energycons - conservation-of-energy.md",
+      "x": 4860,
+      "y": 0,
+      "width": 360,
+      "height": 170,
+      "color": "#b9e3e6"
+    },
+    {
+      "id": "hamilton",
+      "type": "file",
+      "file": "30 Concepts/physics/hamilton - hamiltonian-mechanics.md",
+      "x": 3600,
+      "y": 230,
+      "width": 360,
+      "height": 170,
+      "color": "#b9e3e6"
+    },
+    {
+      "id": "coulomb",
+      "type": "file",
+      "file": "30 Concepts/physics/coulomb - coulomb-s-law.md",
+      "x": 4020,
+      "y": 230,
+      "width": 360,
+      "height": 170,
+      "color": "#b9e3e6"
+    },
+    {
+      "id": "potential",
+      "type": "file",
+      "file": "30 Concepts/physics/potential - electric-field-and-potential.md",
+      "x": 4440,
+      "y": 230,
+      "width": 360,
+      "height": 170,
+      "color": "#b9e3e6"
+    },
+    {
+      "id": "capacitor",
+      "type": "file",
+      "file": "30 Concepts/physics/capacitor - capacitors.md",
+      "x": 4860,
+      "y": 230,
+      "width": 360,
+      "height": 170,
+      "color": "#b9e3e6"
+    },
+    {
+      "id": "ohm",
+      "type": "file",
+      "file": "30 Concepts/physics/ohm - ohm-s-law-and-resistance.md",
+      "x": 3600,
+      "y": 460,
+      "width": 360,
+      "height": 170,
+      "color": "#b9e3e6"
+    },
+    {
+      "id": "pascal",
+      "type": "file",
+      "file": "30 Concepts/physics/pascal - pressure-and-pascal-s-principle.md",
+      "x": 4020,
+      "y": 460,
+      "width": 360,
+      "height": 170,
+      "color": "#b9e3e6"
+    },
+    {
+      "id": "bernoulli",
+      "type": "file",
+      "file": "30 Concepts/physics/bernoulli - bernoulli-s-equation.md",
+      "x": 4440,
+      "y": 460,
+      "width": 360,
+      "height": 170,
+      "color": "#b9e3e6"
+    },
+    {
+      "id": "poiseuille",
+      "type": "file",
+      "file": "30 Concepts/physics/poiseuille - poiseuille-s-law.md",
+      "x": 4860,
+      "y": 460,
+      "width": 360,
+      "height": 170,
+      "color": "#b9e3e6"
+    },
+    {
+      "id": "torricelli",
+      "type": "file",
+      "file": "30 Concepts/physics/torricelli - torricelli-s-law.md",
+      "x": 3600,
+      "y": 690,
+      "width": 360,
+      "height": 170,
+      "color": "#b9e3e6"
+    },
+    {
+      "id": "optics",
+      "type": "file",
+      "file": "30 Concepts/physics/optics - lenses-and-magnification.md",
+      "x": 4020,
+      "y": 690,
+      "width": 360,
+      "height": 170,
+      "color": "#b9e3e6"
+    },
+    {
+      "id": "debroglie",
+      "type": "file",
+      "file": "30 Concepts/physics/debroglie - matter-waves.md",
+      "x": 4440,
+      "y": 690,
+      "width": 360,
+      "height": 170,
+      "color": "#b9e3e6"
+    },
+    {
+      "id": "relativity",
+      "type": "file",
+      "file": "30 Concepts/physics/relativity - time-dilation.md",
+      "x": 4860,
+      "y": 690,
+      "width": 360,
+      "height": 170,
+      "color": "#b9e3e6"
+    },
+    {
+      "id": "nmr",
+      "type": "file",
+      "file": "30 Concepts/physics/nmr - nuclear-magnetic-resonance.md",
+      "x": 3600,
+      "y": 920,
+      "width": 360,
+      "height": 170,
+      "color": "#b9e3e6"
+    },
+    {
+      "id": "decay",
+      "type": "file",
+      "file": "30 Concepts/physics/decay - radioactive-decay.md",
+      "x": 4020,
+      "y": 920,
+      "width": 360,
+      "height": 170,
+      "color": "#b9e3e6"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-27",
+      "fromNode": "newton",
+      "fromSide": "right",
+      "toNode": "kinematics",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "explains — Force sets acceleration, which kinematics integrates into motion."
+    },
+    {
+      "id": "edge-28",
+      "fromNode": "newton",
+      "fromSide": "right",
+      "toNode": "work",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "leads to — Integrating force over distance gives work and kinetic energy."
+    },
+    {
+      "id": "edge-29",
+      "fromNode": "work",
+      "fromSide": "right",
+      "toNode": "energycons",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "part of — Work is one route by which energy moves between forms."
+    },
+    {
+      "id": "edge-30",
+      "fromNode": "hamilton",
+      "fromSide": "right",
+      "toNode": "energycons",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "built on — The Hamiltonian is the total energy; its conservation follows when it has no explicit time."
+    },
+    {
+      "id": "edge-31",
+      "fromNode": "coulomb",
+      "fromSide": "right",
+      "toNode": "potential",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "defines — Integrating Coulomb's force per charge gives electric potential."
+    },
+    {
+      "id": "edge-32",
+      "fromNode": "potential",
+      "fromSide": "right",
+      "toNode": "capacitor",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "stores — A capacitor holds charge Q = CV at a potential difference."
+    },
+    {
+      "id": "edge-33",
+      "fromNode": "potential",
+      "fromSide": "right",
+      "toNode": "ohm",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "drives — A potential difference pushes current through a resistance."
+    },
+    {
+      "id": "edge-34",
+      "fromNode": "pascal",
+      "fromSide": "right",
+      "toNode": "bernoulli",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "extends — Bernoulli adds kinetic and gravitational terms to static pressure."
+    },
+    {
+      "id": "edge-35",
+      "fromNode": "bernoulli",
+      "fromSide": "right",
+      "toNode": "torricelli",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "special case — Torricelli's law is Bernoulli's equation for a draining tank."
+    },
+    {
+      "id": "edge-36",
+      "fromNode": "ohm",
+      "fromSide": "right",
+      "toNode": "poiseuille",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "analogue — Flow = pressure difference / resistance, as current = voltage / resistance."
+    },
+    {
+      "id": "edge-38",
+      "fromNode": "relativity",
+      "fromSide": "right",
+      "toNode": "kinematics",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "reduces to — At everyday speeds γ ≈ 1 and Galilean kinematics is recovered."
+    },
+    {
+      "id": "edge-39",
+      "fromNode": "debroglie",
+      "fromSide": "right",
+      "toNode": "nmr",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "quantum basis — Spin and its energy levels are quantum properties of nuclei."
+    }
+  ]
+}

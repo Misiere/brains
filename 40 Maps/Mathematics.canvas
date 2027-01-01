@@ -1,0 +1,246 @@
+{
+  "nodes": [
+    {
+      "id": "derivative",
+      "type": "file",
+      "file": "30 Concepts/mathematics/derivative - derivatives-and-rates-of-change.md",
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 170,
+      "color": "#c9c3f0"
+    },
+    {
+      "id": "gradient",
+      "type": "file",
+      "file": "30 Concepts/mathematics/gradient - the-gradient.md",
+      "x": 420,
+      "y": 0,
+      "width": 360,
+      "height": 170,
+      "color": "#c9c3f0"
+    },
+    {
+      "id": "integral",
+      "type": "file",
+      "file": "30 Concepts/mathematics/integral - integrals-and-accumulation.md",
+      "x": 840,
+      "y": 0,
+      "width": 360,
+      "height": 170,
+      "color": "#c9c3f0"
+    },
+    {
+      "id": "divthm",
+      "type": "file",
+      "file": "30 Concepts/mathematics/divthm - divergence-theorem.md",
+      "x": 1260,
+      "y": 0,
+      "width": 360,
+      "height": 170,
+      "color": "#c9c3f0"
+    },
+    {
+      "id": "stokes",
+      "type": "file",
+      "file": "30 Concepts/mathematics/stokes - stokes-theorem.md",
+      "x": 0,
+      "y": 230,
+      "width": 360,
+      "height": 170,
+      "color": "#c9c3f0"
+    },
+    {
+      "id": "taylor",
+      "type": "file",
+      "file": "30 Concepts/mathematics/taylor - taylor-series.md",
+      "x": 420,
+      "y": 230,
+      "width": 360,
+      "height": 170,
+      "color": "#c9c3f0"
+    },
+    {
+      "id": "fourier",
+      "type": "file",
+      "file": "30 Concepts/mathematics/fourier - fourier-transform.md",
+      "x": 840,
+      "y": 230,
+      "width": 360,
+      "height": 170,
+      "color": "#c9c3f0"
+    },
+    {
+      "id": "expdecay",
+      "type": "file",
+      "file": "30 Concepts/mathematics/expdecay - exponential-decay.md",
+      "x": 1260,
+      "y": 230,
+      "width": 360,
+      "height": 170,
+      "color": "#c9c3f0"
+    },
+    {
+      "id": "logistic",
+      "type": "file",
+      "file": "30 Concepts/mathematics/logistic - logistic-growth.md",
+      "x": 0,
+      "y": 460,
+      "width": 360,
+      "height": 170,
+      "color": "#c9c3f0"
+    },
+    {
+      "id": "odes",
+      "type": "file",
+      "file": "30 Concepts/mathematics/odes - dynamical-systems.md",
+      "x": 420,
+      "y": 460,
+      "width": 360,
+      "height": 170,
+      "color": "#c9c3f0"
+    },
+    {
+      "id": "eigen",
+      "type": "file",
+      "file": "30 Concepts/mathematics/eigen - eigenvectors.md",
+      "x": 840,
+      "y": 460,
+      "width": 360,
+      "height": 170,
+      "color": "#c9c3f0"
+    },
+    {
+      "id": "lagrange",
+      "type": "file",
+      "file": "30 Concepts/mathematics/lagrange - lagrange-multipliers.md",
+      "x": 1260,
+      "y": 460,
+      "width": 360,
+      "height": 170,
+      "color": "#c9c3f0"
+    },
+    {
+      "id": "conics",
+      "type": "file",
+      "file": "30 Concepts/mathematics/conics - conic-sections.md",
+      "x": 0,
+      "y": 690,
+      "width": 360,
+      "height": 170,
+      "color": "#c9c3f0"
+    },
+    {
+      "id": "dimanalysis",
+      "type": "file",
+      "file": "30 Concepts/mathematics/dimanalysis - dimensional-analysis.md",
+      "x": 420,
+      "y": 690,
+      "width": 360,
+      "height": 170,
+      "color": "#c9c3f0"
+    },
+    {
+      "id": "quaternion",
+      "type": "file",
+      "file": "30 Concepts/mathematics/quaternion - quaternions.md",
+      "x": 840,
+      "y": 690,
+      "width": 360,
+      "height": 170,
+      "color": "#c9c3f0"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-0",
+      "fromNode": "derivative",
+      "fromSide": "right",
+      "toNode": "gradient",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "generalises to — The gradient collects the partial derivatives in every direction."
+    },
+    {
+      "id": "edge-1",
+      "fromNode": "derivative",
+      "fromSide": "right",
+      "toNode": "taylor",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "builds — Taylor series stack successive derivatives into a local polynomial."
+    },
+    {
+      "id": "edge-2",
+      "fromNode": "integral",
+      "fromSide": "right",
+      "toNode": "divthm",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "extends to — The divergence theorem is the fundamental theorem of calculus in three dimensions."
+    },
+    {
+      "id": "edge-3",
+      "fromNode": "divthm",
+      "fromSide": "right",
+      "toNode": "stokes",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "pairs with — Both trade a boundary integral for an integral over the interior."
+    },
+    {
+      "id": "edge-4",
+      "fromNode": "derivative",
+      "fromSide": "right",
+      "toNode": "odes",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "defines — A differential equation states a rate in terms of the current state."
+    },
+    {
+      "id": "edge-5",
+      "fromNode": "odes",
+      "fromSide": "right",
+      "toNode": "expdecay",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "simplest case — dx/dt = −kx is the one-variable linear ODE."
+    },
+    {
+      "id": "edge-6",
+      "fromNode": "odes",
+      "fromSide": "right",
+      "toNode": "logistic",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "nonlinear case — Adding a crowding term (1 − N/K) bends exponential growth into an S-curve."
+    },
+    {
+      "id": "edge-7",
+      "fromNode": "eigen",
+      "fromSide": "right",
+      "toNode": "odes",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "solves — Eigenvalues of a linear system decide whether it decays, grows or oscillates."
+    },
+    {
+      "id": "edge-8",
+      "fromNode": "gradient",
+      "fromSide": "right",
+      "toNode": "lagrange",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "constrained by — At a constrained optimum the objective's gradient is parallel to the constraint's."
+    },
+    {
+      "id": "edge-9",
+      "fromNode": "integral",
+      "fromSide": "right",
+      "toNode": "fourier",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "defines — The Fourier transform is an integral against complex exponentials."
+    }
+  ]
+}

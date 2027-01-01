@@ -1,0 +1,254 @@
+{
+  "nodes": [
+    {
+      "id": "gfr",
+      "type": "file",
+      "file": "30 Concepts/nephron-park/gfr - glomerular-filtration.md",
+      "x": 0,
+      "y": 3400,
+      "width": 360,
+      "height": 170,
+      "color": "#8fd3c7"
+    },
+    {
+      "id": "pct",
+      "type": "file",
+      "file": "30 Concepts/nephron-park/pct - proximal-tubule.md",
+      "x": 420,
+      "y": 3400,
+      "width": 360,
+      "height": 170,
+      "color": "#8fd3c7"
+    },
+    {
+      "id": "tm",
+      "type": "file",
+      "file": "30 Concepts/nephron-park/tm - glucose-transport-maximum.md",
+      "x": 840,
+      "y": 3400,
+      "width": 360,
+      "height": 170,
+      "color": "#8fd3c7"
+    },
+    {
+      "id": "countercurrent",
+      "type": "file",
+      "file": "30 Concepts/nephron-park/countercurrent - countercurrent-multiplier.md",
+      "x": 1260,
+      "y": 3400,
+      "width": 360,
+      "height": 170,
+      "color": "#8fd3c7"
+    },
+    {
+      "id": "tal",
+      "type": "file",
+      "file": "30 Concepts/nephron-park/tal - thick-ascending-limb-and-nkcc2.md",
+      "x": 0,
+      "y": 3630,
+      "width": 360,
+      "height": 170,
+      "color": "#8fd3c7"
+    },
+    {
+      "id": "dct",
+      "type": "file",
+      "file": "30 Concepts/nephron-park/dct - distal-tubule-and-ncc.md",
+      "x": 420,
+      "y": 3630,
+      "width": 360,
+      "height": 170,
+      "color": "#8fd3c7"
+    },
+    {
+      "id": "adh",
+      "type": "file",
+      "file": "30 Concepts/nephron-park/adh - adh-and-aquaporin-2.md",
+      "x": 840,
+      "y": 3630,
+      "width": 360,
+      "height": 170,
+      "color": "#8fd3c7"
+    },
+    {
+      "id": "aldosterone",
+      "type": "file",
+      "file": "30 Concepts/nephron-park/aldosterone - aldosterone-and-enac.md",
+      "x": 1260,
+      "y": 3630,
+      "width": 360,
+      "height": 170,
+      "color": "#8fd3c7"
+    },
+    {
+      "id": "raas",
+      "type": "file",
+      "file": "30 Concepts/nephron-park/raas - reninangiotensin-system.md",
+      "x": 0,
+      "y": 3860,
+      "width": 360,
+      "height": 170,
+      "color": "#8fd3c7"
+    },
+    {
+      "id": "urea",
+      "type": "file",
+      "file": "30 Concepts/nephron-park/urea - urea-recycling.md",
+      "x": 420,
+      "y": 3860,
+      "width": 360,
+      "height": 170,
+      "color": "#8fd3c7"
+    },
+    {
+      "id": "renalacid",
+      "type": "file",
+      "file": "30 Concepts/nephron-park/renalacid - renal-acidbase-handling.md",
+      "x": 840,
+      "y": 3860,
+      "width": 360,
+      "height": 170,
+      "color": "#8fd3c7"
+    },
+    {
+      "id": "clearance",
+      "type": "file",
+      "file": "30 Concepts/nephron-park/clearance - clearance.md",
+      "x": 1260,
+      "y": 3860,
+      "width": 360,
+      "height": 170,
+      "color": "#8fd3c7"
+    },
+    {
+      "id": "tgf",
+      "type": "file",
+      "file": "30 Concepts/nephron-park/tgf - tubuloglomerular-feedback.md",
+      "x": 0,
+      "y": 4090,
+      "width": 360,
+      "height": 170,
+      "color": "#8fd3c7"
+    },
+    {
+      "id": "secretion",
+      "type": "file",
+      "file": "30 Concepts/nephron-park/secretion - tubular-secretion-of-drugs.md",
+      "x": 420,
+      "y": 4090,
+      "width": 360,
+      "height": 170,
+      "color": "#8fd3c7"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-123",
+      "fromNode": "gfr",
+      "fromSide": "right",
+      "toNode": "pct",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "delivers to — About 180 L/day of filtrate enters the proximal tubule."
+    },
+    {
+      "id": "edge-125",
+      "fromNode": "pct",
+      "fromSide": "right",
+      "toNode": "tm",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "limited by — Sodium–glucose transporters saturate above the transport maximum."
+    },
+    {
+      "id": "edge-128",
+      "fromNode": "pct",
+      "fromSide": "right",
+      "toNode": "countercurrent",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "delivers to — Iso-osmotic fluid enters the descending limb."
+    },
+    {
+      "id": "edge-130",
+      "fromNode": "countercurrent",
+      "fromSide": "right",
+      "toNode": "tal",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "powered by — Salt pumped by the thick limb without water builds the gradient."
+    },
+    {
+      "id": "edge-131",
+      "fromNode": "tal",
+      "fromSide": "right",
+      "toNode": "dct",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "delivers — Fluid leaves the thick limb dilute, around 100 mOsm/kg."
+    },
+    {
+      "id": "edge-132",
+      "fromNode": "dct",
+      "fromSide": "right",
+      "toNode": "aldosterone",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "next — Late distal and collecting segments respond to aldosterone."
+    },
+    {
+      "id": "edge-133",
+      "fromNode": "adh",
+      "fromSide": "right",
+      "toNode": "countercurrent",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "uses — Water channels let the duct equilibrate with the medullary gradient."
+    },
+    {
+      "id": "edge-134",
+      "fromNode": "urea",
+      "fromSide": "right",
+      "toNode": "countercurrent",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "adds to — Trapped urea supplies about half the inner-medullary osmolality."
+    },
+    {
+      "id": "edge-135",
+      "fromNode": "raas",
+      "fromSide": "right",
+      "toNode": "aldosterone",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "releases — Angiotensin II stimulates aldosterone from the adrenal cortex."
+    },
+    {
+      "id": "edge-139",
+      "fromNode": "tal",
+      "fromSide": "right",
+      "toNode": "tgf",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "senses — The macula densa sits at the end of the thick limb."
+    },
+    {
+      "id": "edge-141",
+      "fromNode": "clearance",
+      "fromSide": "right",
+      "toNode": "gfr",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "measures — Inulin clearance equals GFR."
+    },
+    {
+      "id": "edge-142",
+      "fromNode": "secretion",
+      "fromSide": "right",
+      "toNode": "clearance",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "raises — Secreted drugs are cleared faster than GFR alone would allow."
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "nodes": [
+    {
+      "id": "neurondoctrine",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/neurondoctrine - neuron-doctrine.md",
+      "x": 1800,
+      "y": 3400,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    },
+    {
+      "id": "nernst",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/nernst - nernst-potential.md",
+      "x": 2220,
+      "y": 3400,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    },
+    {
+      "id": "ghk",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/ghk - goldmanhodgkinkatz-equation.md",
+      "x": 2640,
+      "y": 3400,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    },
+    {
+      "id": "hh",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/hh - action-potential-hodgkinhuxley.md",
+      "x": 3060,
+      "y": 3400,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    },
+    {
+      "id": "myelin",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/myelin - myelin-and-saltatory-conduction.md",
+      "x": 1800,
+      "y": 3630,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    },
+    {
+      "id": "synapse",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/synapse - synaptic-transmission-in-four-steps.md",
+      "x": 2220,
+      "y": 3630,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    },
+    {
+      "id": "inactivation",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/inactivation - clearing-the-synapse.md",
+      "x": 2640,
+      "y": 3630,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    },
+    {
+      "id": "ltp",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/ltp - long-term-potentiation.md",
+      "x": 3060,
+      "y": 3630,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    },
+    {
+      "id": "hebb",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/hebb - hebbian-learning.md",
+      "x": 1800,
+      "y": 3860,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    },
+    {
+      "id": "hippocampus",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/hippocampus - hippocampus-and-memory.md",
+      "x": 2220,
+      "y": 3860,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    },
+    {
+      "id": "dopamine",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/dopamine - dopamine-pathways.md",
+      "x": 2640,
+      "y": 3860,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    },
+    {
+      "id": "parkinson",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/parkinson - parkinson-s-disease.md",
+      "x": 3060,
+      "y": 3860,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    },
+    {
+      "id": "huntington",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/huntington - huntington-s-disease.md",
+      "x": 1800,
+      "y": 4090,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    },
+    {
+      "id": "cerebellum",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/cerebellum - cerebellum.md",
+      "x": 2220,
+      "y": 4090,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    },
+    {
+      "id": "vision",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/vision - visual-pathway-and-v1.md",
+      "x": 2640,
+      "y": 4090,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    },
+    {
+      "id": "language",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/language - broca-s-and-wernicke-s-areas.md",
+      "x": 3060,
+      "y": 4090,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    },
+    {
+      "id": "bbb",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/bbb - bloodbrain-barrier.md",
+      "x": 1800,
+      "y": 4320,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    },
+    {
+      "id": "tau",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/tau - tau-tangles-and-braak-stages.md",
+      "x": 2220,
+      "y": 4320,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    },
+    {
+      "id": "amyloid",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/amyloid - amyloid-plaques.md",
+      "x": 2640,
+      "y": 4320,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    },
+    {
+      "id": "mri",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/mri - magnetic-resonance-imaging.md",
+      "x": 3060,
+      "y": 4320,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    },
+    {
+      "id": "pet",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/pet - pet-and-tau-tracers.md",
+      "x": 1800,
+      "y": 4550,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    },
+    {
+      "id": "brownsequard",
+      "type": "file",
+      "file": "30 Concepts/neuroscience/brownsequard - brown-sequard-syndrome.md",
+      "x": 2220,
+      "y": 4550,
+      "width": 360,
+      "height": 170,
+      "color": "#e8d1ff"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-147",
+      "fromNode": "nernst",
+      "fromSide": "right",
+      "toNode": "ghk",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "generalised by — GHK combines all permeant ions."
+    },
+    {
+      "id": "edge-151",
+      "fromNode": "ghk",
+      "fromSide": "right",
+      "toNode": "hh",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "sets the start — The resting potential is the baseline the spike departs from."
+    },
+    {
+      "id": "edge-152",
+      "fromNode": "hh",
+      "fromSide": "right",
+      "toNode": "myelin",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "sped by — Myelin lowers capacitance so spikes jump between nodes."
+    },
+    {
+      "id": "edge-153",
+      "fromNode": "neurondoctrine",
+      "fromSide": "right",
+      "toNode": "synapse",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "requires — Separate cells must communicate across a gap."
+    },
+    {
+      "id": "edge-154",
+      "fromNode": "hh",
+      "fromSide": "right",
+      "toNode": "synapse",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "triggers — Spike-driven Ca²⁺ entry triggers vesicle fusion."
+    },
+    {
+      "id": "edge-156",
+      "fromNode": "synapse",
+      "fromSide": "right",
+      "toNode": "inactivation",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "ends with — Clearing transmitter ends the signal."
+    },
+    {
+      "id": "edge-159",
+      "fromNode": "hebb",
+      "fromSide": "right",
+      "toNode": "ltp",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "confirmed by — LTP is the cellular form of 'fire together, wire together'."
+    },
+    {
+      "id": "edge-160",
+      "fromNode": "ltp",
+      "fromSide": "right",
+      "toNode": "hippocampus",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "discovered in — Bliss and Lømo found LTP in the rabbit hippocampus."
+    },
+    {
+      "id": "edge-162",
+      "fromNode": "dopamine",
+      "fromSide": "right",
+      "toNode": "parkinson",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "lost in — Parkinson's motor signs appear after most nigral dopamine is lost."
+    },
+    {
+      "id": "edge-164",
+      "fromNode": "parkinson",
+      "fromSide": "right",
+      "toNode": "huntington",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "mirror images — Too little movement vs too much: opposite basal-ganglia imbalances."
+    },
+    {
+      "id": "edge-165",
+      "fromNode": "cerebellum",
+      "fromSide": "right",
+      "toNode": "pet",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "reference for — Inferior cerebellar grey matter has little tau, so it is the SUVR denominator."
+    },
+    {
+      "id": "edge-166",
+      "fromNode": "tau",
+      "fromSide": "right",
+      "toNode": "pet",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "imaged by — Flortaucipir binds paired-helical-filament tau."
+    },
+    {
+      "id": "edge-167",
+      "fromNode": "amyloid",
+      "fromSide": "right",
+      "toNode": "tau",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "precedes — Amyloid positivity usually precedes neocortical tau spread."
+    },
+    {
+      "id": "edge-169",
+      "fromNode": "tau",
+      "fromSide": "right",
+      "toNode": "hippocampus",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "reaches early — Braak II involves entorhinal cortex and hippocampus."
+    },
+    {
+      "id": "edge-174",
+      "fromNode": "bbb",
+      "fromSide": "right",
+      "toNode": "pet",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "must cross — A brain tracer has to cross the blood–brain barrier."
+    },
+    {
+      "id": "edge-179",
+      "fromNode": "brownsequard",
+      "fromSide": "right",
+      "toNode": "hh",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "conduction — Tracts carry spikes; where they cross decides which side loses what."
+    }
+  ]
+}

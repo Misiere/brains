@@ -1,0 +1,245 @@
+{
+  "nodes": [
+    {
+      "id": "folding",
+      "type": "file",
+      "file": "30 Concepts/biochemistry/folding - protein-folding.md",
+      "x": 0,
+      "y": 1700,
+      "width": 360,
+      "height": 170,
+      "color": "#f5b971"
+    },
+    {
+      "id": "mm",
+      "type": "file",
+      "file": "30 Concepts/biochemistry/mm - michaelismenten-kinetics.md",
+      "x": 420,
+      "y": 1700,
+      "width": 360,
+      "height": 170,
+      "color": "#f5b971"
+    },
+    {
+      "id": "inhibition",
+      "type": "file",
+      "file": "30 Concepts/biochemistry/inhibition - enzyme-inhibition.md",
+      "x": 840,
+      "y": 1700,
+      "width": 360,
+      "height": 170,
+      "color": "#f5b971"
+    },
+    {
+      "id": "kcat",
+      "type": "file",
+      "file": "30 Concepts/biochemistry/kcat - catalytic-efficiency.md",
+      "x": 1260,
+      "y": 1700,
+      "width": 360,
+      "height": 170,
+      "color": "#f5b971"
+    },
+    {
+      "id": "atp",
+      "type": "file",
+      "file": "30 Concepts/biochemistry/atp - atp-and-coupled-reactions.md",
+      "x": 0,
+      "y": 1930,
+      "width": 360,
+      "height": 170,
+      "color": "#f5b971"
+    },
+    {
+      "id": "glycolysis",
+      "type": "file",
+      "file": "30 Concepts/biochemistry/glycolysis - glycolysis.md",
+      "x": 420,
+      "y": 1930,
+      "width": 360,
+      "height": 170,
+      "color": "#f5b971"
+    },
+    {
+      "id": "krebs",
+      "type": "file",
+      "file": "30 Concepts/biochemistry/krebs - citric-acid-cycle.md",
+      "x": 840,
+      "y": 1930,
+      "width": 360,
+      "height": 170,
+      "color": "#f5b971"
+    },
+    {
+      "id": "etc",
+      "type": "file",
+      "file": "30 Concepts/biochemistry/etc - electron-transport-and-chemiosmosis.md",
+      "x": 1260,
+      "y": 1930,
+      "width": 360,
+      "height": 170,
+      "color": "#f5b971"
+    },
+    {
+      "id": "atpsynthase",
+      "type": "file",
+      "file": "30 Concepts/biochemistry/atpsynthase - atp-synthase.md",
+      "x": 0,
+      "y": 2160,
+      "width": 360,
+      "height": 170,
+      "color": "#f5b971"
+    },
+    {
+      "id": "gluconeo",
+      "type": "file",
+      "file": "30 Concepts/biochemistry/gluconeo - gluconeogenesis.md",
+      "x": 420,
+      "y": 2160,
+      "width": 360,
+      "height": 170,
+      "color": "#f5b971"
+    },
+    {
+      "id": "betaox",
+      "type": "file",
+      "file": "30 Concepts/biochemistry/betaox - fatty-acid-oxidation.md",
+      "x": 840,
+      "y": 2160,
+      "width": 360,
+      "height": 170,
+      "color": "#f5b971"
+    },
+    {
+      "id": "insulin",
+      "type": "file",
+      "file": "30 Concepts/biochemistry/insulin - insulin-and-glucagon.md",
+      "x": 1260,
+      "y": 2160,
+      "width": 360,
+      "height": 170,
+      "color": "#f5b971"
+    },
+    {
+      "id": "hemoglobin",
+      "type": "file",
+      "file": "30 Concepts/biochemistry/hemoglobin - haemoglobin-cooperativity.md",
+      "x": 0,
+      "y": 2390,
+      "width": 360,
+      "height": 170,
+      "color": "#f5b971"
+    },
+    {
+      "id": "ketones",
+      "type": "file",
+      "file": "30 Concepts/biochemistry/ketones - ketone-bodies.md",
+      "x": 420,
+      "y": 2390,
+      "width": 360,
+      "height": 170,
+      "color": "#f5b971"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-56",
+      "fromNode": "mm",
+      "fromSide": "right",
+      "toNode": "inhibition",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "modified by — Inhibitors change apparent Km or Vmax."
+    },
+    {
+      "id": "edge-57",
+      "fromNode": "mm",
+      "fromSide": "right",
+      "toNode": "kcat",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "defines — kcat = Vmax/[E]ₜ; kcat/Km measures efficiency."
+    },
+    {
+      "id": "edge-60",
+      "fromNode": "glycolysis",
+      "fromSide": "right",
+      "toNode": "krebs",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "feeds — Pyruvate becomes acetyl-CoA for the cycle."
+    },
+    {
+      "id": "edge-61",
+      "fromNode": "krebs",
+      "fromSide": "right",
+      "toNode": "etc",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "supplies — NADH and FADH₂ hand electrons to the chain."
+    },
+    {
+      "id": "edge-62",
+      "fromNode": "etc",
+      "fromSide": "right",
+      "toNode": "atpsynthase",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "powers — The proton gradient drives the rotary synthase."
+    },
+    {
+      "id": "edge-63",
+      "fromNode": "atpsynthase",
+      "fromSide": "right",
+      "toNode": "atp",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "makes — About three ATP per full rotation of the F₁ head."
+    },
+    {
+      "id": "edge-65",
+      "fromNode": "glycolysis",
+      "fromSide": "right",
+      "toNode": "gluconeo",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "reverses — Gluconeogenesis bypasses glycolysis's three irreversible steps."
+    },
+    {
+      "id": "edge-66",
+      "fromNode": "betaox",
+      "fromSide": "right",
+      "toNode": "krebs",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "feeds — β-oxidation makes acetyl-CoA for the cycle."
+    },
+    {
+      "id": "edge-67",
+      "fromNode": "betaox",
+      "fromSide": "right",
+      "toNode": "ketones",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "overflow — When acetyl-CoA exceeds the cycle's capacity the liver makes ketones."
+    },
+    {
+      "id": "edge-68",
+      "fromNode": "insulin",
+      "fromSide": "right",
+      "toNode": "glycolysis",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "promotes — Insulin increases glucose uptake and glycolysis."
+    },
+    {
+      "id": "edge-69",
+      "fromNode": "insulin",
+      "fromSide": "right",
+      "toNode": "gluconeo",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "suppresses — Insulin turns off hepatic glucose production; glucagon turns it on."
+    }
+  ]
+}

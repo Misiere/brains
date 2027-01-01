@@ -1,0 +1,255 @@
+{
+  "nodes": [
+    {
+      "id": "bayes",
+      "type": "file",
+      "file": "30 Concepts/data-and-computation/bayes - bayes-theorem.md",
+      "x": 1800,
+      "y": 0,
+      "width": 360,
+      "height": 170,
+      "color": "#9fd4f5"
+    },
+    {
+      "id": "diagtest",
+      "type": "file",
+      "file": "30 Concepts/data-and-computation/diagtest - sensitivity-specificity-predictive-value.md",
+      "x": 2220,
+      "y": 0,
+      "width": 360,
+      "height": 170,
+      "color": "#9fd4f5"
+    },
+    {
+      "id": "normal",
+      "type": "file",
+      "file": "30 Concepts/data-and-computation/normal - normal-distribution.md",
+      "x": 2640,
+      "y": 0,
+      "width": 360,
+      "height": 170,
+      "color": "#9fd4f5"
+    },
+    {
+      "id": "hypothesis",
+      "type": "file",
+      "file": "30 Concepts/data-and-computation/hypothesis - hypothesis-tests-and-p-values.md",
+      "x": 3060,
+      "y": 0,
+      "width": 360,
+      "height": 170,
+      "color": "#9fd4f5"
+    },
+    {
+      "id": "regression",
+      "type": "file",
+      "file": "30 Concepts/data-and-computation/regression - linear-regression.md",
+      "x": 1800,
+      "y": 230,
+      "width": 360,
+      "height": 170,
+      "color": "#9fd4f5"
+    },
+    {
+      "id": "graddescent",
+      "type": "file",
+      "file": "30 Concepts/data-and-computation/graddescent - gradient-descent.md",
+      "x": 2220,
+      "y": 230,
+      "width": 360,
+      "height": 170,
+      "color": "#9fd4f5"
+    },
+    {
+      "id": "backprop",
+      "type": "file",
+      "file": "30 Concepts/data-and-computation/backprop - backpropagation.md",
+      "x": 2640,
+      "y": 230,
+      "width": 360,
+      "height": 170,
+      "color": "#9fd4f5"
+    },
+    {
+      "id": "rnn",
+      "type": "file",
+      "file": "30 Concepts/data-and-computation/rnn - recurrent-neural-networks.md",
+      "x": 3060,
+      "y": 230,
+      "width": 360,
+      "height": 170,
+      "color": "#9fd4f5"
+    },
+    {
+      "id": "attention",
+      "type": "file",
+      "file": "30 Concepts/data-and-computation/attention - transformer-attention.md",
+      "x": 1800,
+      "y": 460,
+      "width": 360,
+      "height": 170,
+      "color": "#9fd4f5"
+    },
+    {
+      "id": "cosine",
+      "type": "file",
+      "file": "30 Concepts/data-and-computation/cosine - embeddings-and-cosine-similarity.md",
+      "x": 2220,
+      "y": 460,
+      "width": 360,
+      "height": 170,
+      "color": "#9fd4f5"
+    },
+    {
+      "id": "pca",
+      "type": "file",
+      "file": "30 Concepts/data-and-computation/pca - dimensionality-reduction-pca.md",
+      "x": 2640,
+      "y": 460,
+      "width": 360,
+      "height": 170,
+      "color": "#9fd4f5"
+    },
+    {
+      "id": "feedback",
+      "type": "file",
+      "file": "30 Concepts/data-and-computation/feedback - negative-feedback-and-control.md",
+      "x": 3060,
+      "y": 460,
+      "width": 360,
+      "height": 170,
+      "color": "#9fd4f5"
+    },
+    {
+      "id": "bode",
+      "type": "file",
+      "file": "30 Concepts/data-and-computation/bode - bode-plots-and-stability.md",
+      "x": 1800,
+      "y": 690,
+      "width": 360,
+      "height": 170,
+      "color": "#9fd4f5"
+    },
+    {
+      "id": "kalman",
+      "type": "file",
+      "file": "30 Concepts/data-and-computation/kalman - kalman-filter.md",
+      "x": 2220,
+      "y": 690,
+      "width": 360,
+      "height": 170,
+      "color": "#9fd4f5"
+    },
+    {
+      "id": "crypto",
+      "type": "file",
+      "file": "30 Concepts/data-and-computation/crypto - prime-numbers-and-cryptography.md",
+      "x": 2640,
+      "y": 690,
+      "width": 360,
+      "height": 170,
+      "color": "#9fd4f5"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-11",
+      "fromNode": "graddescent",
+      "fromSide": "right",
+      "toNode": "backprop",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "fed by — Backpropagation supplies the gradients that descent needs."
+    },
+    {
+      "id": "edge-13",
+      "fromNode": "backprop",
+      "fromSide": "right",
+      "toNode": "rnn",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "trains — Unrolled through time, a recurrent network is trained by backpropagation."
+    },
+    {
+      "id": "edge-14",
+      "fromNode": "rnn",
+      "fromSide": "right",
+      "toNode": "attention",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "replaced by — Attention lets every position see every other directly instead of passing state step by step."
+    },
+    {
+      "id": "edge-15",
+      "fromNode": "cosine",
+      "fromSide": "right",
+      "toNode": "attention",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "core of — Attention scores are scaled dot products, a cousin of cosine similarity."
+    },
+    {
+      "id": "edge-17",
+      "fromNode": "normal",
+      "fromSide": "right",
+      "toNode": "hypothesis",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "underlies — Many tests compare a statistic with its normal or t reference distribution."
+    },
+    {
+      "id": "edge-18",
+      "fromNode": "regression",
+      "fromSide": "right",
+      "toNode": "hypothesis",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "tested by — A fitted slope is judged against its standard error."
+    },
+    {
+      "id": "edge-19",
+      "fromNode": "bayes",
+      "fromSide": "right",
+      "toNode": "diagtest",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "explains — Predictive value is Bayes' theorem with prevalence as the prior."
+    },
+    {
+      "id": "edge-20",
+      "fromNode": "bayes",
+      "fromSide": "right",
+      "toNode": "kalman",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "special case — The Kalman filter is Bayesian updating for linear systems with Gaussian noise."
+    },
+    {
+      "id": "edge-21",
+      "fromNode": "feedback",
+      "fromSide": "right",
+      "toNode": "bode",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "analysed by — Bode plots show the gain and phase margins that keep a feedback loop stable."
+    },
+    {
+      "id": "edge-22",
+      "fromNode": "feedback",
+      "fromSide": "right",
+      "toNode": "kalman",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "combined in — Modern controllers estimate state with a Kalman filter and feed it back."
+    },
+    {
+      "id": "edge-26",
+      "fromNode": "crypto",
+      "fromSide": "right",
+      "toNode": "bayes",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "contrast — Cryptography hides information; Bayes extracts it from evidence."
+    }
+  ]
+}

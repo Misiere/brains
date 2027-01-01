@@ -1,0 +1,265 @@
+{
+  "nodes": [
+    {
+      "id": "idealgas",
+      "type": "file",
+      "file": "30 Concepts/chemistry/idealgas - ideal-gas-law.md",
+      "x": 5400,
+      "y": 0,
+      "width": 360,
+      "height": 170,
+      "color": "#f2e394"
+    },
+    {
+      "id": "kinetictheory",
+      "type": "file",
+      "file": "30 Concepts/chemistry/kinetictheory - kinetic-theory-of-gases.md",
+      "x": 5820,
+      "y": 0,
+      "width": 360,
+      "height": 170,
+      "color": "#f2e394"
+    },
+    {
+      "id": "gibbs",
+      "type": "file",
+      "file": "30 Concepts/chemistry/gibbs - gibbs-free-energy.md",
+      "x": 6240,
+      "y": 0,
+      "width": 360,
+      "height": 170,
+      "color": "#f2e394"
+    },
+    {
+      "id": "enthalpy",
+      "type": "file",
+      "file": "30 Concepts/chemistry/enthalpy - enthalpy-and-the-first-law.md",
+      "x": 6660,
+      "y": 0,
+      "width": 360,
+      "height": 170,
+      "color": "#f2e394"
+    },
+    {
+      "id": "equilibrium",
+      "type": "file",
+      "file": "30 Concepts/chemistry/equilibrium - equilibrium-and-q-vs-k.md",
+      "x": 5400,
+      "y": 230,
+      "width": 360,
+      "height": 170,
+      "color": "#f2e394"
+    },
+    {
+      "id": "lechatelier",
+      "type": "file",
+      "file": "30 Concepts/chemistry/lechatelier - le-chatelier-s-principle.md",
+      "x": 5820,
+      "y": 230,
+      "width": 360,
+      "height": 170,
+      "color": "#f2e394"
+    },
+    {
+      "id": "ksp",
+      "type": "file",
+      "file": "30 Concepts/chemistry/ksp - solubility-product.md",
+      "x": 6240,
+      "y": 230,
+      "width": 360,
+      "height": 170,
+      "color": "#f2e394"
+    },
+    {
+      "id": "acidbase",
+      "type": "file",
+      "file": "30 Concepts/chemistry/acidbase - acids-and-bases.md",
+      "x": 6660,
+      "y": 230,
+      "width": 360,
+      "height": 170,
+      "color": "#f2e394"
+    },
+    {
+      "id": "hhbuf",
+      "type": "file",
+      "file": "30 Concepts/chemistry/hhbuf - hendersonhasselbalch-and-buffers.md",
+      "x": 5400,
+      "y": 460,
+      "width": 360,
+      "height": 170,
+      "color": "#f2e394"
+    },
+    {
+      "id": "colligative",
+      "type": "file",
+      "file": "30 Concepts/chemistry/colligative - colligative-properties-and-osmotic-pressure.md",
+      "x": 5820,
+      "y": 460,
+      "width": 360,
+      "height": 170,
+      "color": "#f2e394"
+    },
+    {
+      "id": "electrochem",
+      "type": "file",
+      "file": "30 Concepts/chemistry/electrochem - electrochemistry.md",
+      "x": 6240,
+      "y": 460,
+      "width": 360,
+      "height": 170,
+      "color": "#f2e394"
+    },
+    {
+      "id": "arrhenius",
+      "type": "file",
+      "file": "30 Concepts/chemistry/arrhenius - reaction-rates-and-activation-energy.md",
+      "x": 6660,
+      "y": 460,
+      "width": 360,
+      "height": 170,
+      "color": "#f2e394"
+    },
+    {
+      "id": "hybrid",
+      "type": "file",
+      "file": "30 Concepts/chemistry/hybrid - hybridization-and-resonance.md",
+      "x": 5400,
+      "y": 690,
+      "width": 360,
+      "height": 170,
+      "color": "#f2e394"
+    },
+    {
+      "id": "imf",
+      "type": "file",
+      "file": "30 Concepts/chemistry/imf - intermolecular-forces.md",
+      "x": 5820,
+      "y": 690,
+      "width": 360,
+      "height": 170,
+      "color": "#f2e394"
+    },
+    {
+      "id": "spectro",
+      "type": "file",
+      "file": "30 Concepts/chemistry/spectro - spectroscopy-and-beerlambert.md",
+      "x": 6240,
+      "y": 690,
+      "width": 360,
+      "height": 170,
+      "color": "#f2e394"
+    },
+    {
+      "id": "chirality",
+      "type": "file",
+      "file": "30 Concepts/chemistry/chirality - chirality.md",
+      "x": 6660,
+      "y": 690,
+      "width": 360,
+      "height": 170,
+      "color": "#f2e394"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-41",
+      "fromNode": "enthalpy",
+      "fromSide": "right",
+      "toNode": "gibbs",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "part of — ΔG combines enthalpy with temperature times entropy."
+    },
+    {
+      "id": "edge-42",
+      "fromNode": "gibbs",
+      "fromSide": "right",
+      "toNode": "equilibrium",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "sets — ΔG° = −RT ln K links free energy to the equilibrium constant."
+    },
+    {
+      "id": "edge-43",
+      "fromNode": "equilibrium",
+      "fromSide": "right",
+      "toNode": "lechatelier",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "predicts — Changing Q away from K drives the shift Le Chatelier describes."
+    },
+    {
+      "id": "edge-44",
+      "fromNode": "equilibrium",
+      "fromSide": "right",
+      "toNode": "ksp",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "special case — Ksp is the equilibrium constant for a dissolving salt."
+    },
+    {
+      "id": "edge-45",
+      "fromNode": "acidbase",
+      "fromSide": "right",
+      "toNode": "hhbuf",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "rearranged into — Taking logs of K_a gives the Henderson–Hasselbalch equation."
+    },
+    {
+      "id": "edge-46",
+      "fromNode": "idealgas",
+      "fromSide": "right",
+      "toNode": "kinetictheory",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "explained by — Pressure is molecular impacts; temperature is their mean kinetic energy."
+    },
+    {
+      "id": "edge-47",
+      "fromNode": "idealgas",
+      "fromSide": "right",
+      "toNode": "colligative",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "analogous — van 't Hoff's osmotic pressure π = cRT mirrors P = (n/V)RT."
+    },
+    {
+      "id": "edge-48",
+      "fromNode": "electrochem",
+      "fromSide": "right",
+      "toNode": "gibbs",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "linked by — ΔG = −nFE connects cell voltage to free energy."
+    },
+    {
+      "id": "edge-49",
+      "fromNode": "arrhenius",
+      "fromSide": "right",
+      "toNode": "equilibrium",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "rates vs extent — Kinetics says how fast; equilibrium says how far."
+    },
+    {
+      "id": "edge-50",
+      "fromNode": "hybrid",
+      "fromSide": "right",
+      "toNode": "imf",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "shapes — Molecular geometry sets dipoles and therefore intermolecular forces."
+    },
+    {
+      "id": "edge-52",
+      "fromNode": "hybrid",
+      "fromSide": "right",
+      "toNode": "chirality",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "creates — Four different groups on an sp³ carbon make a stereocentre."
+    }
+  ]
+}

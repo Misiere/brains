@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neo System — how it works + exact setup</title>
+<style>
+  :root {
+    --bg:#0b1020; --panel:#121a2e; --panel-2:#0f1628; --panel-3:#0a1224;
+    --ink:#e8eefc; --muted:#a9b9d4; --line:#22304d; --line-2:#2c3d60;
+    --accent:#6ea8fe; --green:#7ee2b8; --violet:#c4b5fd; --amber:#f6c177; --coral:#ff9b8e;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.5; font-size:16px; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .wrap { max-width:1360px; margin:0 auto; padding:0 24px; }
+  header { padding:34px 0 24px; border-bottom:1px solid var(--line); background:radial-gradient(1000px 360px at 12% -10%,#17284b 0%,rgba(11,16,32,0) 72%),linear-gradient(180deg,#101a33 0%,#0b1020 100%); }
+  .kicker { margin:0 0 7px; font-size:12px; letter-spacing:.15em; text-transform:uppercase; color:#9db7e8; }
+  h1 { margin:0 0 9px; font-size:clamp(28px,4vw,42px); line-height:1.12; letter-spacing:-.01em; }
+  .lede { margin:0; color:var(--muted); max-width:1020px; font-size:16.5px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .chip { display:inline-flex; align-items:center; gap:7px; padding:4px 11px; border:1px solid var(--line-2); border-radius:999px; color:#d8e5ff; background:rgba(16,26,51,.78); font-size:12.5px; white-space:nowrap; }
+  .chip::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); }
+  .chip.done::before { background:var(--green); }
+  .chip.next::before { background:var(--amber); }
+  .chip.fun::before { background:var(--violet); }
+  main { padding:24px 0 56px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; margin:0 0 22px; overflow:hidden; }
+  .card-head { padding:16px 20px 13px; border-bottom:1px solid var(--line); background:#101a33; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .card-head h2 { margin:0 0 4px; font-size:20px; line-height:1.25; }
+  .card-head p { margin:0; color:var(--muted); font-size:14px; max-width:980px; }
+  .tag { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11.5px; border:1px solid var(--line-2); color:#cfe0ff; background:#0d1730; white-space:nowrap; }
+  .tag.done { border-color:#2f6b4f; color:#d6f7e5; }
+  .tag.next { border-color:#6b5a2f; color:#f9ebc8; }
+  .tag.fun { border-color:#514485; color:#e6dcff; }
+  .diagram { padding:14px 14px 6px; background:var(--panel-3); overflow-x:auto; }
+  .diagram svg { display:block; width:100%; min-width:960px; height:auto; }
+  .dg-note { margin:0; padding:8px 20px 14px; background:var(--panel-3); color:var(--muted); font-size:13px; border-bottom:1px solid var(--line); }
+  .legend { display:flex; flex-wrap:wrap; gap:8px 18px; padding:11px 20px; color:var(--muted); font-size:13px; background:var(--panel-3); }
+  .legend span { display:inline-flex; align-items:center; gap:7px; }
+  .dot { width:10px; height:10px; border-radius:3px; display:inline-block; }
+  .pad { padding:18px 20px 20px; }
+  .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  .grid-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .tile { background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:14px 15px; }
+  .tile h3 { margin:0 0 6px; font-size:15.5px; }
+  .tile p { margin:0 0 8px; color:#cdd9ed; font-size:14px; }
+  .tile p:last-child, .tile ul:last-child { margin-bottom:0; }
+  ul { margin:6px 0 0; padding-left:20px; }
+  li { margin:4px 0; color:#d4def1; }
+  .small { color:var(--muted); font-size:13px; }
+  .callout { border-left:3px solid var(--accent); background:#0e1830; padding:12px 14px; border-radius:0 10px 10px 0; color:#dce8ff; margin-top:14px; font-size:14px; }
+  .callout.good { border-left-color:var(--green); background:#0e1d1b; color:#d9f6ec; }
+  .callout.warn { border-left-color:var(--amber); background:#1b1a17; color:#f4e7cc; }
+  .callout.fun { border-left-color:var(--violet); background:#17142b; color:#e8e0ff; }
+  .callout strong { color:#fff; }
+  .steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  .step { background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:14px; display:flex; flex-direction:column; min-height:245px; }
+  .step .top { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:7px; }
+  .step .n { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#9fb6e3; font-weight:700; }
+  .step h3 { margin:0 0 6px; font-size:16px; }
+  .step p { margin:0 0 7px; color:#cbd8ee; font-size:13.5px; }
+  .step ul { padding-left:18px; font-size:13.2px; }
+  .step .gate { margin-top:auto; padding-top:10px; border-top:1px dashed var(--line-2); font-size:12.5px; color:#bcd0f1; }
+  .step .gate strong { color:var(--green); }
+  .step.now { border-color:#6b5a2f; }
+  .step.done { border-color:#2f6b4f; }
+  .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px; }
+  table { width:100%; min-width:700px; border-collapse:collapse; font-size:13.5px; }
+  th,td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#0e1930; color:#c9d9f5; font-size:12.5px; }
+  td { color:#d5def0; }
+  tr:last-child td { border-bottom:0; }
+  td.k { color:#f0f5ff; font-weight:600; white-space:nowrap; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.9em; color:#cfe0ff; background:var(--panel-3); border:1px solid #1c2942; border-radius:5px; padding:1px 5px; }
+  .code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px; line-height:1.55; color:#d6e4ff; background:var(--panel-3); border:1px solid var(--line); border-radius:10px; padding:12px 13px; overflow-x:auto; white-space:pre; margin-top:10px; }
+  footer { border-top:1px solid var(--line); padding:20px 0 36px; color:var(--muted); font-size:13px; }
+  @media (max-width:1000px) { .steps { grid-template-columns:repeat(2,minmax(0,1fr)); } .grid-3 { grid-template-columns:1fr; } }
+  @media (max-width:720px) { .wrap { padding:0 15px; } .grid-2, .steps { grid-template-columns:1fr; } .card-head { padding:14px 15px 12px; } .pad { padding:15px; } .step { min-height:0; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">Neo System · visual operating manual</p>
+    <h1>How the system works — and the exact setup order</h1>
+    <p class="lede">One screen, six layers, one loop. Obsidian holds the knowledge. Notion is the cockpit. NotebookLM is a disposable reading room. Compute is disposable. Atlas VTT and Anki 3D Forest stay on the fun shelf.</p>
+    <div class="chips">
+      <span class="chip done">Obsidian = canon</span>
+      <span class="chip next">Notion = cockpit</span>
+      <span class="chip">NotebookLM = reading room</span>
+      <span class="chip">Compute = disposable</span>
+      <span class="chip fun">VTT + Anki forest = fun shelf</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Visual map -->
+  <section class="card" id="map">
+    <div class="card-head">
+      <div>
+        <h2>The whole system on one screen</h2>
+        <p>Capture lands in one inbox. Triage sends raw material, distilled knowledge, or commitments to exactly one place. Drafts return to <code>35 Briefs</code> before anything is promoted. Compute never holds canon.</p>
+      </div>
+      <span class="tag">static SVG · offline</span>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 1200 760" role="img" aria-labelledby="map-title map-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="map-title">Neo System flow</title>
+        <desc id="map-desc">Capture feeds 05 Inbox, then triage routes raw sources to 99 Provenance, distilled ideas to the Obsidian canon, and commitments to Notion. The canon feeds the study loop and thinking lenses. NotebookLM and agents return drafts to 35 Briefs. A job spec goes through SSH and Slurm to remote compute and returns artifacts and manifests to provenance. Creative projects, Atlas VTT, and Anki 3D Forest stay separate.</desc>
+        <defs>
+          <marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7e97c4"/></marker>
+          <marker id="ag" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7ee2b8"/></marker>
+          <marker id="av" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c4b5fd"/></marker>
+          <marker id="aa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f6c177"/></marker>
+          <marker id="ac" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff9b8e"/></marker>
+          <style>
+            .zone{fill:#0c1529;stroke:#22304d;stroke-width:1.2}
+            .zl{fill:#8fa9d6;font-size:11px;letter-spacing:1.6px;font-weight:700}
+            .bx{fill:#121d36;stroke:#2c3d60;stroke-width:1.2}
+            .green{fill:#102a25;stroke:#3d8b70;stroke-width:1.5}
+            .violet{fill:#1a1732;stroke:#584a93;stroke-width:1.2}
+            .amber{fill:#2a2215;stroke:#7a5b2a;stroke-width:1.2}
+            .coral{fill:#2a1a19;stroke:#7a4640;stroke-width:1.2}
+            .blue{fill:#102038;stroke:#2e4e78;stroke-width:1.2}
+            .tt{fill:#e8eefc;font-size:13px;font-weight:650}
+            .ss{fill:#a9b9d4;font-size:10.5px}
+            .xs{fill:#8096bd;font-size:9.5px}
+            .ln{fill:none;stroke:#7e97c4;stroke-width:1.5;marker-end:url(#a)}
+            .lg{fill:none;stroke:#7ee2b8;stroke-width:1.5;marker-end:url(#ag)}
+            .lv{fill:none;stroke:#c4b5fd;stroke-width:1.5;marker-end:url(#av);stroke-dasharray:5 4}
+            .la{fill:none;stroke:#f6c177;stroke-width:1.5;marker-end:url(#aa);stroke-dasharray:5 4}
+            .lc{fill:none;stroke:#ff9b8e;stroke-width:1.5;marker-end:url(#ac)}
+          </style>
+        </defs>
+
+        <!-- zones -->
+        <rect class="zone" x="20" y="18" width="1160" height="118" rx="14"/>
+        <text class="zl" x="38" y="41">1 · CAPTURE — FAST, ONE FRONT DOOR</text>
+
+        <rect class="zone" x="20" y="156" width="710" height="340" rx="14" style="stroke:#3d8b70"/>
+        <text class="zl" x="38" y="180" style="fill:#9edfc9">2 · OBSIDIAN CANON — brains · SOURCE OF TRUTH</text>
+
+        <rect class="zone" x="760" y="156" width="420" height="170" rx="14" style="stroke:#584a93"/>
+        <text class="zl" x="778" y="180" style="fill:#cbbcf7">3 · THINK — LENSES, NOT HOMES</text>
+
+        <rect class="zone" x="760" y="346" width="420" height="150" rx="14" style="stroke:#7a5b2a"/>
+        <text class="zl" x="778" y="370" style="fill:#f3d49d">4 · NOTION COCKPIT</text>
+
+        <rect class="zone" x="20" y="516" width="710" height="160" rx="14" style="stroke:#7a4640"/>
+        <text class="zl" x="38" y="540" style="fill:#ffb7ad">5 · COMPUTE — DISPOSABLE BURST</text>
+
+        <rect class="zone" x="760" y="516" width="420" height="160" rx="14" style="stroke:#514485"/>
+        <text class="zl" x="778" y="540" style="fill:#d8cbff">6 · SEPARATE LANES + FUN SHELF</text>
+
+        <!-- capture cards -->
+        <rect class="bx blue" x="38" y="58" width="204" height="62" rx="10"/>
+        <text class="tt" x="52" y="82">Web · screenshot · PDF</text>
+        <text class="ss" x="52" y="99">clipper / save → 05 Inbox</text>
+
+        <rect class="bx blue" x="260" y="58" width="204" height="62" rx="10"/>
+        <text class="tt" x="274" y="82">Quick voice</text>
+        <text class="ss" x="274" y="99">Handy → 05 Inbox</text>
+
+        <rect class="bx blue" x="482" y="58" width="204" height="62" rx="10"/>
+        <text class="tt" x="496" y="82">Long audio / video</text>
+        <text class="ss" x="496" y="99">Buzz → transcript</text>
+
+        <rect class="bx blue" x="704" y="58" width="204" height="62" rx="10"/>
+        <text class="tt" x="718" y="82">Papers · citations</text>
+        <text class="ss" x="718" y="99">Zotero → PDF stays there</text>
+
+        <rect class="bx green" x="932" y="58" width="230" height="62" rx="10"/>
+        <text class="tt" x="948" y="82">→ 05 Inbox</text>
+        <text class="ss" x="948" y="99">one front door; nothing organized yet</text>
+
+        <!-- capture arrows down to inbox -->
+        <path class="ln" d="M 140 120 C 140 152, 120 172, 112 200"/>
+        <path class="ln" d="M 330 120 C 330 152, 210 170, 158 200"/>
+
+        <!-- canon row 1 -->
+        <rect class="bx green" x="40" y="200" width="180" height="64" rx="10"/>
+        <text class="tt" x="54" y="225">05 Inbox</text>
+        <text class="ss" x="54" y="242">unfiled capture</text>
+
+        <rect class="bx" x="250" y="200" width="200" height="64" rx="10"/>
+        <text class="tt" x="264" y="225">Triage</text>
+        <text class="ss" x="264" y="242">2 minutes, one item</text>
+
+        <rect class="bx" x="480" y="200" width="220" height="64" rx="10"/>
+        <text class="tt" x="494" y="225">99 Provenance</text>
+        <text class="ss" x="494" y="242">raw sources · hashes · manifests</text>
+
+        <path class="ln" d="M 220 232 L 250 232"/>
+        <path class="ln" d="M 450 222 L 480 222"/>
+
+        <!-- canon row 2 -->
+        <rect class="bx green" x="40" y="300" width="360" height="86" rx="10"/>
+        <text class="tt" x="56" y="326" style="font-size:14px">10–60 · Study Atlas canon</text>
+        <text class="ss" x="56" y="345">10 Atlas · 20 Atlas Items · 30 Concepts</text>
+        <text class="ss" x="56" y="361">40 Maps · 50 Learning Methods · 60 Templates</text>
+        <text class="xs" x="56" y="377">distilled, linked, human-owned knowledge</text>
+
+        <rect class="bx green" x="480" y="300" width="220" height="86" rx="10"/>
+        <text class="tt" x="494" y="326" style="font-size:14px">35 Briefs</text>
+        <text class="ss" x="494" y="345">AI / NotebookLM drafts</text>
+        <text class="ss" x="494" y="361">status + sources + verification</text>
+        <text class="xs" x="494" y="377">promote only after checking</text>
+
+        <path class="ln" d="M 350 264 C 350 286, 310 280, 280 300"/>
+        <text class="xs" x="302" y="279" style="fill:#9edfc9">idea → distill</text>
+
+        <!-- canon row 3 -->
+        <rect class="bx green" x="40" y="420" width="360" height="52" rx="10"/>
+        <text class="tt" x="56" y="443" style="font-size:12.5px">Study loop · retrieve → solve → classify error → schedule</text>
+        <text class="xs" x="56" y="459">the only step that creates mastery</text>
+        <path class="lg" d="M 220 386 L 220 420"/>
+        <text class="xs" x="228" y="408" style="fill:#9edfc9">use</text>
+
+        <!-- triage to notion -->
+        <path class="la" d="M 350 264 L 350 282 L 716 282 L 716 392 L 760 392"/>
+
+        <!-- canon to think -->
+        <path class="lv" d="M 400 300 L 400 289 L 742 289 L 742 205 L 760 205"/>
+        <text class="xs" x="560" y="276" style="fill:#cbbcf7">bounded pack (5–20 notes)</text>
+
+        <!-- think boxes -->
+        <rect class="bx violet" x="776" y="188" width="388" height="44" rx="9"/>
+        <text class="tt" x="790" y="207" style="font-size:12.5px">NotebookLM · source-grounded reading room</text>
+        <text class="xs" x="790" y="222">public / course material only · one topic per pack</text>
+
+        <rect class="bx violet" x="776" y="244" width="186" height="64" rx="9"/>
+        <text class="tt" x="790" y="267" style="font-size:12.5px">oMLX · local</text>
+        <text class="ss" x="790" y="283" style="font-size:10px">private drafts</text>
+        <text class="xs" x="790" y="297">loopback only</text>
+
+        <rect class="bx violet" x="978" y="244" width="186" height="64" rx="9"/>
+        <text class="tt" x="992" y="267" style="font-size:12.5px">Agents + MCP</text>
+        <text class="ss" x="992" y="283" style="font-size:10px">read · search · draft</text>
+        <text class="xs" x="992" y="297">no delete; no SSH</text>
+
+        <!-- think to briefs -->
+        <path class="lg" d="M 760 310 C 736 310, 724 342, 700 342"/>
+
+        <!-- notion cards -->
+        <rect class="bx amber" x="776" y="380" width="388" height="44" rx="9"/>
+        <text class="tt" x="790" y="399" style="font-size:12.5px">Now · Tasks · synced graph view</text>
+        <text class="xs" x="790" y="414">deadlines, next actions, project status; each row opens its vault note</text>
+
+        <rect class="bx amber" x="776" y="434" width="388" height="46" rx="9"/>
+        <text class="tt" x="790" y="454" style="font-size:12.5px">Widgets · mood · visual home</text>
+        <text class="xs" x="790" y="469">skin and navigation only — never storage</text>
+
+        <!-- canon <-> notion short link -->
+        <path class="la" d="M 730 412 L 760 412"/>
+        <text class="xs" x="656" y="407" style="fill:#e8c994">metadata + links</text>
+
+        <!-- compute -->
+        <rect class="bx coral" x="36" y="556" width="138" height="68" rx="9"/>
+        <text class="tt" x="50" y="580" style="font-size:12.5px">Job spec</text>
+        <text class="ss" x="50" y="596" style="font-size:10px">inputs · hash</text>
+        <text class="xs" x="50" y="610">limits · data class</text>
+
+        <rect class="bx coral" x="190" y="556" width="138" height="68" rx="9"/>
+        <text class="tt" x="204" y="580" style="font-size:12.5px">SSH + tmux</text>
+        <text class="ss" x="204" y="596" style="font-size:10px">durable session</text>
+        <text class="xs" x="204" y="610">job ID · log path</text>
+
+        <rect class="bx coral" x="344" y="556" width="170" height="68" rx="9"/>
+        <text class="tt" x="358" y="580" style="font-size:12.5px">Slurm / launcher</text>
+        <text class="ss" x="358" y="596" style="font-size:10px">scheduler first</text>
+        <text class="xs" x="358" y="610">never heavy work on login node</text>
+
+        <rect class="bx coral" x="530" y="556" width="178" height="68" rx="9"/>
+        <text class="tt" x="544" y="580" style="font-size:12.5px">HPC / lab / cloud</text>
+        <text class="ss" x="544" y="596" style="font-size:10px">MinerU · training · pipelines</text>
+        <text class="xs" x="544" y="610">approved targets + data only</text>
+
+        <path class="lc" d="M 174 590 L 190 590"/>
+        <path class="lc" d="M 328 590 L 344 590"/>
+        <path class="lc" d="M 514 590 L 530 590"/>
+
+        <!-- compute return -->
+        <path class="lg" d="M 619 556 L 619 496"/>
+        <text class="xs" x="628" y="512" style="fill:#9edfc9">artifacts + manifest + logs → verify → 99 Provenance / 90 Assets · clean scratch</text>
+
+        <!-- fun shelf -->
+        <rect class="bx" x="776" y="556" width="188" height="58" rx="9" style="fill:#1a1732;stroke:#584a93"/>
+        <text class="tt" x="790" y="578" style="font-size:12.5px">Creative projects</text>
+        <text class="xs" x="790" y="594">DeepMuse · PhotoCraft · OpenCut</text>
+        <text class="xs" x="790" y="606">own folders, linked when done</text>
+
+        <rect class="bx" x="976" y="556" width="188" height="58" rx="9" style="fill:#201a35;stroke:#6b5a9d"/>
+        <text class="tt" x="990" y="578" style="font-size:12.5px">Fun shelf</text>
+        <text class="xs" x="990" y="594">Atlas VTT · Anki 3D Forest</text>
+        <text class="xs" x="990" y="606">separate · no automation</text>
+
+        <text class="xs" x="776" y="638" style="fill:#a99bd6">Allowed to be fun and unintegrated. No vault writes; no data obligations.</text>
+
+        <!-- boundaries strip -->
+        <rect x="20" y="696" width="1160" height="48" rx="11" fill="#0e1830" stroke="#22304d"/>
+        <text class="tt" x="38" y="716" style="font-size:12px">Three boundaries that keep it thin</text>
+        <text class="ss" x="38" y="733">1 · No PHI, DUA/IRB data, credentials, or SSH details in vault / Notion / NotebookLM / cloud.   2 · One task system, one canon, one chat surface.   3 · Remote compute never holds the only copy.</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:#7ee2b8"></i>canon / return path</span>
+      <span><i class="dot" style="background:#c4b5fd"></i>lens / fun shelf</span>
+      <span><i class="dot" style="background:#f6c177"></i>metadata only</span>
+      <span><i class="dot" style="background:#ff9b8e"></i>execution</span>
+      <span><i class="dot" style="background:#7e97c4"></i>capture</span>
+    </div>
+    <p class="dg-note">The only arrows that make knowledge are the green ones that come back to Obsidian. Everything else is capture, a view, or execution.</p>
+  </section>
+
+  <!-- Setup order -->
+  <section class="card" id="setup">
+    <div class="card-head">
+      <div>
+        <h2>Exact setup order — do these in sequence</h2>
+        <p>Status right now: Phase 0 is mostly done. Do not skip to the bench. Each phase has one test; if the test fails, fix that before adding the next layer.</p>
+      </div>
+      <span class="tag next">start at phase 0</span>
+    </div>
+    <div class="pad">
+      <div class="steps">
+        <div class="step done">
+          <div class="top"><span class="n">Phase 0</span><span class="tag done">done</span></div>
+          <h3>Protect the vault</h3>
+          <ul>
+            <li>Done: <code>05 Inbox</code>, <code>35 Briefs</code>, templates, <code>.gitignore</code>, local git commit <code>615b972</code>.</li>
+            <li>Done: public GitHub repo <code>Misiere/brains</code> pushed.</li>
+            <li>Remote is public, as you authorized; no secrets/PHI in the vault.</li>
+            <li>Test a restore from the remote clone.</li>
+          </ul>
+          <div class="gate"><strong>Done when:</strong> <code>git status</code> is clean and the repo is reachable.</div>
+        </div>
+        <div class="step now">
+          <div class="top"><span class="n">Phase 1</span><span class="tag next">next</span></div>
+          <h3>Make Obsidian feel like an OS</h3>
+          <ul>
+            <li>Bases is already enabled (core).</li>
+            <li>Install <strong>Notebook Navigator</strong>.</li>
+            <li>Install <strong>Templater</strong>; template folder = <code>60 Templates</code>.</li>
+            <li>Keep Study Atlas City. Install nothing else yet.</li>
+          </ul>
+          <div class="gate"><strong>Done when:</strong> you can browse with Notebook Navigator and insert the Capture/Brief template.</div>
+        </div>
+        <div class="step now">
+          <div class="top"><span class="n">Phase 2</span><span class="tag next">next</span></div>
+          <h3>Build the Notion cockpit</h3>
+          <ul>
+            <li>One <strong>Now</strong> page, one <strong>Tasks</strong> DB.</li>
+            <li>Fields: Task · Status · Due · Project · Vault link · Next action.</li>
+            <li>Add 3–5 real tasks only.</li>
+            <li>Export old Notion note pages once; move unique notes to Obsidian.</li>
+            <li>Optional later: synced graph custom block + widgets.</li>
+          </ul>
+          <div class="gate"><strong>Done when:</strong> every task opens its vault note; no note body lives in Notion.</div>
+        </div>
+        <div class="step">
+          <div class="top"><span class="n">Phase 3</span><span class="tag">later</span></div>
+          <h3>Capture + ingest one item</h3>
+          <ul>
+            <li>Install <strong>Handy</strong>; test one 20-second dictation.</li>
+            <li>Install <strong>Buzz</strong> later for one long audio file.</li>
+            <li>Install <strong>MarkItDown</strong>; convert one ordinary PDF.</li>
+            <li>Raw extraction → <code>99 Provenance</code>; one distilled note → atlas.</li>
+          </ul>
+          <div class="gate"><strong>Done when:</strong> one PDF and one voice memo become sourced notes in under 5 minutes.</div>
+        </div>
+      </div>
+
+      <div class="steps" style="margin-top:12px">
+        <div class="step">
+          <div class="top"><span class="n">Phase 4</span><span class="tag">later</span></div>
+          <h3>Run one thinking loop</h3>
+          <ul>
+            <li>Export 5–20 related notes/PDFs to <code>90 Assets/exports/notebooklm/&lt;date-topic&gt;/</code>.</li>
+            <li>Add <code>SHA256SUMS</code> + <code>manifest.json</code>.</li>
+            <li>Ask NotebookLM for one brief + one question set.</li>
+            <li>Save only the brief to <code>35 Briefs</code>; verify one claim; promote it.</li>
+            <li>Do three study-loop reps.</li>
+          </ul>
+          <div class="gate"><strong>Done when:</strong> the brief has sources and <code>status: draft</code>; one checked claim is in canon.</div>
+        </div>
+        <div class="step">
+          <div class="top"><span class="n">Phase 5</span><span class="tag">later</span></div>
+          <h3>Local models + MCP</h3>
+          <ul>
+            <li>Install <strong>oMLX</strong>; keep it on <code>127.0.0.1</code>.</li>
+            <li>Add three MCP servers only: vault, Zotero, Notion tasks.</li>
+            <li>Vault MCP: read/search/create draft only.</li>
+            <li>No SSH MCP, no NotebookLM scraper, no delete.</li>
+            <li>Tokens in Keychain only.</li>
+          </ul>
+          <div class="gate"><strong>Done when:</strong> an agent can create a draft in <code>05 Inbox</code>/<code>35 Briefs</code> but cannot delete or move canon.</div>
+        </div>
+        <div class="step">
+          <div class="top"><span class="n">Phase 6</span><span class="tag">later</span></div>
+          <h3>One harmless compute burst</h3>
+          <ul>
+            <li>Complete SSH aliases from the local-only roster (currently only <code>peabrain</code>, <code>pibrain</code>, <code>prebrain</code>).</li>
+            <li>Job spec: inputs + sha256, command, limits, data class.</li>
+            <li>Run via SSH + tmux or Slurm/launcher.</li>
+            <li>Fetch artifacts + manifest + logs; verify; save job note; clean scratch.</li>
+          </ul>
+          <div class="gate"><strong>Done when:</strong> a dropped connection does not lose the job; hashes match; remote scratch is gone.</div>
+        </div>
+        <div class="step">
+          <div class="top"><span class="n">Phase 7</span><span class="tag fun">optional</span></div>
+          <h3>Bench + fun shelf</h3>
+          <ul>
+            <li>Timebox at most one bench tool: LumaRing, Graphify, Paper2Agent, D2, Kodama, Translation Lens.</li>
+            <li>Keep <strong>Atlas VTT</strong> and <strong>Anki 3D Forest</strong> separate and fun.</li>
+            <li>Creative lanes: DeepMuse, PhotoCraft, OpenCut, etc.</li>
+            <li>No project lane writes directly into canon.</li>
+          </ul>
+          <div class="gate"><strong>Done when:</strong> the bench tool replaced a step or was removed; fun stays fun.</div>
+        </div>
+      </div>
+
+      <div class="callout good"><strong>Do this today (15 minutes):</strong> say yes/skip to the backup → install Notebook Navigator + Templater → create the Notion Now page and Tasks database. That is the whole next move.</div>
+    </div>
+  </section>
+
+  <!-- Where things go + daily -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>Where each thing goes — and the daily loop</h2>
+        <p>Use this table when you do not know where something belongs. If it is not in the table, it is a worker, a view, or a fun lane.</p>
+      </div>
+    </div>
+    <div class="pad">
+      <div class="grid-2">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>What you have</th><th>Where it goes</th></tr></thead>
+            <tbody>
+              <tr><td class="k">Stray thought, link, PDF, screenshot, voice memo</td><td><code>05 Inbox</code></td></tr>
+              <tr><td class="k">Raw source, original file, hash, manifest</td><td><code>99 Provenance</code></td></tr>
+              <tr><td class="k">Distilled concept, map, method, question</td><td>Existing atlas folders: <code>10</code>–<code>60</code></td></tr>
+              <tr><td class="k">NotebookLM / AI answer</td><td><code>35 Briefs</code> as draft with sources</td></tr>
+              <tr><td class="k">Task, deadline, project status</td><td>Notion Tasks; link to vault note</td></tr>
+              <tr><td class="k">Large dataset, PDF library, DICOM</td><td>Zotero / SMB / lab storage; pointer + hash in vault</td></tr>
+              <tr><td class="k">Finished creative work</td><td>Project folder; link from vault if relevant</td></tr>
+              <tr><td class="k">VTT campaign or Anki forest</td><td>Fun shelf; separate, no automation</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div class="tile">
+            <h3>Daily · 10 minutes</h3>
+            <ol>
+              <li>Capture into <code>05 Inbox</code>.</li>
+              <li>Triage one item: raw → <code>99 Provenance</code>; idea → atlas; commitment → Notion.</li>
+              <li>One study-loop rep; log one error if you miss.</li>
+              <li>At most one AI question; save the useful answer to <code>35 Briefs</code>.</li>
+              <li>Commit: <code>git add -A &amp;&amp; git commit</code>.</li>
+            </ol>
+          </div>
+          <div class="tile" style="margin-top:12px">
+            <h3>Weekly · 30 minutes</h3>
+            <ol>
+              <li>Empty <code>05 Inbox</code>.</li>
+              <li>One pack → one NotebookLM brief → verify → promote.</li>
+              <li>Reconcile Notion dates, tasks, and links.</li>
+              <li>Pick next week’s retrieval set from error logs.</li>
+              <li>Confirm backup; test one bench item only if it has a job.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="callout warn"><strong>Never:</strong> no PHI/DUA data, credentials, or SSH roster in the vault, Notion, NotebookLM, git, or cloud. No agent deletes or moves canon. No second editable copy of every note. No remote machine holding the only copy of a result.</div>
+    </div>
+  </section>
+
+  <!-- Quick commands -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>Exact commands for the two things that need them</h2>
+        <p>Everything else is done through Obsidian or Notion’s interface.</p>
+      </div>
+      <span class="tag">copy / paste</span>
+    </div>
+    <div class="pad">
+      <div class="grid-2">
+        <div>
+          <h3 style="margin:0 0 6px;font-size:15px">1 · Backup (done)</h3>
+          <div class="code">cd "$HOME/Library/Mobile Documents/com~apple~CloudDocs/brains"
+git remote -v
+git status
+git log -1
+gh repo view Misiere/brains --json url,visibility</div>
+          <p class="small" style="margin-top:8px">Public repo: notes, settings, templates, assets, provenance only. The local-only access roster is not included.</p>
+        </div>
+        <div>
+          <h3 style="margin:0 0 6px;font-size:15px">2 · NotebookLM pack + MarkItDown test</h3>
+          <div class="code">uv tool install markitdown
+mkdir -p "$HOME/Documents/NeoStaging"
+markitdown "/path/to/one.pdf" -o "$HOME/Documents/NeoStaging/one.md"
+
+cd "$HOME/Library/Mobile Documents/com~apple~CloudDocs/brains"
+mkdir -p "90 Assets/exports/notebooklm/$(date +%F)-topic"
+# copy 5–20 notes/PDFs into that folder, then:
+shasum -a 256 "90 Assets/exports/notebooklm/$(date +%F)-topic"/* \
+  > "90 Assets/exports/notebooklm/$(date +%F)-topic/SHA256SUMS"</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Neo System · visual operating manual</strong> · static, offline, no scripts · full details in <code>00 Start/Neo System/00 - Read Me.md</code>, <code>01 - Tool Registry.md</code>, and <code>02 - Setup Queue.md</code>. Fun shelf: Atlas VTT + Anki 3D Forest — separate, allowed, unintegrated.</p>
+  </div>
+</footer>
+
+</body>
+</html>

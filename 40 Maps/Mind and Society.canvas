@@ -1,0 +1,246 @@
+{
+  "nodes": [
+    {
+      "id": "perceptualset",
+      "type": "file",
+      "file": "30 Concepts/mind-and-society/perceptualset - perceptual-set.md",
+      "x": 3600,
+      "y": 3400,
+      "width": 360,
+      "height": 170,
+      "color": "#ffd6a5"
+    },
+    {
+      "id": "gestalt",
+      "type": "file",
+      "file": "30 Concepts/mind-and-society/gestalt - gestalt-grouping-and-illusions.md",
+      "x": 4020,
+      "y": 3400,
+      "width": 360,
+      "height": 170,
+      "color": "#ffd6a5"
+    },
+    {
+      "id": "attentionpsy",
+      "type": "file",
+      "file": "30 Concepts/mind-and-society/attentionpsy - attention-and-visual-search.md",
+      "x": 4440,
+      "y": 3400,
+      "width": 360,
+      "height": 170,
+      "color": "#ffd6a5"
+    },
+    {
+      "id": "memorysys",
+      "type": "file",
+      "file": "30 Concepts/mind-and-society/memorysys - memory-systems.md",
+      "x": 4860,
+      "y": 3400,
+      "width": 360,
+      "height": 170,
+      "color": "#ffd6a5"
+    },
+    {
+      "id": "classical",
+      "type": "file",
+      "file": "30 Concepts/mind-and-society/classical - classical-conditioning.md",
+      "x": 3600,
+      "y": 3630,
+      "width": 360,
+      "height": 170,
+      "color": "#ffd6a5"
+    },
+    {
+      "id": "operant",
+      "type": "file",
+      "file": "30 Concepts/mind-and-society/operant - operant-conditioning.md",
+      "x": 4020,
+      "y": 3630,
+      "width": 360,
+      "height": 170,
+      "color": "#ffd6a5"
+    },
+    {
+      "id": "emotion",
+      "type": "file",
+      "file": "30 Concepts/mind-and-society/emotion - theories-of-emotion.md",
+      "x": 4440,
+      "y": 3630,
+      "width": 360,
+      "height": 170,
+      "color": "#ffd6a5"
+    },
+    {
+      "id": "stress",
+      "type": "file",
+      "file": "30 Concepts/mind-and-society/stress - stress-and-adaptation.md",
+      "x": 4860,
+      "y": 3630,
+      "width": 360,
+      "height": 170,
+      "color": "#ffd6a5"
+    },
+    {
+      "id": "yerkes",
+      "type": "file",
+      "file": "30 Concepts/mind-and-society/yerkes - yerkesdodson-law.md",
+      "x": 3600,
+      "y": 3860,
+      "width": 360,
+      "height": 170,
+      "color": "#ffd6a5"
+    },
+    {
+      "id": "piaget",
+      "type": "file",
+      "file": "30 Concepts/mind-and-society/piaget - cognitive-development.md",
+      "x": 4020,
+      "y": 3860,
+      "width": 360,
+      "height": 170,
+      "color": "#ffd6a5"
+    },
+    {
+      "id": "attribution",
+      "type": "file",
+      "file": "30 Concepts/mind-and-society/attribution - attribution.md",
+      "x": 4440,
+      "y": 3860,
+      "width": 360,
+      "height": 170,
+      "color": "#ffd6a5"
+    },
+    {
+      "id": "bystander",
+      "type": "file",
+      "file": "30 Concepts/mind-and-society/bystander - bystander-effect.md",
+      "x": 4860,
+      "y": 3860,
+      "width": 360,
+      "height": 170,
+      "color": "#ffd6a5"
+    },
+    {
+      "id": "sleep",
+      "type": "file",
+      "file": "30 Concepts/mind-and-society/sleep - sleep-stages-and-circadian-rhythm.md",
+      "x": 3600,
+      "y": 4090,
+      "width": 360,
+      "height": 170,
+      "color": "#ffd6a5"
+    },
+    {
+      "id": "neglect",
+      "type": "file",
+      "file": "30 Concepts/mind-and-society/neglect - spatial-neglect-and-clock-drawing.md",
+      "x": 4020,
+      "y": 4090,
+      "width": 360,
+      "height": 170,
+      "color": "#ffd6a5"
+    },
+    {
+      "id": "prejudice",
+      "type": "file",
+      "file": "30 Concepts/mind-and-society/prejudice - prejudice-and-discrimination.md",
+      "x": 4440,
+      "y": 4090,
+      "width": 360,
+      "height": 170,
+      "color": "#ffd6a5"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-180",
+      "fromNode": "perceptualset",
+      "fromSide": "right",
+      "toNode": "gestalt",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "shapes — Expectations decide which grouping we see in an ambiguous figure."
+    },
+    {
+      "id": "edge-182",
+      "fromNode": "perceptualset",
+      "fromSide": "right",
+      "toNode": "attentionpsy",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "guides — Expectation tells attention where to look first."
+    },
+    {
+      "id": "edge-184",
+      "fromNode": "perceptualset",
+      "fromSide": "right",
+      "toNode": "prejudice",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "at scale — Stereotypes are learned expectations applied to people."
+    },
+    {
+      "id": "edge-186",
+      "fromNode": "classical",
+      "fromSide": "right",
+      "toNode": "operant",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "contrast — Pavlov pairs stimuli; Skinner pairs behaviour with consequences."
+    },
+    {
+      "id": "edge-188",
+      "fromNode": "emotion",
+      "fromSide": "right",
+      "toNode": "stress",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "feeds — Appraised threat activates the stress response."
+    },
+    {
+      "id": "edge-190",
+      "fromNode": "yerkes",
+      "fromSide": "right",
+      "toNode": "stress",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "describes — Moderate arousal helps; chronic high arousal harms."
+    },
+    {
+      "id": "edge-191",
+      "fromNode": "memorysys",
+      "fromSide": "right",
+      "toNode": "piaget",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "develops — Working-memory capacity grows through childhood."
+    },
+    {
+      "id": "edge-192",
+      "fromNode": "attribution",
+      "fromSide": "right",
+      "toNode": "prejudice",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "sustains — Explaining group differences by character, not circumstance."
+    },
+    {
+      "id": "edge-193",
+      "fromNode": "bystander",
+      "fromSide": "right",
+      "toNode": "attribution",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "situation wins — Situational pressure explains inaction better than character."
+    },
+    {
+      "id": "edge-194",
+      "fromNode": "sleep",
+      "fromSide": "right",
+      "toNode": "memorysys",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "consolidates — Sleep after learning stabilises new memories."
+    }
+  ]
+}

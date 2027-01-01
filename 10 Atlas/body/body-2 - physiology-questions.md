@@ -1,0 +1,165 @@
+---
+type: atlas-section
+source: study.html#body-2
+subject: body
+tags:
+- atlas/subject/body
+---
+
+# Physiology questions
+
+- Why does folate help pregnant women?
+- How do ovaries eventually produce estrogen and progesterone?
+- How does the zona pellucida form?
+- When exactly can a follicle burst?
+- How does FSH stimulate the growth of follicles?
+- What is implantation in pregnancy and why does it occur the way it does?
+- How and when does the corpus luteum stop producing progesterone?
+- Why does progesterone inhibit GnRH?
+- Which androgens do Leydig cells make besides testosterone?
+- When is a vagal maneuver such as Valsalva used for an arrhythmia? (hint: a regular, narrow-complex tachycardia with no visible P waves)
+- How does the width of the QRS complex (wide or narrow) show where an arrhythmia starts?
+- How does thiazide increase risk of gout?
+- Where does water go after it leaves the collecting duct (the medullary interstitium, then the vasa recta)?
+- How does the interstitium around the collecting duct differ from that around the thick ascending limb?
+- What factors determine our tidal volume?
+- Why is the ventilation center in the medulla oblongata?
+- What specific chemoreceptors monitor various aspects of our blood?
+- What makes the respiratory rate increase (CO₂, H⁺, low O₂)?
+- What antibodies cover various mucosal surfaces?
+- What occurs following damage to the artery of Adamkiewicz?
+- Why are the dorsal columns spared after anterior spinal artery occlusion?
+- Why does gangrene occur in diabetes?
+- How do actin and myosin generate force in a real movement, like lifting a cup?
+- Explain the sliding filament theory (hint: the power stroke pulls actin toward the M line, so the sarcomere shortens).
+- What breaks the cross-bridge in the sliding filament theory?
+- How does calcium return to the sarcoplasmic reticulum to end a contraction (SERCA)?
+- What are the 4 most common abnormal heart sounds and the differences between them?
+- What is a holosystolic murmur?
+- What does a high-pitched blowing imply about the heart?
+- What sounds abnormalities typically radiate to the axilla?
+- What does an early diastolic, decrescendo murmur suggest (aortic regurgitation)?
+- What is the left sternal edge?
+- What is ascites? What causes the bowel to float above fluid? (hint: tympanic note of bowel)
+- What are the respective purposes of angiotensin I and II? How do you convert them or stop conversion?
+- How is aldosterone secretion regulated?
+- How does metformin lower blood glucose? (hint: it activates AMPK and cuts glucose output from the liver)
+- What is albumin?
+- What increases urine output (diuretics, alcohol, high blood glucose, low ADH)?
+- What is the mechanism behind LH beginning and eventual regulation of ovulation?
+- During specification, how do unevenly spread signals tell cells what to become?
+- How do signals set up the mesoderm, endoderm and ectoderm, and what does each become?
+- What type of cells are melanocytes derived from?
+- How are epithelial cells protected?
+- What is parenchyma?
+- What is Stroma?
+- How does the smooth ER detox, and what organs have the highest quantity?
+- How do parenchyma and stroma differ between organs?
+- How does a cell become multipotent?
+- What are the four communication methods between cells and how are they distributed in the body?
+- What are starling forces?
+- Is smooth muscle always under autonomic control?
+- Which organs have a basic functional unit like the nephron (for example the liver lobule or the alveolus)?
+- Why does calcium entry depolarize cells (for example the cardiac plateau and the SA node)?
+- What is secreted in large amounts following implantation?
+- How does a follicle develop and stay alive during the follicular phase?
+- What is the menstrual cycle?
+- What initiates the synthesis of sperm?
+- What happens during the cortical reaction after fertilization?
+- How does a solute's filtered load relate to its concentration in the filtrate?
+- What causes the arrector pili muscles to contract?
+- What changes in the heart and lungs when a baby takes its first breath (the foramen ovale and ductus arteriosus close)?
+- How do the hypothalamus and brainstem regulate heart rate?
+- How does interstitial fluid differ from the fluid inside the nephron?
+- In a nephron, what moves into and out of the blood, and what does that depend on?
+- What is the relationship between dermis, hypodermis, and epidermis?
+- What is the difference between pancreatic amylase and salivary amylase?
+- At what blood glucose does glucose appear in urine (the renal threshold, about 180 mg/dL), and why?
+- How is the hypothalamus stimulated by heat?
+- When does the body defend blood volume even at the cost of osmolarity (for example after severe bleeding)?
+- Where in the kidney is the interstitium least concentrated (the cortex), and why?
+- What is the relationship between interstitium and filtrate?
+- What does a high medullary interstitial solute concentration let the kidney do?
+- What capillary is found surrounding the loop of Henle and what is it adjacent to?
+- Why do estrogen and progesterone fall when implantation does not occur? (hint: without hCG the corpus luteum dies)
+- How is a syndrome different from a disease, and both from a disorder?
+- What is Pott's disease (spinal tuberculosis), and how does it arise?
+
+## Individual items
+
+- [[20 Atlas Items/body/body-2-001 - why-does-folate-help-pregnant-women|body-2-001]]
+- [[20 Atlas Items/body/body-2-002 - how-do-ovaries-eventually-produce-estrogen-and-progesterone|body-2-002]]
+- [[20 Atlas Items/body/body-2-003 - how-does-the-zona-pellucida-form|body-2-003]]
+- [[20 Atlas Items/body/body-2-004 - when-exactly-can-a-follicle-burst|body-2-004]]
+- [[20 Atlas Items/body/body-2-005 - how-does-fsh-stimulate-the-growth-of-follicles|body-2-005]]
+- [[20 Atlas Items/body/body-2-006 - what-is-implantation-in-pregnancy-and-why-does-it-occur-the-way-it-does|body-2-006]]
+- [[20 Atlas Items/body/body-2-007 - how-and-when-does-the-corpus-luteum-stop-producing-progesterone|body-2-007]]
+- [[20 Atlas Items/body/body-2-008 - why-does-progesterone-inhibit-gnrh|body-2-008]]
+- [[20 Atlas Items/body/body-2-009 - which-androgens-do-leydig-cells-make-besides-testosterone|body-2-009]]
+- [[20 Atlas Items/body/body-2-010 - when-is-a-vagal-maneuver-such-as-valsalva-used-for-an-arrhythmia-hint-a-|body-2-010]]
+- [[20 Atlas Items/body/body-2-011 - how-does-the-width-of-the-qrs-complex-wide-or-narrow-show-where-an-arrhy|body-2-011]]
+- [[20 Atlas Items/body/body-2-012 - how-does-thiazide-increase-risk-of-gout|body-2-012]]
+- [[20 Atlas Items/body/body-2-013 - where-does-water-go-after-it-leaves-the-collecting-duct-the-medullary-in|body-2-013]]
+- [[20 Atlas Items/body/body-2-014 - how-does-the-interstitium-around-the-collecting-duct-differ-from-that-ar|body-2-014]]
+- [[20 Atlas Items/body/body-2-015 - what-factors-determine-our-tidal-volume|body-2-015]]
+- [[20 Atlas Items/body/body-2-016 - why-is-the-ventilation-center-in-the-medulla-oblongata|body-2-016]]
+- [[20 Atlas Items/body/body-2-017 - what-specific-chemoreceptors-monitor-various-aspects-of-our-blood|body-2-017]]
+- [[20 Atlas Items/body/body-2-018 - what-makes-the-respiratory-rate-increase-co2-h-low-o2|body-2-018]]
+- [[20 Atlas Items/body/body-2-019 - what-antibodies-cover-various-mucosal-surfaces|body-2-019]]
+- [[20 Atlas Items/body/body-2-020 - what-occurs-following-damage-to-the-artery-of-adamkiewicz|body-2-020]]
+- [[20 Atlas Items/body/body-2-021 - why-are-the-dorsal-columns-spared-after-anterior-spinal-artery-occlusion|body-2-021]]
+- [[20 Atlas Items/body/body-2-022 - why-does-gangrene-occur-in-diabetes|body-2-022]]
+- [[20 Atlas Items/body/body-2-023 - how-do-actin-and-myosin-generate-force-in-a-real-movement-like-lifting-a|body-2-023]]
+- [[20 Atlas Items/body/body-2-024 - explain-the-sliding-filament-theory-hint-the-power-stroke-pulls-actin-to|body-2-024]]
+- [[20 Atlas Items/body/body-2-025 - what-breaks-the-cross-bridge-in-the-sliding-filament-theory|body-2-025]]
+- [[20 Atlas Items/body/body-2-026 - how-does-calcium-return-to-the-sarcoplasmic-reticulum-to-end-a-contracti|body-2-026]]
+- [[20 Atlas Items/body/body-2-027 - what-are-the-4-most-common-abnormal-heart-sounds-and-the-differences-bet|body-2-027]]
+- [[20 Atlas Items/body/body-2-028 - what-is-a-holosystolic-murmur|body-2-028]]
+- [[20 Atlas Items/body/body-2-029 - what-does-a-high-pitched-blowing-imply-about-the-heart|body-2-029]]
+- [[20 Atlas Items/body/body-2-030 - what-sounds-abnormalities-typically-radiate-to-the-axilla|body-2-030]]
+- [[20 Atlas Items/body/body-2-031 - what-does-an-early-diastolic-decrescendo-murmur-suggest-aortic-regurgita|body-2-031]]
+- [[20 Atlas Items/body/body-2-032 - what-is-the-left-sternal-edge|body-2-032]]
+- [[20 Atlas Items/body/body-2-033 - what-is-ascites-what-causes-the-bowel-to-float-above-fluid-hint-tympanic|body-2-033]]
+- [[20 Atlas Items/body/body-2-034 - what-are-the-respective-purposes-of-angiotensin-i-and-ii-how-do-you-conv|body-2-034]]
+- [[20 Atlas Items/body/body-2-035 - how-is-aldosterone-secretion-regulated|body-2-035]]
+- [[20 Atlas Items/body/body-2-036 - how-does-metformin-lower-blood-glucose-hint-it-activates-ampk-and-cuts-g|body-2-036]]
+- [[20 Atlas Items/body/body-2-037 - what-is-albumin|body-2-037]]
+- [[20 Atlas Items/body/body-2-038 - what-increases-urine-output-diuretics-alcohol-high-blood-glucose-low-adh|body-2-038]]
+- [[20 Atlas Items/body/body-2-039 - what-is-the-mechanism-behind-lh-beginning-and-eventual-regulation-of-ovu|body-2-039]]
+- [[20 Atlas Items/body/body-2-040 - during-specification-how-do-unevenly-spread-signals-tell-cells-what-to-b|body-2-040]]
+- [[20 Atlas Items/body/body-2-041 - how-do-signals-set-up-the-mesoderm-endoderm-and-ectoderm-and-what-does-e|body-2-041]]
+- [[20 Atlas Items/body/body-2-042 - what-type-of-cells-are-melanocytes-derived-from|body-2-042]]
+- [[20 Atlas Items/body/body-2-043 - how-are-epithelial-cells-protected|body-2-043]]
+- [[20 Atlas Items/body/body-2-044 - what-is-parenchyma|body-2-044]]
+- [[20 Atlas Items/body/body-2-045 - what-is-stroma|body-2-045]]
+- [[20 Atlas Items/body/body-2-046 - how-does-the-smooth-er-detox-and-what-organs-have-the-highest-quantity|body-2-046]]
+- [[20 Atlas Items/body/body-2-047 - how-do-parenchyma-and-stroma-differ-between-organs|body-2-047]]
+- [[20 Atlas Items/body/body-2-048 - how-does-a-cell-become-multipotent|body-2-048]]
+- [[20 Atlas Items/body/body-2-049 - what-are-the-four-communication-methods-between-cells-and-how-are-they-d|body-2-049]]
+- [[20 Atlas Items/body/body-2-050 - what-are-starling-forces|body-2-050]]
+- [[20 Atlas Items/body/body-2-051 - is-smooth-muscle-always-under-autonomic-control|body-2-051]]
+- [[20 Atlas Items/body/body-2-052 - which-organs-have-a-basic-functional-unit-like-the-nephron-for-example-t|body-2-052]]
+- [[20 Atlas Items/body/body-2-053 - why-does-calcium-entry-depolarize-cells-for-example-the-cardiac-plateau-|body-2-053]]
+- [[20 Atlas Items/body/body-2-054 - what-is-secreted-in-large-amounts-following-implantation|body-2-054]]
+- [[20 Atlas Items/body/body-2-055 - how-does-a-follicle-develop-and-stay-alive-during-the-follicular-phase|body-2-055]]
+- [[20 Atlas Items/body/body-2-056 - what-is-the-menstrual-cycle|body-2-056]]
+- [[20 Atlas Items/body/body-2-057 - what-initiates-the-synthesis-of-sperm|body-2-057]]
+- [[20 Atlas Items/body/body-2-058 - what-happens-during-the-cortical-reaction-after-fertilization|body-2-058]]
+- [[20 Atlas Items/body/body-2-059 - how-does-a-solute-s-filtered-load-relate-to-its-concentration-in-the-fil|body-2-059]]
+- [[20 Atlas Items/body/body-2-060 - what-causes-the-arrector-pili-muscles-to-contract|body-2-060]]
+- [[20 Atlas Items/body/body-2-061 - what-changes-in-the-heart-and-lungs-when-a-baby-takes-its-first-breath-t|body-2-061]]
+- [[20 Atlas Items/body/body-2-062 - how-do-the-hypothalamus-and-brainstem-regulate-heart-rate|body-2-062]]
+- [[20 Atlas Items/body/body-2-063 - how-does-interstitial-fluid-differ-from-the-fluid-inside-the-nephron|body-2-063]]
+- [[20 Atlas Items/body/body-2-064 - in-a-nephron-what-moves-into-and-out-of-the-blood-and-what-does-that-dep|body-2-064]]
+- [[20 Atlas Items/body/body-2-065 - what-is-the-relationship-between-dermis-hypodermis-and-epidermis|body-2-065]]
+- [[20 Atlas Items/body/body-2-066 - what-is-the-difference-between-pancreatic-amylase-and-salivary-amylase|body-2-066]]
+- [[20 Atlas Items/body/body-2-067 - at-what-blood-glucose-does-glucose-appear-in-urine-the-renal-threshold-a|body-2-067]]
+- [[20 Atlas Items/body/body-2-068 - how-is-the-hypothalamus-stimulated-by-heat|body-2-068]]
+- [[20 Atlas Items/body/body-2-069 - when-does-the-body-defend-blood-volume-even-at-the-cost-of-osmolarity-fo|body-2-069]]
+- [[20 Atlas Items/body/body-2-070 - where-in-the-kidney-is-the-interstitium-least-concentrated-the-cortex-an|body-2-070]]
+- [[20 Atlas Items/body/body-2-071 - what-is-the-relationship-between-interstitium-and-filtrate|body-2-071]]
+- [[20 Atlas Items/body/body-2-072 - what-does-a-high-medullary-interstitial-solute-concentration-let-the-kid|body-2-072]]
+- [[20 Atlas Items/body/body-2-073 - what-capillary-is-found-surrounding-the-loop-of-henle-and-what-is-it-adj|body-2-073]]
+- [[20 Atlas Items/body/body-2-074 - why-do-estrogen-and-progesterone-fall-when-implantation-does-not-occur-h|body-2-074]]
+- [[20 Atlas Items/body/body-2-075 - how-is-a-syndrome-different-from-a-disease-and-both-from-a-disorder|body-2-075]]
+- [[20 Atlas Items/body/body-2-076 - what-is-pott-s-disease-spinal-tuberculosis-and-how-does-it-arise|body-2-076]]

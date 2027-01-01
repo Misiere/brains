@@ -1,0 +1,131 @@
+---
+type: atlas-section
+source: study.html#cells-2
+subject: cells
+tags:
+- atlas/subject/cells
+---
+
+# Questions to answer
+
+- How and where can/does sperm travel?
+- How is a sperm (mature) formed?
+- What is the structure of a virus and why does it matter?
+- Why do microtubules grow and shrink (dynamic instability) in eukaryotic cells?
+- How do lysosomes digest and why?
+- What makes a protein made for secretion (characteristics)?
+- How is the nuclear membrane constructed?
+- How are centrioles formed?
+- Which organelles and proteins sit within a membrane, and how does that shape what they do?
+- How do kinesin and dynein carry cargo along microtubules, and in which directions?
+- How does an endosome decide where material will be transported?
+- How long does a cell cycle take, and how does it differ between cell types?
+- What is interkinesis and why does it occur?
+- What is the evolutionary variation in the Mitosis and Meiosis processes?
+- What are p53’s origins, mechanisms, and functions?
+- What determines the distribution of dynein, kinesins, keratins (and the like), myosin, and actin?
+- Roughly how many distinct organelle types does a typical eukaryotic cell have?
+- What makes an operon repressible (like trp) or inducible (like lac)?
+- Why does the operator sit between the promoter and the genes, and what happens when it mutates?
+- Why are Euchromatin and Heterochromatin named that way?
+- What other chain-terminating nucleotides exist (for example AZT), and how are they used?
+- What do the stages of DNA repair, the cell cycle, and clinical diagnostics have in common?
+- When do MMR, HR, and NER take place respectively?
+- How do organelle numbers vary between cell types (for example mitochondria in muscle)?
+- How does the environment of the nucleus compare to the environment of the cell?
+- What's the difference between a retrovirus and a provirus? Where do they come from?
+- How does the golgi apparatus form?
+- What is the lysosome system?
+- How do long microtubules exert their effects?
+- How do Cyclins and CDKs time the cell cycle?
+- What machinery is present in the nucleolus?
+- How do mitochondria form?
+- What are the most important modifications made by the Golgi Apparatus?
+- How did conjugation evolve?
+- What is an episome, and how is it different from a plasmid?
+- How do microtubules separate chromosomes during cell division?
+- How can autolysis occur?
+- Why is mitochondrial DNA inherited from the mother?
+- How does exocytosis relate to lysosomes?
+- What is happening at the MTOC and where?
+- Why is the nucleus a double membrane?
+- Why can a positive-sense RNA virus's genome be translated directly, like mRNA?
+- Which cells have an apical, lumen-facing surface when polarized?
+- Which DNA repair defects do many cancers carry (for example BRCA in homologous recombination)?
+- How do stem cells relate to the cell cycle?
+- What causes non-disjunction?
+- What controls entry into and exit from G0?
+- What role do the kinetochores play in Meiosis?
+- How does a flagellum move (dynein and the 9 + 2 axoneme)?
+- How can CRISPR screens in cancer cell lines find useful drug combinations?
+- How long does each phase of the cell cycle (G1 through anaphase) last, and what controls the timing?
+- Why is having two copies of each gene (diploidy) an advantage?
+- What makes a recessive allele recessive, and what determines the phenotype?
+- How do Mendel's laws follow from what chromosomes do in meiosis?
+- How often do point mutations occur compared with frameshift mutations?
+- What do directional, stabilizing and disruptive selection do to a population's range of traits?
+- Why are transitions more common than transversions?
+- How are stem cells classified by potency (totipotent, pluripotent, multipotent)?
+- How are the nucleus and nucleolus told apart under the microscope?
+
+## Individual items
+
+- [[20 Atlas Items/cells/cells-2-001 - how-and-where-can-does-sperm-travel|cells-2-001]]
+- [[20 Atlas Items/cells/cells-2-002 - how-is-a-sperm-mature-formed|cells-2-002]]
+- [[20 Atlas Items/cells/cells-2-003 - what-is-the-structure-of-a-virus-and-why-does-it-matter|cells-2-003]]
+- [[20 Atlas Items/cells/cells-2-004 - why-do-microtubules-grow-and-shrink-dynamic-instability-in-eukaryotic-ce|cells-2-004]]
+- [[20 Atlas Items/cells/cells-2-005 - how-do-lysosomes-digest-and-why|cells-2-005]]
+- [[20 Atlas Items/cells/cells-2-006 - what-makes-a-protein-made-for-secretion-characteristics|cells-2-006]]
+- [[20 Atlas Items/cells/cells-2-007 - how-is-the-nuclear-membrane-constructed|cells-2-007]]
+- [[20 Atlas Items/cells/cells-2-008 - how-are-centrioles-formed|cells-2-008]]
+- [[20 Atlas Items/cells/cells-2-009 - which-organelles-and-proteins-sit-within-a-membrane-and-how-does-that-sh|cells-2-009]]
+- [[20 Atlas Items/cells/cells-2-010 - how-do-kinesin-and-dynein-carry-cargo-along-microtubules-and-in-which-di|cells-2-010]]
+- [[20 Atlas Items/cells/cells-2-011 - how-does-an-endosome-decide-where-material-will-be-transported|cells-2-011]]
+- [[20 Atlas Items/cells/cells-2-012 - how-long-does-a-cell-cycle-take-and-how-does-it-differ-between-cell-type|cells-2-012]]
+- [[20 Atlas Items/cells/cells-2-013 - what-is-interkinesis-and-why-does-it-occur|cells-2-013]]
+- [[20 Atlas Items/cells/cells-2-014 - what-is-the-evolutionary-variation-in-the-mitosis-and-meiosis-processes|cells-2-014]]
+- [[20 Atlas Items/cells/cells-2-015 - what-are-p53s-origins-mechanisms-and-functions|cells-2-015]]
+- [[20 Atlas Items/cells/cells-2-016 - what-determines-the-distribution-of-dynein-kinesins-keratins-and-the-lik|cells-2-016]]
+- [[20 Atlas Items/cells/cells-2-017 - roughly-how-many-distinct-organelle-types-does-a-typical-eukaryotic-cell|cells-2-017]]
+- [[20 Atlas Items/cells/cells-2-018 - what-makes-an-operon-repressible-like-trp-or-inducible-like-lac|cells-2-018]]
+- [[20 Atlas Items/cells/cells-2-019 - why-does-the-operator-sit-between-the-promoter-and-the-genes-and-what-ha|cells-2-019]]
+- [[20 Atlas Items/cells/cells-2-020 - why-are-euchromatin-and-heterochromatin-named-that-way|cells-2-020]]
+- [[20 Atlas Items/cells/cells-2-021 - what-other-chain-terminating-nucleotides-exist-for-example-azt-and-how-a|cells-2-021]]
+- [[20 Atlas Items/cells/cells-2-022 - what-do-the-stages-of-dna-repair-the-cell-cycle-and-clinical-diagnostics|cells-2-022]]
+- [[20 Atlas Items/cells/cells-2-023 - when-do-mmr-hr-and-ner-take-place-respectively|cells-2-023]]
+- [[20 Atlas Items/cells/cells-2-024 - how-do-organelle-numbers-vary-between-cell-types-for-example-mitochondri|cells-2-024]]
+- [[20 Atlas Items/cells/cells-2-025 - how-does-the-environment-of-the-nucleus-compare-to-the-environment-of-th|cells-2-025]]
+- [[20 Atlas Items/cells/cells-2-026 - what-s-the-difference-between-a-retrovirus-and-a-provirus-where-do-they-|cells-2-026]]
+- [[20 Atlas Items/cells/cells-2-027 - how-does-the-golgi-apparatus-form|cells-2-027]]
+- [[20 Atlas Items/cells/cells-2-028 - what-is-the-lysosome-system|cells-2-028]]
+- [[20 Atlas Items/cells/cells-2-029 - how-do-long-microtubules-exert-their-effects|cells-2-029]]
+- [[20 Atlas Items/cells/cells-2-030 - how-do-cyclins-and-cdks-time-the-cell-cycle|cells-2-030]]
+- [[20 Atlas Items/cells/cells-2-031 - what-machinery-is-present-in-the-nucleolus|cells-2-031]]
+- [[20 Atlas Items/cells/cells-2-032 - how-do-mitochondria-form|cells-2-032]]
+- [[20 Atlas Items/cells/cells-2-033 - what-are-the-most-important-modifications-made-by-the-golgi-apparatus|cells-2-033]]
+- [[20 Atlas Items/cells/cells-2-034 - how-did-conjugation-evolve|cells-2-034]]
+- [[20 Atlas Items/cells/cells-2-035 - what-is-an-episome-and-how-is-it-different-from-a-plasmid|cells-2-035]]
+- [[20 Atlas Items/cells/cells-2-036 - how-do-microtubules-separate-chromosomes-during-cell-division|cells-2-036]]
+- [[20 Atlas Items/cells/cells-2-037 - how-can-autolysis-occur|cells-2-037]]
+- [[20 Atlas Items/cells/cells-2-038 - why-is-mitochondrial-dna-inherited-from-the-mother|cells-2-038]]
+- [[20 Atlas Items/cells/cells-2-039 - how-does-exocytosis-relate-to-lysosomes|cells-2-039]]
+- [[20 Atlas Items/cells/cells-2-040 - what-is-happening-at-the-mtoc-and-where|cells-2-040]]
+- [[20 Atlas Items/cells/cells-2-041 - why-is-the-nucleus-a-double-membrane|cells-2-041]]
+- [[20 Atlas Items/cells/cells-2-042 - why-can-a-positive-sense-rna-virus-s-genome-be-translated-directly-like-|cells-2-042]]
+- [[20 Atlas Items/cells/cells-2-043 - which-cells-have-an-apical-lumen-facing-surface-when-polarized|cells-2-043]]
+- [[20 Atlas Items/cells/cells-2-044 - which-dna-repair-defects-do-many-cancers-carry-for-example-brca-in-homol|cells-2-044]]
+- [[20 Atlas Items/cells/cells-2-045 - how-do-stem-cells-relate-to-the-cell-cycle|cells-2-045]]
+- [[20 Atlas Items/cells/cells-2-046 - what-causes-non-disjunction|cells-2-046]]
+- [[20 Atlas Items/cells/cells-2-047 - what-controls-entry-into-and-exit-from-g0|cells-2-047]]
+- [[20 Atlas Items/cells/cells-2-048 - what-role-do-the-kinetochores-play-in-meiosis|cells-2-048]]
+- [[20 Atlas Items/cells/cells-2-049 - how-does-a-flagellum-move-dynein-and-the-9-2-axoneme|cells-2-049]]
+- [[20 Atlas Items/cells/cells-2-050 - how-can-crispr-screens-in-cancer-cell-lines-find-useful-drug-combination|cells-2-050]]
+- [[20 Atlas Items/cells/cells-2-051 - how-long-does-each-phase-of-the-cell-cycle-g1-through-anaphase-last-and-|cells-2-051]]
+- [[20 Atlas Items/cells/cells-2-052 - why-is-having-two-copies-of-each-gene-diploidy-an-advantage|cells-2-052]]
+- [[20 Atlas Items/cells/cells-2-053 - what-makes-a-recessive-allele-recessive-and-what-determines-the-phenotyp|cells-2-053]]
+- [[20 Atlas Items/cells/cells-2-054 - how-do-mendel-s-laws-follow-from-what-chromosomes-do-in-meiosis|cells-2-054]]
+- [[20 Atlas Items/cells/cells-2-055 - how-often-do-point-mutations-occur-compared-with-frameshift-mutations|cells-2-055]]
+- [[20 Atlas Items/cells/cells-2-056 - what-do-directional-stabilizing-and-disruptive-selection-do-to-a-populat|cells-2-056]]
+- [[20 Atlas Items/cells/cells-2-057 - why-are-transitions-more-common-than-transversions|cells-2-057]]
+- [[20 Atlas Items/cells/cells-2-058 - how-are-stem-cells-classified-by-potency-totipotent-pluripotent-multipot|cells-2-058]]
+- [[20 Atlas Items/cells/cells-2-059 - how-are-the-nucleus-and-nucleolus-told-apart-under-the-microscope|cells-2-059]]

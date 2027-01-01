@@ -1,0 +1,228 @@
+{
+  "nodes": [
+    {
+      "id": "cardiacoutput",
+      "type": "file",
+      "file": "30 Concepts/physiology/cardiacoutput - cardiac-output-and-the-fick-principle.md",
+      "x": 5400,
+      "y": 1700,
+      "width": 360,
+      "height": 170,
+      "color": "#f0a6d8"
+    },
+    {
+      "id": "frankstarling",
+      "type": "file",
+      "file": "30 Concepts/physiology/frankstarling - frankstarling-law.md",
+      "x": 5820,
+      "y": 1700,
+      "width": 360,
+      "height": 170,
+      "color": "#f0a6d8"
+    },
+    {
+      "id": "bp",
+      "type": "file",
+      "file": "30 Concepts/physiology/bp - blood-pressure-and-resistance.md",
+      "x": 6240,
+      "y": 1700,
+      "width": 360,
+      "height": 170,
+      "color": "#f0a6d8"
+    },
+    {
+      "id": "laplace",
+      "type": "file",
+      "file": "30 Concepts/physiology/laplace - law-of-laplace.md",
+      "x": 6660,
+      "y": 1700,
+      "width": 360,
+      "height": 170,
+      "color": "#f0a6d8"
+    },
+    {
+      "id": "starlingforces",
+      "type": "file",
+      "file": "30 Concepts/physiology/starlingforces - starling-forces.md",
+      "x": 5400,
+      "y": 1930,
+      "width": 360,
+      "height": 170,
+      "color": "#f0a6d8"
+    },
+    {
+      "id": "odc",
+      "type": "file",
+      "file": "30 Concepts/physiology/odc - oxygenhaemoglobin-dissociation-curve.md",
+      "x": 5820,
+      "y": 1930,
+      "width": 360,
+      "height": 170,
+      "color": "#f0a6d8"
+    },
+    {
+      "id": "gasexchange",
+      "type": "file",
+      "file": "30 Concepts/physiology/gasexchange - ventilation-and-gas-exchange.md",
+      "x": 6240,
+      "y": 1930,
+      "width": 360,
+      "height": 170,
+      "color": "#f0a6d8"
+    },
+    {
+      "id": "surfactant",
+      "type": "file",
+      "file": "30 Concepts/physiology/surfactant - surfactant.md",
+      "x": 6660,
+      "y": 1930,
+      "width": 360,
+      "height": 170,
+      "color": "#f0a6d8"
+    },
+    {
+      "id": "slidingfilament",
+      "type": "file",
+      "file": "30 Concepts/physiology/slidingfilament - sliding-filaments.md",
+      "x": 5400,
+      "y": 2160,
+      "width": 360,
+      "height": 170,
+      "color": "#f0a6d8"
+    },
+    {
+      "id": "ecc",
+      "type": "file",
+      "file": "30 Concepts/physiology/ecc - excitationcontraction-coupling.md",
+      "x": 5820,
+      "y": 2160,
+      "width": 360,
+      "height": 170,
+      "color": "#f0a6d8"
+    },
+    {
+      "id": "hpa",
+      "type": "file",
+      "file": "30 Concepts/physiology/hpa - hormone-feedback-the-hpa-axis.md",
+      "x": 6240,
+      "y": 2160,
+      "width": 360,
+      "height": 170,
+      "color": "#f0a6d8"
+    },
+    {
+      "id": "thyroid",
+      "type": "file",
+      "file": "30 Concepts/physiology/thyroid - thyroid-hormone.md",
+      "x": 6660,
+      "y": 2160,
+      "width": 360,
+      "height": 170,
+      "color": "#f0a6d8"
+    },
+    {
+      "id": "cycle",
+      "type": "file",
+      "file": "30 Concepts/physiology/cycle - menstrual-cycle.md",
+      "x": 5400,
+      "y": 2390,
+      "width": 360,
+      "height": 170,
+      "color": "#f0a6d8"
+    },
+    {
+      "id": "fertilization",
+      "type": "file",
+      "file": "30 Concepts/physiology/fertilization - fertilization.md",
+      "x": 5820,
+      "y": 2390,
+      "width": 360,
+      "height": 170,
+      "color": "#f0a6d8"
+    },
+    {
+      "id": "baroreflex",
+      "type": "file",
+      "file": "30 Concepts/physiology/baroreflex - baroreceptor-reflex.md",
+      "x": 6240,
+      "y": 2390,
+      "width": 360,
+      "height": 170,
+      "color": "#f0a6d8"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-104",
+      "fromNode": "cardiacoutput",
+      "fromSide": "right",
+      "toNode": "bp",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "sets — Mean arterial pressure = cardiac output × resistance."
+    },
+    {
+      "id": "edge-105",
+      "fromNode": "frankstarling",
+      "fromSide": "right",
+      "toNode": "cardiacoutput",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "sets — More filling gives a bigger stroke volume."
+    },
+    {
+      "id": "edge-106",
+      "fromNode": "laplace",
+      "fromSide": "right",
+      "toNode": "frankstarling",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "limits — A dilated ventricle needs more wall tension for the same pressure."
+    },
+    {
+      "id": "edge-107",
+      "fromNode": "laplace",
+      "fromSide": "right",
+      "toNode": "surfactant",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "explained by — Without surfactant, small alveoli would empty into larger ones."
+    },
+    {
+      "id": "edge-110",
+      "fromNode": "odc",
+      "fromSide": "right",
+      "toNode": "gasexchange",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "loads at — Lungs load oxygen on the plateau; tissues unload on the steep part."
+    },
+    {
+      "id": "edge-111",
+      "fromNode": "slidingfilament",
+      "fromSide": "right",
+      "toNode": "ecc",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "triggered by — Calcium binding to troponin lets myosin reach actin."
+    },
+    {
+      "id": "edge-115",
+      "fromNode": "hpa",
+      "fromSide": "right",
+      "toNode": "thyroid",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "parallel axis — Hypothalamic and pituitary hormones run both axes."
+    },
+    {
+      "id": "edge-117",
+      "fromNode": "cycle",
+      "fromSide": "right",
+      "toNode": "fertilization",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "times — Ovulation releases the egg for fertilization."
+    }
+  ]
+}

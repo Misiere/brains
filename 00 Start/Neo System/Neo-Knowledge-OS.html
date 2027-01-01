@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neo Knowledge OS — one vault, many lenses</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --panel: #121a2e;
+    --panel-2: #0f1628;
+    --panel-3: #0b1326;
+    --ink: #e8eefc;
+    --muted: #a9b9d4;
+    --line: #22304d;
+    --line-2: #2c3d60;
+    --accent: #6ea8fe;
+    --accent-2: #8be0c0;
+    --warn: #f6c177;
+    --bad: #f29a9a;
+    --violet: #c4b5fd;
+    --good: #7ee2b8;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    font-size: 16px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 26px; }
+  header {
+    padding: 38px 0 26px;
+    border-bottom: 1px solid var(--line);
+    background: radial-gradient(1100px 380px at 12% -10%, #17284b 0%, rgba(11,16,32,0) 70%), linear-gradient(180deg, #101a33 0%, #0b1020 100%);
+  }
+  .kicker {
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #9db7e8;
+    margin: 0 0 8px;
+  }
+  h1 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 42px); line-height: 1.12; letter-spacing: -0.01em; }
+  .lede { margin: 0; color: var(--muted); max-width: 1020px; font-size: 16.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 4px 11px; border: 1px solid var(--line-2); border-radius: 999px;
+    color: #d8e5ff; background: rgba(16, 26, 51, .75); font-size: 12.5px; white-space: nowrap;
+  }
+  .chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .chip.good::before { background: var(--good); }
+  .chip.warn::before { background: var(--warn); }
+  .chip.violet::before { background: var(--violet); }
+  main { padding: 26px 0 64px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    margin: 0 0 24px; overflow: hidden;
+  }
+  .card-head {
+    padding: 17px 22px 14px; border-bottom: 1px solid var(--line);
+    background: #101a33; display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+  }
+  .card-head h2 { margin: 0 0 4px; font-size: 20px; line-height: 1.25; }
+  .card-head p { margin: 0; color: var(--muted); font-size: 14px; max-width: 900px; }
+  .card-body { padding: 20px 22px 22px; }
+  .tag {
+    display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; letter-spacing: .02em;
+    border: 1px solid var(--line-2); color: #cfe0ff; background: #0d1730; white-space: nowrap;
+  }
+  .tag.good { border-color: #2f6b4f; color: #d6f7e5; }
+  .tag.warn { border-color: #6b5a2f; color: #f9ebc8; }
+  .tag.bad { border-color: #6b3b3b; color: #ffd9d9; }
+  .tag.violet { border-color: #514485; color: #e6dcff; }
+
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: #0e1830;
+    padding: 14px 16px;
+    border-radius: 0 10px 10px 0;
+    color: #dce8ff;
+    margin: 14px 0 0;
+  }
+  .callout strong { color: #fff; }
+  .callout.warn { border-left-color: var(--warn); background: #1b1a17; color: #f4e7cc; }
+  .callout.good { border-left-color: var(--good); background: #0e1d1b; color: #d9f6ec; }
+
+  .diagram { padding: 14px 14px 8px; background: var(--panel-3); border-bottom: 1px solid var(--line); overflow-x: auto; }
+  .diagram svg { display: block; width: 100%; min-width: 900px; height: auto; }
+  .diagram-note { padding: 0 22px 14px; margin: 0; background: var(--panel-3); color: var(--muted); font-size: 13px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 12px 22px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; background: var(--panel-3); }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  h3 { margin: 0 0 8px; font-size: 16px; line-height: 1.3; }
+  h4 { margin: 14px 0 5px; font-size: 13.5px; color: #d6e2f8; }
+  p { margin: 0 0 10px; }
+  ul, ol { margin: 7px 0 0; padding-left: 21px; }
+  li { margin: 5px 0; color: #d4def1; }
+  li strong { color: #fff; }
+  .small { font-size: 13px; color: var(--muted); }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .tile {
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 15px;
+  }
+  .tile p:last-child, .tile ul:last-child { margin-bottom: 0; }
+  .tile .num {
+    display: inline-flex; width: 23px; height: 23px; border-radius: 7px; align-items: center; justify-content: center;
+    background: #1a2c50; color: #cfe0ff; font-size: 12px; font-weight: 700; margin-right: 7px; vertical-align: 1px;
+  }
+  .lane { border-top: 3px solid var(--accent); }
+  .lane.capture { border-top-color: #8bd5ff; }
+  .lane.canon { border-top-color: var(--good); }
+  .lane.think { border-top-color: var(--violet); }
+  .lane.act { border-top-color: var(--warn); }
+  .lane.run { border-top-color: #ff9b8e; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+  .flow b { color: #eaf1ff; background: #0e1830; border: 1px solid var(--line); border-radius: 7px; padding: 2px 8px; font-weight: 600; }
+  .flow i { font-style: normal; color: #6278a3; }
+
+  .code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px; line-height: 1.55; color: #d6e4ff;
+    background: #0a1224; border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px;
+    overflow-x: auto; white-space: pre; margin: 10px 0 0;
+  }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; color: #cfe0ff; background: #0a1224; border: 1px solid #1c2942; border-radius: 5px; padding: 1px 5px; }
+  .step { display: grid; grid-template-columns: 28px 1fr; gap: 10px; margin: 0 0 13px; }
+  .step:last-child { margin-bottom: 0; }
+  .step .n {
+    width: 26px; height: 26px; border-radius: 50%; background: #1b3159; border: 1px solid #355282;
+    display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #dce9ff; margin-top: 1px;
+  }
+  .step h4 { margin: 0 0 3px; font-size: 14px; color: #fff; }
+  .step p { margin: 0; font-size: 13.5px; color: #c8d5ea; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: #c9d9f5; background: #0e1930; font-weight: 600; font-size: 12.5px; letter-spacing: .02em; position: sticky; top: 0; }
+  td { color: #d5def0; }
+  td.tool { font-weight: 600; color: #f0f5ff; min-width: 150px; }
+  td.verdict { white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  .table-wrap table { min-width: 840px; }
+  .group-row td { background: #101d38; color: #bfd4fb; font-weight: 700; font-size: 12.5px; letter-spacing: .04em; text-transform: uppercase; }
+
+  .timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .phase { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 15px; position: relative; }
+  .phase .week { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-2); margin: 0 0 5px; }
+  .phase h3 { margin-bottom: 6px; }
+  .phase ul { padding-left: 18px; font-size: 13.2px; }
+  .gate { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line-2); font-size: 12.5px; color: #bcd0f1; }
+  .gate strong { color: var(--good); }
+
+  .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .do, .dont { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 15px 16px; }
+  .do { border-color: #2b5947; }
+  .dont { border-color: #5e3b3b; }
+  .do h3 { color: #c9f5e4; }
+  .dont h3 { color: #ffd4d4; }
+  .do li, .dont li { font-size: 13.8px; }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 0; }
+  .pill { font-size: 12px; padding: 3px 9px; border: 1px solid var(--line-2); border-radius: 999px; color: #cbdaf5; background: #0d1730; }
+
+  footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--muted); font-size: 13px; }
+  footer p { max-width: 1050px; }
+  .source-list { columns: 2; column-gap: 28px; margin: 10px 0 0; padding-left: 20px; font-size: 12.5px; }
+  .source-list li { break-inside: avoid; margin: 4px 0; }
+
+  @media (max-width: 980px) {
+    .grid-4, .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 0 16px; }
+    .grid-2, .grid-4, .timeline, .do-dont { grid-template-columns: 1fr; }
+    .card-body { padding: 16px; }
+    .card-head { padding: 15px 16px 12px; }
+    .source-list { columns: 1; }
+  }
+  @media print {
+    body { background: #fff; color: #111; }
+    .card, .tile, .phase, .do, .dont { break-inside: avoid; }
+    .diagram { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">Companion to Neoarchitecture · practical operating plan</p>
+    <h1>Neo Knowledge OS: one vault, many lenses, zero second brains</h1>
+    <p class="lede">A MacBook-first system that keeps Obsidian as the knowledge engine and graph, gives Notion the visual cockpit and commitments, uses NotebookLM as a disposable reading room, and treats local apps, agents, and compute as workers. The links you saved point to the same thing: a beautiful, tactile, local-first workspace that feels like an operating system — not a pile of disconnected apps.</p>
+    <div class="chips">
+      <span class="chip good">Obsidian = knowledge engine</span>
+      <span class="chip warn">Notion = visual cockpit</span>
+      <span class="chip violet">NotebookLM = reading room</span>
+      <span class="chip">Local apps = tools</span>
+      <span class="chip">Compute = disposable</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. The rule -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>The whole design in one rule</h2>
+        <p>Every tool must answer one question: does it hold unique knowledge? If yes, it belongs in the vault or is linked from it. Notion is the cockpit you look at and act from; NotebookLM, local apps, agents, and compute are workers. The cockpit can be as visual and custom as you like, as long as it reads from the canon instead of becoming a second one.</p>
+      </div>
+      <span class="tag good">revised after reading your links</span>
+    </div>
+    <div class="card-body">
+      <div class="grid-3">
+        <div class="tile">
+          <h3><span class="num">1</span>Unique knowledge → Obsidian</h3>
+          <p>Notes, concepts, maps, briefs, source packs, and decisions live as plain Markdown in <code>brains</code>. Indexes, embeddings, graphs, and Notion rows are derived and can be rebuilt.</p>
+        </div>
+        <div class="tile">
+          <h3><span class="num">2</span>Cockpit + commitments → Notion</h3>
+          <p>One “Now” page, Tasks, and a visual graph/dashboard built from synced metadata. Notion can look like an OS, hold custom widgets, and mirror the graph; note bodies, PDFs, and raw sources stay in Obsidian or their canonical location.</p>
+        </div>
+        <div class="tile">
+          <h3><span class="num">3</span>Everything else → tools</h3>
+          <p>Local Mac apps, NotebookLM notebooks, agent sessions, HPC workspaces, and model caches are transient. Their useful output returns to the vault as a draft with provenance.</p>
+        </div>
+      </div>
+      <div class="callout good"><strong>Why nothing is lost:</strong> the vault remains the complete, portable record; Notion is a view that can be rebuilt; every generated or imported thing has a named return path; every remote result has a manifest and hash; every external source keeps its original in <code>99 Provenance</code> or its canonical location (Zotero, SMB, lab storage).</div>
+    </div>
+  </section>
+
+  <!-- 2. Diagram -->
+  <section class="card" id="diagram">
+    <div class="card-head">
+      <div>
+        <h2>System map: capture, canon, thinking, action, execution</h2>
+        <p>Five lanes, one loop. Obsidian sits in the center; Notion is a sidecar; NotebookLM and agents are read-mostly lenses; compute never holds canonical state.</p>
+      </div>
+      <span class="tag">offline SVG</span>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 1160 650" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="diagram-title">Neo Knowledge OS system map</title>
+        <desc id="diagram-desc">Capture sources feed an ingest router and then the Obsidian vault. The vault supplies bounded source packs to NotebookLM and local models, whose drafts return to the vault. Notion mirrors only task and project metadata and links back. A burst dispatcher sends jobs to remote compute and fetches artifacts and manifests back to the vault.</desc>
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#7e97c4"/>
+          </marker>
+          <marker id="arrow-good" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#7ee2b8"/>
+          </marker>
+          <marker id="arrow-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#c4b5fd"/>
+          </marker>
+          <marker id="arrow-warn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#f6c177"/>
+          </marker>
+          <marker id="arrow-run" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff9b8e"/>
+          </marker>
+          <style>
+            .zone { fill: #0c1529; stroke: #22304d; stroke-width: 1.2; }
+            .zlabel { fill: #8fa9d6; font-size: 11px; letter-spacing: 1.6px; font-weight: 700; }
+            .box { fill: #121d36; stroke: #2c3d60; stroke-width: 1.2; rx: 10; }
+            .box-core { fill: #102a25; stroke: #3d8b70; stroke-width: 1.6; rx: 12; }
+            .box-think { fill: #1a1732; stroke: #584a93; stroke-width: 1.2; rx: 10; }
+            .box-act { fill: #2a2215; stroke: #7a5b2a; stroke-width: 1.2; rx: 10; }
+            .box-run { fill: #2a1a19; stroke: #7a4640; stroke-width: 1.2; rx: 10; }
+            .box-capture { fill: #102038; stroke: #2e4e78; stroke-width: 1.2; rx: 10; }
+            .t { fill: #e8eefc; font-size: 13px; font-weight: 650; }
+            .s { fill: #a9b9d4; font-size: 10.5px; }
+            .xs { fill: #8096bd; font-size: 9.5px; }
+            .ln { fill: none; stroke: #7e97c4; stroke-width: 1.55; marker-end: url(#arrow); }
+            .ln-good { fill: none; stroke: #7ee2b8; stroke-width: 1.55; marker-end: url(#arrow-good); }
+            .ln-violet { fill: none; stroke: #c4b5fd; stroke-width: 1.55; marker-end: url(#arrow-violet); stroke-dasharray: 5 4; }
+            .ln-warn { fill: none; stroke: #f6c177; stroke-width: 1.55; marker-end: url(#arrow-warn); stroke-dasharray: 5 4; }
+            .ln-run { fill: none; stroke: #ff9b8e; stroke-width: 1.55; marker-end: url(#arrow-run); }
+            .return { fill: none; stroke: #7ee2b8; stroke-width: 1.35; marker-end: url(#arrow-good); stroke-dasharray: 3 4; }
+          </style>
+        </defs>
+
+        <!-- Lanes -->
+        <rect class="zone" x="18" y="18" width="222" height="404" rx="14"/>
+        <text class="zlabel" x="34" y="42">CAPTURE</text>
+
+        <rect class="zone" x="260" y="18" width="356" height="404" rx="14" style="stroke:#3d8b70"/>
+        <text class="zlabel" x="278" y="42" style="fill:#9edfc9">CANON · OBSIDIAN VAULT</text>
+
+        <rect class="zone" x="636" y="18" width="248" height="404" rx="14" style="stroke:#584a93"/>
+        <text class="zlabel" x="654" y="42" style="fill:#cbbcf7">THINK · LENSES</text>
+
+        <rect class="zone" x="904" y="18" width="238" height="190" rx="14" style="stroke:#7a5b2a"/>
+        <text class="zlabel" x="922" y="42" style="fill:#f3d49d">ACT · NOTION</text>
+
+        <rect class="zone" x="904" y="228" width="238" height="194" rx="14" style="stroke:#7a4640"/>
+        <text class="zlabel" x="922" y="252" style="fill:#ffb7ad">RUN · BURST</text>
+
+        <!-- Capture -->
+        <rect class="box box-capture" x="34" y="58" width="190" height="50"/>
+        <text class="t" x="48" y="79">Web · screenshot · PDF</text>
+        <text class="s" x="48" y="95">clipper → 05 Inbox</text>
+
+        <rect class="box box-capture" x="34" y="120" width="190" height="50"/>
+        <text class="t" x="48" y="141">Voice · lecture audio</text>
+        <text class="s" x="48" y="157">Handy / Buzz → text</text>
+
+        <rect class="box box-capture" x="34" y="182" width="190" height="50"/>
+        <text class="t" x="48" y="203">Papers · citations</text>
+        <text class="s" x="48" y="219">Zotero + PDF</text>
+
+        <rect class="box box-capture" x="34" y="244" width="190" height="50"/>
+        <text class="t" x="48" y="265">Observation · idea</text>
+        <text class="s" x="48" y="281">one note, one thought</text>
+
+        <rect class="box" x="34" y="312" width="190" height="88" style="fill:#0e1a31;stroke:#355282"/>
+        <text class="t" x="48" y="334">Ingest router</text>
+        <text class="s" x="48" y="351">MarkItDown: fast docs</text>
+        <text class="s" x="48" y="366">MinerU: heavy PDF / OCR</text>
+        <text class="xs" x="48" y="384">raw kept · sha256 recorded</text>
+
+        <!-- Vault -->
+        <rect class="box box-core" x="280" y="62" width="316" height="72"/>
+        <text class="t" x="296" y="86" style="font-size:15px">Obsidian Study Atlas · brains</text>
+        <text class="s" x="296" y="104">plain Markdown · git · the only source of truth</text>
+        <text class="xs" x="296" y="121">existing folders stay put; add 05 Inbox + 35 Briefs only</text>
+
+        <rect class="box" x="280" y="150" width="148" height="58" style="fill:#0f1d33"/>
+        <text class="t" x="292" y="172" style="font-size:12px">05 Inbox</text>
+        <text class="s" x="292" y="188" style="font-size:10px">capture, unfiled</text>
+
+        <rect class="box" x="448" y="150" width="148" height="58" style="fill:#0f1d33"/>
+        <text class="t" x="460" y="172" style="font-size:12px">99 Provenance</text>
+        <text class="s" x="460" y="188" style="font-size:10px">originals + manifests</text>
+
+        <rect class="box" x="280" y="222" width="316" height="86" style="fill:#0d1c32"/>
+        <text class="t" x="296" y="246">Study Atlas + Concept notes</text>
+        <text class="s" x="296" y="265">10 Atlas · 20 Atlas Items · 30 Concepts</text>
+        <text class="s" x="296" y="281">40 Maps (Canvas) · 50 Learning Methods</text>
+        <text class="xs" x="296" y="298">source-labeled edges · questions stay questions</text>
+
+        <rect class="box" x="280" y="322" width="148" height="78" style="fill:#0f1d33;stroke:#3d8b70"/>
+        <text class="t" x="292" y="345" style="font-size:12px">35 Briefs</text>
+        <text class="s" x="292" y="361" style="font-size:10px">drafts from AI /</text>
+        <text class="s" x="292" y="376" style="font-size:10px">NotebookLM</text>
+        <text class="xs" x="292" y="391" style="font-size:9px">status + sources</text>
+
+        <rect class="box" x="448" y="322" width="148" height="78" style="fill:#0f1d33;stroke:#3d8b70"/>
+        <text class="t" x="460" y="345" style="font-size:12px">90 Assets</text>
+        <text class="s" x="460" y="361" style="font-size:10px">images · exports</text>
+        <text class="s" x="460" y="376" style="font-size:10px">packs /notebooklm</text>
+        <text class="xs" x="460" y="391" style="font-size:9px">large data = pointer</text>
+
+        <!-- Think -->
+        <rect class="box box-think" x="654" y="62" width="212" height="66"/>
+        <text class="t" x="668" y="84">NotebookLM</text>
+        <text class="s" x="668" y="101">reading room · bounded pack</text>
+        <text class="xs" x="668" y="117">public / non-PHI sources only</text>
+
+        <rect class="box box-think" x="654" y="142" width="212" height="66"/>
+        <text class="t" x="668" y="164">Local models · oMLX</text>
+        <text class="s" x="668" y="181">private summarize, tag, quiz</text>
+        <text class="xs" x="668" y="197">loopback only · no cloud</text>
+
+        <rect class="box box-think" x="654" y="222" width="212" height="66"/>
+        <text class="t" x="668" y="244">Agents + MCP</text>
+        <text class="s" x="668" y="261">vault · Zotero · Notion tasks</text>
+        <text class="xs" x="668" y="277">create draft, never delete</text>
+
+        <rect class="box box-think" x="654" y="302" width="212" height="76"/>
+        <text class="t" x="668" y="324">Study loop (human)</text>
+        <text class="s" x="668" y="341">retrieve → solve → classify error</text>
+        <text class="s" x="668" y="357">→ schedule retrieval</text>
+        <text class="xs" x="668" y="372">the only step that creates mastery</text>
+
+        <!-- Act -->
+        <rect class="box box-act" x="922" y="62" width="202" height="58"/>
+        <text class="t" x="936" y="84">Cockpit · Now + widgets</text>
+        <text class="s" x="936" y="101">projects · next actions · mood</text>
+
+        <rect class="box box-act" x="922" y="130" width="202" height="62"/>
+        <text class="t" x="936" y="152">Graph + Tasks</text>
+        <text class="s" x="936" y="168">synced metadata · vault links</text>
+        <text class="xs" x="936" y="183">reads from canon, not a second canon</text>
+
+        <!-- Compute -->
+        <rect class="box box-run" x="922" y="268" width="202" height="52"/>
+        <text class="t" x="936" y="290">burst.py · SSH · tmux</text>
+        <text class="s" x="936" y="307">job spec → remote job ID</text>
+
+        <rect class="box box-run" x="922" y="334" width="202" height="70"/>
+        <text class="t" x="936" y="356">HPC / lab / cloud</text>
+        <text class="s" x="936" y="372">Slurm scheduler · approved data</text>
+        <text class="s" x="936" y="387">MinerU · training · pipelines</text>
+        <text class="xs" x="936" y="400">never canonical state</text>
+
+        <!-- arrows capture -> vault -->
+        <path class="ln" d="M 226 78 C 250 78, 256 90, 280 96"/>
+        <path class="ln" d="M 226 145 C 250 145, 258 112, 280 104"/>
+        <path class="ln" d="M 226 207 C 250 207, 256 120, 280 110"/>
+        <path class="ln" d="M 226 268 C 252 268, 258 140, 282 134"/>
+
+        <!-- inside vault -->
+        <path class="ln-good" d="M 354 212 L 354 222"/>
+        <path class="ln-good" d="M 504 134 L 504 150"/>
+        <path class="ln-good" d="M 428 180 L 448 180"/>
+
+        <!-- vault to lenses -->
+        <path class="ln-violet" d="M 596 84 C 622 84, 630 92, 654 94"/>
+        <path class="ln-violet" d="M 596 99 C 616 110, 632 165, 654 173"/>
+        <path class="ln-violet" d="M 596 113 C 620 150, 630 248, 654 253"/>
+
+        <!-- return drafts: one zone-level return bus, routed below the boxes -->
+        <path class="return" d="M 760 422 L 760 438 L 354 438 L 354 402"/>
+        <text class="xs" x="430" y="432" style="fill:#9edfc9">drafts + sources</text>
+
+        <!-- vault -> notion: metadata + links only, routed above the lens boxes -->
+        <path class="ln-warn" d="M 596 56 C 690 49, 810 49, 892 54 C 912 57, 920 68, 922 82"/>
+        <text class="xs" x="922" y="55" style="fill:#e8c994">metadata + links only</text>
+
+        <!-- burst loop: job spec out, artifacts + manifest back -->
+        <path class="ln-run" d="M 922 294 L 892 294 L 892 456 L 606 456 L 606 406"/>
+        <text class="xs" x="650" y="450" style="fill:#ffb7ad">job spec + limits</text>
+        <path class="return" d="M 1023 404 L 1023 502 L 520 502 L 520 402"/>
+        <text class="xs" x="550" y="520" style="fill:#9edfc9">artifacts + manifest + logs → verify → 99 Provenance / 90 Assets</text>
+
+        <!-- bottom reminder -->
+        <rect x="18" y="574" width="1124" height="58" rx="12" fill="#0e1830" stroke="#22304d"/>
+        <text class="t" x="36" y="598" style="font-size:12.5px">Three boundaries that keep the system thin</text>
+        <text class="s" x="36" y="617">1 · No PHI, DUA/IRB data, credentials, or SSH details in the vault, repo, NotebookLM, or public cloud.   2 · One task system, not two.   3 · Every remote job is read-only toward the vault until fetched and verified.</text>
+      </svg>
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:#7ee2b8"></i>canonical / return path</span>
+      <span><i class="dot" style="background:#c4b5fd"></i>read-only lens</span>
+      <span><i class="dot" style="background:#f6c177"></i>metadata only</span>
+      <span><i class="dot" style="background:#ff9b8e"></i>execution</span>
+      <span><i class="dot" style="background:#7e97c4"></i>capture</span>
+    </div>
+    <p class="diagram-note">The arrows that matter are the return arrows. Anything without a return path becomes a silo; anything that writes into the vault without provenance becomes a future cleanup project.</p>
+  </section>
+
+  <!-- 3. Five lanes -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>Five lanes, each with exactly one job</h2>
+        <p>Do not ask one app to be capture, storage, thinking, planning, and compute at the same time. That is how the stack becomes complicated.</p>
+      </div>
+      <span class="tag">operating model</span>
+    </div>
+    <div class="card-body">
+      <div class="grid-3" style="margin-bottom:14px">
+        <div class="tile lane capture">
+          <h3>1 · Capture — fast and dumb</h3>
+          <p>One front door: <code>05 Inbox</code>. Nothing is organized at capture time.</p>
+          <ul>
+            <li>Web, screenshot, PDF → clipper / share sheet</li>
+            <li>Quick voice → <strong>Handy</strong></li>
+            <li>Lectures, meetings, long audio → <strong>Buzz</strong></li>
+            <li>Papers and citations → <strong>Zotero</strong></li>
+          </ul>
+          <p class="small" style="margin-top:8px">Rule: if it is not in the inbox, it does not exist yet.</p>
+        </div>
+        <div class="tile lane canon">
+          <h3>2 · Canon — the Obsidian vault</h3>
+          <p><code>brains</code> keeps the existing atlas structure. Add only two folders:</p>
+          <ul>
+            <li><code>05 Inbox/</code> — unfiled captures</li>
+            <li><code>35 Briefs/</code> — AI / reading-room drafts</li>
+          </ul>
+          <p class="small" style="margin-top:8px">Everything else — <code>10 Atlas</code>, <code>30 Concepts</code>, <code>40 Maps</code>, <code>50 Learning Methods</code>, <code>90 Assets</code>, <code>99 Provenance</code> — stays where it is.</p>
+        </div>
+        <div class="tile lane think">
+          <h3>3 · Think — lenses, not homes</h3>
+          <ul>
+            <li><strong>Study loop</strong> is the human thinking method.</li>
+            <li><strong>NotebookLM</strong> is a reading room for a bounded pack.</li>
+            <li><strong>oMLX</strong> handles private drafting and tagging locally.</li>
+            <li><strong>Agents + MCP</strong> read, search, and draft; humans promote.</li>
+          </ul>
+          <p class="small" style="margin-top:8px">Rule: chats and notebooks are not storage. Only the brief returns.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="tile lane act">
+          <h3>4 · Act — Notion as the cockpit</h3>
+          <p>Make Notion the screen you look at: one <strong>Now</strong> page, a <strong>Tasks</strong> database, and optionally a <strong>graph view</strong> built from synced metadata. Every row links back to its vault note. Custom widgets and a dark, cozy layout are fine; note bodies and raw sources stay in Obsidian.</p>
+          <div class="pill-row"><span class="pill">Now page</span><span class="pill">Tasks</span><span class="pill">graph from metadata</span><span class="pill">widgets</span><span class="pill">links to vault</span></div>
+        </div>
+        <div class="tile lane run">
+          <h3>5 · Run — disposable compute</h3>
+          <p>The MacBook holds the job spec and the manifest. Remote machines hold only inputs, scratch, logs, and outputs until they are fetched. Heavy jobs go through Slurm or a launcher — never a login node.</p>
+          <div class="pill-row"><span class="pill">SSH + tmux</span><span class="pill">Slurm / launcher</span><span class="pill">approved targets</span><span class="pill">clean up scratch</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3b. What the links actually show -->
+  <section class="card" id="signals">
+    <div class="card-head">
+      <div>
+        <h2>What your links actually show</h2>
+        <p>I read all 14 Reddit threads and the community plugin page, plus 30 of the 32 repo READMEs. The pattern is consistent, and it changes the emphasis of this plan: you want an operating-system feel — visual, local-first, tactile — with Obsidian as the knowledge engine and Notion as the cockpit you actually enjoy opening.</p>
+      </div>
+      <span class="tag good">read directly</span>
+    </div>
+    <div class="card-body">
+      <div class="grid-2">
+        <div class="tile">
+          <h3>1 · Obsidian as an OS, not just a folder of notes</h3>
+          <p>The plugins thread’s strongest recommendations are <strong>Notebook Navigator</strong> (navigation/home), <strong>Bases</strong> (database views, replacing much of Dataview), <strong>Templater</strong> (fast intake), <strong>Excalidraw</strong> (diagrams), and <strong>Media Extended + SourceLayer Import</strong> (video notes with timestamps).</p>
+          <p class="small"><strong>Start with two installs:</strong> Notebook Navigator + Templater; Bases is already a core plugin. Add Media Extended + SourceLayer only if you study from video. Atlas VTT is a TTRPG virtual tabletop, not a study tool — use it only for games. A 43 GB worldbuilding vault in that thread scales with per-world tags, filename disambiguation, and graph groups; your atlas can use subject tags the same way without changing folders.</p>
+        </div>
+        <div class="tile">
+          <h3>2 · Notion is your cockpit and playground</h3>
+          <p>The graph-in-Notion post is a custom-block page mapped to a Notion database “so everything stays in sync.” That is exactly the right pattern for a cockpit view — as long as the vault remains canon and the Notion graph is derived from synced metadata. Custom blocks are still beta, and the author had not released the code.</p>
+          <p class="small">The Notion mail client is a separate local React + Rust app, still work-in-progress and not released. The Notion Photoshop and cozy music room are custom widgets/novelty — fun as a home-page skin, not as storage. Notion Mail from Notion itself is separate from your vault; don’t make it the inbox for knowledge.</p>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:14px">
+        <div class="tile">
+          <h3>3 · Local-first, tactile Mac tools</h3>
+          <p><strong>LumaRing</strong> is a paid local Mac utility ($10 one-time): drag a file, hold Option, get image/PDF/video actions under the cursor. Good optional tool before ingestion; not a knowledge store. <strong>Gleanash</strong> is an encrypted art-reference scrapbook, but it is Windows-first and Mac only via web app — use Obsidian Canvas or a folder if you need mood boards. <strong>OpenNotes</strong> is iPad-only, and Clip/NX18 are iOS-only, so they are out for a MacBook-only setup.</p>
+          <p class="small">Obsidian 1.16’s new drawing, scanning, Quick Capture, and Voice Capture are mostly mobile features. On the MacBook, keep Handy/Buzz for capture and use the desktop features you actually get.</p>
+        </div>
+        <div class="tile">
+          <h3>4 · Breadth is the point — keep lanes separate</h3>
+          <p>DeepMuse is a visual music synthesizer; PhotoCraft is a Rust image editor; OpenCut is a video editor; Kodama turns Japanese video into Anki cards. None of these are knowledge tools. They are reasons you want a capable MacBook, and they should live in their own project folders with finished outputs linked from the vault.</p>
+          <p class="small">The research repos — MinerU, Paper2Agent, Graphify, oMLX, Buzz, Handy, Kedro, Cromwell, TACC launcher, Basil, lab-chain, Slurm, Jupyter, Pluto — all reinforce the burst layer. Two have no usable README: <code>Misiere/lab-chain</code> and <code>awesome-cli-apps</code>. MoltenVK is deprecated; use KosmicKrisp on Apple Silicon if a Vulkan tool needs it.</p>
+        </div>
+      </div>
+      <div class="callout good" style="margin-top:14px"><strong>What this changes:</strong> Notion gets a bigger role — cockpit, graph view, tasks, and aesthetic home page — while Obsidian stays the complete record. Add two community plugins, not twenty (Bases is already core). LumaRing joins the optional bench. Mobile-only tools move out of the core. Everything else about the canon, reading-room, MCP, and compute boundaries stays the same.</div>
+    </div>
+  </section>
+
+  <!-- 4. Cadence -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>The cadence: ten minutes a day, thirty minutes a week</h2>
+        <p>The system stays usable only if maintenance is short and predictable. If a step takes longer than this, it belongs in a weekly or monthly lane.</p>
+      </div>
+      <span class="tag good">keep it small</span>
+    </div>
+    <div class="card-body">
+      <div class="grid-2">
+        <div>
+          <h3>Daily · 10 minutes</h3>
+          <div class="step">
+            <div class="n">1</div>
+            <div><h4>Capture without organizing</h4><p>Drop web, voice, PDF, or a stray thought into <code>05 Inbox</code>. Do not create a new app or database for it.</p></div>
+          </div>
+          <div class="step">
+            <div class="n">2</div>
+            <div><h4>Triage to one of three places</h4><p>Raw source → <code>99 Provenance</code>; distilled idea → the right atlas/concept note; actionable commitment → Notion task linked to the note. Delete duplicates and noise.</p></div>
+          </div>
+          <div class="step">
+            <div class="n">3</div>
+            <div><h4>Run one study-loop rep</h4><p>Pick one atlas item or City edge. Retrieve first, then check. Log the error type and schedule the next retrieval.</p></div>
+          </div>
+          <div class="step">
+            <div class="n">4</div>
+            <div><h4>Ask at most once, then return the draft</h4><p>If a question needs a source-grounded answer, use NotebookLM or a local model on a bounded pack. Save the useful answer to <code>35 Briefs</code> with sources and <code>status: draft</code>.</p></div>
+          </div>
+          <div class="step">
+            <div class="n">5</div>
+            <div><h4>Commit</h4><p><code>git add -A &amp;&amp; git commit</code> in the vault. A note that is not committed is not yet safe.</p></div>
+          </div>
+        </div>
+        <div>
+          <h3>Weekly · 30 minutes</h3>
+          <div class="step">
+            <div class="n">1</div>
+            <div><h4>Empty the inbox to zero</h4><p>No more than ten unsorted items should survive the week. If an item has been skipped twice, delete it or make it a project.</p></div>
+          </div>
+          <div class="step">
+            <div class="n">2</div>
+            <div><h4>One pack → one brief</h4><p>Export one topic pack for NotebookLM, generate one brief or question set, verify its claims against the sources, and promote only what survives.</p></div>
+          </div>
+          <div class="step">
+            <div class="n">3</div>
+            <div><h4>Reconcile Notion</h4><p>Close done tasks, fix dates, follow broken vault links. If a task exists in both Obsidian and Notion, delete one.</p></div>
+          </div>
+          <div class="step">
+            <div class="n">4</div>
+            <div><h4>Review error logs and mastery</h4><p>Choose next week’s retrieval set from the actual error review notes, not from how much you read.</p></div>
+          </div>
+          <div class="step">
+            <div class="n">5</div>
+            <div><h4>Backup + one experiment</h4><p>Confirm the git remote and backup copy. Timebox at most one optional tool from the bench to a real job; keep it only if it replaces a step.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="callout"><strong>One-in, one-out rule for tools:</strong> before adding a new app, name the existing step it replaces. If it does not replace anything, it becomes a project with its own folder and is not wired into the daily loop.</div>
+    </div>
+  </section>
+
+  <!-- 5. NotebookLM + Notion -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>NotebookLM and Notion without creating two more brains</h2>
+        <p>These are the two biggest leak risks. Both are useful precisely because they are limited: NotebookLM grounds answers in a pack, and Notion tracks commitments. Neither should become a place where knowledge accumulates.</p>
+      </div>
+      <span class="tag violet">two boundaries</span>
+    </div>
+    <div class="card-body">
+      <div class="grid-2">
+        <div>
+          <h3>NotebookLM: a reading room with a return ticket</h3>
+          <ol>
+            <li><strong>Make a pack, not a dump.</strong> Pick 5–20 related notes or PDFs for one topic. Export them to <code>90 Assets/exports/notebooklm/YYYY-MM-DD-topic/</code> with a <code>manifest.json</code> listing vault paths and sha256 hashes.</li>
+            <li><strong>Upload the pack, not the vault.</strong> One notebook per topic or exam block. Do not sync the whole vault or connect an account that can see unrelated notes.</li>
+            <li><strong>Ask for structure, not truth.</strong> Useful prompts: “Build a source map with page/title citations”, “List contradictions between sources”, “Write 15 recall questions with answers and citations”, “Give a one-page brief; mark anything not supported by the sources”.</li>
+            <li><strong>Return only the brief.</strong> Save it to <code>35 Briefs</code> with frontmatter <code>type: brief</code>, <code>status: draft</code>, <code>generator: notebooklm</code>, <code>sources: []</code>. Keep the notebook disposable.</li>
+            <li><strong>Promote by verification.</strong> Check each claim against the original source before copying it into a concept note. Set <code>mastery: unassessed</code> until you can retrieve it without looking.</li>
+          </ol>
+          <pre class="code">---
+type: brief
+status: draft            # draft | verified | promoted | rejected
+generator: notebooklm
+created: 2027-01-01
+sources:
+  - "[[30 Concepts/nephron-park/raas - reninangiotensin-system]]"
+  - "99 Provenance/source.pdf#page=12"
+verification: unreviewed # unreviewed | checked | partially-checked
+---
+
+# Brief: RAAS and blood pressure
+
+## What the sources say
+- Claim … [source title, p. 12]
+
+## Contradictions / gaps
+- …
+
+## Recall questions
+1. …
+</pre>
+          <div class="callout warn" style="margin-top:12px"><strong>Boundary:</strong> NotebookLM is Google cloud. Use it for public papers, course material, and MCAT-level notes only. No patient/study data, DUA/IRB material, credentials, or institutional host details. For private material, use oMLX locally or an approved institutional service.</div>
+        </div>
+        <div>
+          <h3>Notion: the cockpit, not the library</h3>
+          <ol>
+            <li><strong>Keep one task system.</strong> If Notion already runs your tasks, keep it there and do not also run an Obsidian task plugin. The reverse is also fine, but choose one.</li>
+            <li><strong>Build one “Now” page and one Tasks database.</strong> Fields: Task, Status, Due, Project, Vault link, Next action. A Projects database is optional; People and meeting notes are not needed at the start.</li>
+            <li><strong>Add a synced graph view if you want it.</strong> The “rebuilt Obsidian graph inside Notion” post is a custom-block page mapped to a Notion database so the two stay in sync. Treat that as a cockpit view: rows and edges are synced vault metadata, and each node opens the vault note. Custom blocks are still beta, so this is optional, not canon.</li>
+            <li><strong>Link, do not copy.</strong> Each task row carries a vault path or an <code>obsidian://open?vault=brains%202&amp;file=…</code> link. The note holds the content; Notion holds the commitment and the view.</li>
+            <li><strong>Sync metadata one way.</strong> A small script or weekly update pushes task/project and graph metadata from the vault to Notion. Notion → vault happens only when you capture a decision in <code>05 Inbox</code>. Never hand-maintain the same fields in both apps.</li>
+            <li><strong>Make the cockpit yours.</strong> A cozy music/room widget, custom covers, and a dark visual layout are fine on the home page. They are skin and navigation, not storage. Use the graph-in-Notion page or embedded widgets as the fun layer; keep the data underneath clean.</li>
+            <li><strong>Don’t create a second full note store.</strong> Export existing Notion note pages to Markdown/HTML once, keep the archive in <code>99 Provenance/notion-export/</code>, move anything unique into the vault, then let Notion be the cockpit plus commitments.</li>
+          </ol>
+          <div class="code">NOTION COCKPIT                    OBSIDIAN (canon)
+┌─────────────────────────┐       ┌──────────────────────────────┐
+│ Now · Tasks · Graph     │──────▶│ 30 Concepts/.../raas...md    │
+│ widget / music / mood   │ link  │ mechanism, questions, errors │
+│ synced metadata rows    │       │ links, tags, mastery         │
+└─────────────────────────┘       └──────────────────────────────┘
+     view + commitments             full content + provenance</div>
+          <h4>What goes in Notion</h4>
+          <div class="pill-row"><span class="pill">deadlines</span><span class="pill">next actions</span><span class="pill">project status</span><span class="pill">“Now” view</span><span class="pill">graph nodes + edges</span><span class="pill">links</span><span class="pill">widgets / mood</span></div>
+          <h4>What never goes in Notion</h4>
+          <div class="pill-row"><span class="pill">note bodies</span><span class="pill">PDF library</span><span class="pill">AI chats</span><span class="pill">raw data</span><span class="pill">secrets</span></div>
+          <div class="callout good" style="margin-top:12px"><strong>If Notion is currently mostly notes:</strong> export once, move unique notes to the vault, and rebuild Notion as the cockpit. A graph replica is fine as a derived view; two editable copies of the same note is the thing to avoid.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. MCP + compute -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>The wiring: a narrow MCP surface and a one-way compute boundary</h2>
+        <p>MCP is not an architecture. It is a way for an agent to call a few tools. Keep the number of servers and permissions small enough that you can explain the whole thing in one minute.</p>
+      </div>
+      <span class="tag">security + simplicity</span>
+    </div>
+    <div class="card-body">
+      <div class="grid-2">
+        <div>
+          <h3>MCP and agents</h3>
+          <p>Start with three servers, all local and stdio-based. Add a fourth only when a concrete task fails without it.</p>
+          <div class="table-wrap">
+            <table style="min-width:0">
+              <thead><tr><th>Server</th><th>Allowed</th><th>Not allowed</th></tr></thead>
+              <tbody>
+                <tr><td class="tool">Vault</td><td>Read, search, create draft notes in <code>05 Inbox</code> / <code>35 Briefs</code></td><td>Delete, move, overwrite canonical notes, read secrets</td></tr>
+                <tr><td class="tool">Zotero</td><td>Search citations, export metadata, open PDF path</td><td>Bulk rewrite library, upload private PDFs to cloud</td></tr>
+                <tr><td class="tool">Notion</td><td>Read/write task rows and status fields</td><td>Mirror full notes, create extra databases</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>No MCP for SSH.</strong> Remote execution stays in <code>burst.py</code> / CLI, where the job spec, targets, and cost guard are explicit. An agent can write a job spec; it cannot submit implicitly.</li>
+            <li><strong>No MCP for NotebookLM.</strong> Unless a stable official MCP server exists, avoid unofficial scrapers; use a folder pack and copy the brief back.</li>
+            <li><strong>Draft, then promote.</strong> Agent output lands with <code>status: draft</code>, sources, and a diff/proposal for code. A human moves it into canon. This mirrors the gate loop in Neoarchitecture.</li>
+            <li><strong>One chat surface.</strong> Pick Claude/Codex or a local oMLX UI as the daily agent; do not keep histories in allchat, NotebookLM, and three other apps. A conversation is not a note until it is written down.</li>
+            <li><strong>Secrets stay in Keychain.</strong> No tokens in prompts, vault frontmatter, repo config, or NotebookLM notebooks. The MCP config can reference a Keychain-backed helper, never a plaintext key.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Compute burst</h3>
+          <p>The local MacBook is the durable plane. Remote compute is rented time, whether it is a Slurm cluster, a lab workstation, or a temporary cloud VM.</p>
+          <ol>
+            <li><strong>Write a job spec.</strong> Inputs by path/hash, command, environment, expected outputs, target profile, data classification, cost/time cap.</li>
+            <li><strong>Submit through the scheduler or approved profile.</strong> On Slurm use <code>srun</code>/<code>sbatch</code>; on TACC use the launcher for arrays; use login nodes only for orchestration.</li>
+            <li><strong>Keep a tmux session.</strong> Wi-Fi drops should not kill the job. The remote job ID and log path are the only things the MacBook tracks.</li>
+            <li><strong>Fetch artifacts + manifest.</strong> Results, logs, checksums, and the environment record come home. Verify hashes before a note references them.</li>
+            <li><strong>Record provenance, then clean up.</strong> Add a job note or manifest entry under <code>99 Provenance</code>, point the concept/brief at it, and delete or expire remote scratch.</li>
+          </ol>
+          <div class="code">job.yaml (conceptual)
+profile: institutional-hpc
+data: public-or-approved-only
+inputs:
+  - path: "90 Assets/.../source.pdf"
+    sha256: "…"
+command: "mineru ..."
+expected:
+  - "extracted.md"
+  - "figures/"
+outputs:
+  manifest: "99 Provenance/jobs/2027-01-01-mineru/manifest.json"
+limits:
+  cpus: 4
+  time: "00:30:00"</div>
+          <h4>Data zones</h4>
+          <ul>
+            <li><strong>Local MacBook:</strong> notes, public material, de-identified fixtures, code, job specs.</li>
+            <li><strong>Institutional HPC / lab storage:</strong> approved study data under DUA/IRB; raw data stays there, the vault holds pointers and hashes.</li>
+            <li><strong>Temporary cloud / public APIs:</strong> public or synthetic data only, unless written approval says otherwise.</li>
+          </ul>
+          <div class="callout warn"><strong>Never</strong> copy the SSH roster, usernames, IPs, passwords, or access codes from chat into the vault or repo. Keep real targets in <code>~/.ssh/config</code> and Keychain, and use neutral profile names in <code>compute.toml</code>. Treat the roster you pasted here as sensitive.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Tool roster -->
+  <section class="card" id="roster">
+    <div class="card-head">
+      <div>
+        <h2>Tool roster: every link gets a job or a “no”</h2>
+        <p>Verdicts: <strong>Spine</strong> = part of the daily system; <strong>Burst</strong> = useful only for a specific remote or research job; <strong>Bench</strong> = optional, timeboxed; <strong>Separate</strong> = keep as its own project/creative lane; <strong>Skip</strong> = no role in this system.</p>
+      </div>
+      <span class="tag">not a shopping list</span>
+    </div>
+    <div class="card-body">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tool / link</th><th>Verdict</th><th>One job</th><th>Where its output goes / boundary</th></tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><td colspan="4">Spine — adopt or keep</td></tr>
+            <tr><td class="tool">Obsidian Study Atlas <span class="small">(existing vault)</span></td><td class="verdict"><span class="tag good">Spine</span></td><td>Canonical notes, maps, study loop, source of truth.</td><td>Everything canonical; plain Markdown + assets; git-backed.</td></tr>
+            <tr><td class="tool">Notion</td><td class="verdict"><span class="tag good">Spine</span></td><td>Visual cockpit: “Now” page, Tasks, synced graph view, widgets, project status.</td><td>Metadata + links only; no note bodies; one-way from vault; graph is derived.</td></tr>
+            <tr><td class="tool">Obsidian plugins: Notebook Navigator · Templater (+ core Bases)</td><td class="verdict"><span class="tag good">Spine</span></td><td>Make Obsidian feel like an OS: navigation/home, database views, fast intake.</td><td>Two community installs only at first; Bases is already core; keep the Study Atlas City plugin.</td></tr>
+            <tr><td class="tool">NotebookLM</td><td class="verdict"><span class="tag violet">Lens</span></td><td>Grounded Q&amp;A, source maps, question sets on a bounded pack.</td><td>Brief → <code>35 Briefs</code> as draft with citations; no private/PHI data.</td></tr>
+            <tr><td class="tool">Zotero</td><td class="verdict"><span class="tag good">Spine</span></td><td>Citations, PDF library, BibTeX keys.</td><td>PDFs stay in Zotero; notes link by citation key; no duplicate library.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/astral-sh/uv">astral-sh/uv</a></td><td class="verdict"><span class="tag good">Spine</span></td><td>Local Python environments and scripts.</td><td>Control repo / tool envs; lockfiles committed; not for every host.</td></tr>
+            <tr><td class="tool">git</td><td class="verdict"><span class="tag good">Spine</span></td><td>Version the vault and the control repo separately.</td><td>Commits, tags, remote mirror; exclude secrets, PHI, big binaries.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/microsoft/markitdown">microsoft/markitdown</a></td><td class="verdict"><span class="tag good">Spine</span></td><td>Fast document → Markdown for ordinary docs, slides, web pages.</td><td>Extraction → <code>99 Provenance</code>; distilled note in atlas.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/opendatalab/MinerU">opendatalab/MinerU</a></td><td class="verdict"><span class="tag warn">Burst</span></td><td>Heavy PDF / scanned / formula / table extraction to Markdown/JSON.</td><td>Run remotely by default; result + manifest come back; raw PDF stays in Zotero/lab storage.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/cjpais/Handy">cjpais/Handy</a></td><td class="verdict"><span class="tag good">Spine</span></td><td>Quick voice-to-text capture on the MacBook.</td><td>Transcript → <code>05 Inbox</code>; no long recordings.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/chidiwilliams/buzz">chidiwilliams/buzz</a></td><td class="verdict"><span class="tag good">Spine</span></td><td>Long audio/video transcription, offline.</td><td>Transcript → <code>05 Inbox</code>/<code>99 Provenance</code>; audio stays in assets or external storage.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/jundot/omlx">jundot/omlx</a></td><td class="verdict"><span class="tag good">Spine</span></td><td>Local model server for private summarization, tagging, quiz drafting.</td><td>Loopback only; drafts → <code>35 Briefs</code>; no PHI without approval.</td></tr>
+            <tr><td class="tool">MCP <span class="small">(vault, Zotero, Notion tasks)</span></td><td class="verdict"><span class="tag good">Spine</span></td><td>Narrow connector layer for agents.</td><td>Local stdio; draft/create only; no SSH, no NotebookLM scraper, no secrets.</td></tr>
+            <tr><td class="tool">tmux + SSH</td><td class="verdict"><span class="tag good">Spine</span></td><td>Durable remote sessions and job control.</td><td>Aliases in <code>~/.ssh/config</code>; job IDs/logs recorded in manifest.</td></tr>
+            <tr><td class="tool">Samba</td><td class="verdict"><span class="tag warn">Burst</span></td><td>Mount institutional lab storage for approved data.</td><td>Raw data stays on SMB; vault gets pointer + hash only.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/d2lang/d2">d2lang/d2</a></td><td class="verdict"><span class="tag violet">Bench</span></td><td>Diagrams-as-code for polished static figures.</td><td>Use Obsidian Canvas first; export SVG into <code>40 Maps</code>/<code>90 Assets</code>.</td></tr>
+            <tr><td class="tool">LumaRing <span class="small">(macOS, paid)</span></td><td class="verdict"><span class="tag violet">Bench</span></td><td>Local Option-drag file actions: image convert/compress, PDF merge/split/sign, video trim/GIF.</td><td>Optional pre-ingest utility ($10 one-time); outputs stay local; not a knowledge store.</td></tr>
+            <tr><td class="tool">Obsidian: Media Extended + SourceLayer Import</td><td class="verdict"><span class="tag violet">Bench</span></td><td>Watch video inside the vault; link notes to timestamps; import a YouTube idea map.</td><td>Add only if you study from video; notes and timestamps stay in the vault.</td></tr>
+            <tr><td class="tool">Obsidian: Excalidraw · K-plex · Waypoint · Folder Notes</td><td class="verdict"><span class="tag violet">Bench</span></td><td>Diagrams, local graph, folder tables of contents, folder notes.</td><td>Add one at a time when a real note workflow needs it; not required for the base cockpit.</td></tr>
+            <tr><td class="tool">Notion custom block graph <span class="small">(community pattern)</span></td><td class="verdict"><span class="tag violet">Bench</span></td><td>Graph view inside Notion mapped to a synced Notion database.</td><td>Derived cockpit view only; custom blocks are beta; no code release yet; canon stays in Obsidian.</td></tr>
+
+            <tr class="group-row"><td colspan="4">Burst / research bench — wire only for a concrete job</td></tr>
+            <tr><td class="tool"><a href="https://github.com/TACC/launcher">TACC/launcher</a></td><td class="verdict"><span class="tag warn">Burst</span></td><td>Parameter sweeps and job arrays on TACC.</td><td>Job logs/IDs → manifest; never run heavy work on login nodes.</td></tr>
+            <tr><td class="tool">Slurm</td><td class="verdict"><span class="tag warn">Burst</span></td><td>Schedule <code>sbatch</code>/<code>srun</code>/<code>--pty</code> jobs on institutional clusters.</td><td>Use scheduler for compute; login node only for orchestration.</td></tr>
+            <tr><td class="tool">conda</td><td class="verdict"><span class="tag warn">Burst</span></td><td>Reproduce biomedical/HPC environments that expect conda.</td><td>Prefer <code>environment.yml</code> per project; do not make conda the MacBook default over uv.</td></tr>
+            <tr><td class="tool">Docker</td><td class="verdict"><span class="tag warn">Burst</span></td><td>Reproducible containers where the host allows it.</td><td>Not installed now; use on lab/cloud hosts; never assume Docker on Slurm.</td></tr>
+            <tr><td class="tool">Jupyter</td><td class="verdict"><span class="tag warn">Burst</span></td><td>Exploratory analysis notebooks, usually remote.</td><td>Export the report/figure to vault; notebook stays in project repo; port-forward only.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/JuliaPluto/Pluto.jl">JuliaPluto/Pluto.jl</a></td><td class="verdict"><span class="tag warn">Burst</span></td><td>Reactive Julia notebooks for a specific analysis.</td><td>Same as Jupyter: project tool, export conclusions and figures.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/kedro-org/kedro">kedro-org/kedro</a></td><td class="verdict"><span class="tag warn">Burst</span></td><td>Structured data/ML pipelines for Deeprogress-type projects.</td><td>Lives in the project repo; pipeline run manifest → vault.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/broadinstitute/cromwell">broadinstitute/cromwell</a></td><td class="verdict"><span class="tag warn">Burst</span></td><td>Run WDL workflows on HPC/cloud.</td><td>Workflow repo separate; outputs + provenance manifest returned.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/ritua2/Basil">ritua2/Basil</a></td><td class="verdict"><span class="tag violet">Bench</span></td><td>Semi-automatic containerization/deployment for scientific apps.</td><td>Only when a real HPC app needs containerizing; not a daily tool.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/Misiere/lab-chain">Misiere/lab-chain</a></td><td class="verdict"><span class="tag violet">Bench</span></td><td>Experiment with reviewable lab-side proposal/chain bundles.</td><td>Prototype in its own repo; do not assume it is part of Neo’s gate loop.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/Graphify-Labs/graphify">Graphify-Labs/graphify</a></td><td class="verdict"><span class="tag violet">Bench</span></td><td>One-off knowledge graph over a project corpus.</td><td>Output to a scoped <code>graphify-out/</code>; never replace the Study Atlas graph.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/jmiao24/Paper2Agent">jmiao24/Paper2Agent</a></td><td class="verdict"><span class="tag violet">Bench</span></td><td>Turn one paper + its code into an MCP server/agent.</td><td>Project-scoped MCP; no PHI; source paper note links to it.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/steipete/RepoBar">steipete/RepoBar</a></td><td class="verdict"><span class="tag violet">Bench</span></td><td>GitHub issues/PRs/CI in the menu bar.</td><td>UI convenience only; no vault integration.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/ritua2/Basil">Basil</a> + <a href="https://github.com/TACC/launcher">TACC launcher</a> + Slurm</td><td class="verdict"><span class="tag warn">Burst</span></td><td>Containerized app → scheduler → results.</td><td>Use only when a repeatable HPC workload justifies the setup.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/cristaecooks/Translation-Lens-MacOS">cristaecooks/Translation-Lens-MacOS</a></td><td class="verdict"><span class="tag violet">Bench</span></td><td>On-screen reading/translation utility.</td><td>Ad hoc use; capture a note only if it produces knowledge worth keeping.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/babianoo/kodama">babianoo/kodama</a></td><td class="verdict"><span class="tag violet">Bench</span></td><td>Turn Japanese audio/video lines into Anki cards.</td><td>Only if Japanese is a current study goal; source sentence → vault, drill → Anki.</td></tr>
+
+            <tr class="group-row"><td colspan="4">Separate lanes — keep, but outside the knowledge path</td></tr>
+            <tr><td class="tool"><a href="https://github.com/musesum/DeepMuse">musesum/DeepMuse</a></td><td class="verdict"><span class="tag">Separate</span></td><td>Visual music synthesizer for iOS/iPadOS/visionOS and MIDI.</td><td>Creative project, not a note tool. No vault integration.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/storytold/photocraft">storytold/photocraft</a></td><td class="verdict"><span class="tag">Separate</span></td><td>Offline raster/vector image editing.</td><td>Export finished image to project folder; link from vault if relevant.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/storytold/craft-anything">storytold/craft-anything</a></td><td class="verdict"><span class="tag">Separate</span></td><td>Clean-room app/website study and rebuild experiments.</td><td>Own repo; no knowledge-system role.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/OpenCut-app/OpenCut">OpenCut-app/OpenCut</a></td><td class="verdict"><span class="tag">Separate</span></td><td>Video editing; batch rendering when the rewrite matures.</td><td>Project assets stay in its project; final cut linked from vault.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/bstoilov/py3-pinterest">bstoilov/py3-pinterest</a> · <a href="https://github.com/KwhoaKai/Grailed-Scraper">KwhoaKai/Grailed-Scraper</a></td><td class="verdict"><span class="tag">Separate</span></td><td>Data collection for specific scrape projects.</td><td>Isolated env and data dir; respect ToS/rate limits; never mix with vault.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/MangoAutomation/ma-core-public">MangoAutomation/ma-core-public</a></td><td class="verdict"><span class="tag">Separate</span></td><td>Industrial automation / SCADA core.</td><td>Unrelated unless an automation project needs it.</td></tr>
+            <tr><td class="tool">coda-forge-status-monitor</td><td class="verdict"><span class="tag violet">Bench</span></td><td>Status/monitoring utility for a service.</td><td>Ops convenience; no vault integration.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/KhronosGroup/MoltenVK">KhronosGroup/MoltenVK</a></td><td class="verdict"><span class="tag violet">Bench</span></td><td>Vulkan-over-Metal compatibility for apps/games; now deprecated by Khronos.</td><td>Use KosmicKrisp on Apple Silicon if a Vulkan tool needs it; not part of the stack.</td></tr>
+
+            <tr class="group-row"><td colspan="4">Skip for this system</td></tr>
+            <tr><td class="tool"><a href="https://github.com/rileytestut/Clip">rileytestut/Clip</a></td><td class="verdict"><span class="tag bad">Skip</span></td><td>iOS clipboard manager via AltStore.</td><td>No role on a MacBook-only setup.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/p-x9/AppContainer">p-x9/AppContainer</a></td><td class="verdict"><span class="tag bad">Skip</span></td><td>Multiple app environments for iOS debugging.</td><td>Developer library, not a user tool.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/ovity/octotree">ovity/octotree</a></td><td class="verdict"><span class="tag bad">Skip</span></td><td>GitHub file tree in the browser.</td><td>Redundant with local clones and editor.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/msveshnikov/allchat">msveshnikov/allchat</a></td><td class="verdict"><span class="tag bad">Skip</span></td><td>Yet another multi-model chat app.</td><td>Adds another chat silo; use one agent surface instead.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/AhmadHassan-BTed/Turnitout-Humanizer">AhmadHassan-BTed/Turnitout-Humanizer</a></td><td class="verdict"><span class="tag bad">Skip</span></td><td>“AI footprint removal” / humanizer.</td><td>Academic-integrity risk, no knowledge value. Do not put in the workflow.</td></tr>
+            <tr><td class="tool"><a href="https://github.com/agarrharr/awesome-cli-apps">agarrharr/awesome-cli-apps</a></td><td class="verdict"><span class="tag violet">Bench</span></td><td>Discovery list of CLI apps.</td><td>Menu, not a dependency. Install only to replace a named step.</td></tr>
+            <tr><td class="tool"><a href="https://community.obsidian.md/plugins/atlas-vtt">Atlas VTT</a></td><td class="verdict"><span class="tag violet">Bench</span></td><td>Virtual tabletop for TTRPGs inside Obsidian: maps, tokens, fog, dice.</td><td>Only if you run tabletop games; not a study-atlas tool.</td></tr>
+            <tr><td class="tool">Gleanash <span class="small">(local-first art scrapbook)</span></td><td class="verdict"><span class="tag violet">Bench</span></td><td>Encrypted reference/mood-board scrapbook synced P2P across devices.</td><td>Windows-first; Mac only via web app; not a core note tool. Use Canvas if you need visual references.</td></tr>
+            <tr><td class="tool">Notion Mail clone · Notion Photoshop · cozy music room</td><td class="verdict"><span class="tag violet">Bench</span></td><td>Community custom-block experiments and aesthetic widgets.</td><td>Mail clone is WIP/unreleased; Photoshop/room are novelty or home-page skin, not storage.</td></tr>
+            <tr><td class="tool">OpenNotes · NX18/NativePorts · Clip</td><td class="verdict"><span class="tag bad">Skip</span></td><td>iPad note/PDF app, iOS native game port, iOS clipboard.</td><td>Mobile/iPad-only; no role on a MacBook-only setup.</td></tr>
+            <tr><td class="tool">Removed “I no longer use Obsidian Web Clipper” post · <a href="https://github.com/chiezuru/chiezus-rice">chiezus-rice</a></td><td class="verdict"><span class="tag violet">Bench</span></td><td>A removed local/open-source clipper thread and a Linux desktop-rice inspiration.</td><td>Clipper tool cannot be identified (post removed); use Obsidian Web Clipper until a named local alternative is tested. The rice is visual inspiration, not a Mac setup.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:14px"><strong>On the graph-in-Notion and worldbuilding posts:</strong> a graph derived from synced metadata is a legitimate cockpit view; a second editable copy of every note is not. Use tags and filename disambiguation for scale, and keep the full graph plus note bodies in the vault.</div>
+    </div>
+  </section>
+
+  <!-- 8. Rollout -->
+  <section class="card" id="rollout">
+    <div class="card-head">
+      <div>
+        <h2>Four-week rollout, one gate per week</h2>
+        <p>Do not install the whole roster. Each week ends with a test you can pass or fail; if it fails, fix that before adding the next layer.</p>
+      </div>
+      <span class="tag good">benchmark-gated</span>
+    </div>
+    <div class="card-body">
+      <div class="timeline">
+        <div class="phase">
+          <p class="week">Week 1</p>
+          <h3>Freeze the canon</h3>
+          <ul>
+            <li>Create <code>05 Inbox</code> and <code>35 Briefs</code>; add Capture and Brief templates.</li>
+            <li>Init git in the vault; add <code>.gitignore</code> for secrets, caches, huge binaries; connect a private remote.</li>
+            <li>Run a restore test: clone the vault elsewhere and open it.</li>
+            <li>Install two community plugins only: Notebook Navigator and Templater (Bases is already core).</li>
+            <li>Stop creating new Notion notes; note the date.</li>
+          </ul>
+          <div class="gate"><strong>Gate:</strong> capture a PDF, web page, and voice memo into the vault in under 5 minutes, with source and hash recorded; a clean clone restores the vault.</div>
+        </div>
+        <div class="phase">
+          <p class="week">Week 2</p>
+          <h3>One thinking loop</h3>
+          <ul>
+            <li>Export one topic pack; generate one NotebookLM brief and one question set.</li>
+            <li>Run one local oMLX summary on a private note.</li>
+            <li>Do three study-loop reps and log one error review.</li>
+            <li>Promote nothing until a claim is checked against its source.</li>
+          </ul>
+          <div class="gate"><strong>Gate:</strong> the brief lives in <code>35 Briefs</code> with sources and <code>status: draft</code>; one claim has been verified and promoted to a concept note; no notebook is the only copy of anything.</div>
+        </div>
+        <div class="phase">
+          <p class="week">Week 3</p>
+          <h3>Make Notion the cockpit</h3>
+          <ul>
+            <li>Build one “Now” page and one Tasks database with a Vault link field.</li>
+            <li>Optional: add a graph view custom block mapped to a synced metadata database; each node opens its vault note.</li>
+            <li>Export old Notion pages to Markdown; archive in <code>99 Provenance/notion-export</code>.</li>
+            <li>Move unique notes to the vault; delete duplicate trackers. Choose Notion <em>or</em> Obsidian for tasks; not both.</li>
+          </ul>
+          <div class="gate"><strong>Gate:</strong> no task exists in two places; no note body lives in Notion; every task and graph node opens its vault note in one click; the graph can be deleted and rebuilt from metadata.</div>
+        </div>
+        <div class="phase">
+          <p class="week">Week 4</p>
+          <h3>Burst, then stop</h3>
+          <ul>
+            <li>Run one harmless remote job through <code>burst.py</code> / SSH + tmux with a manifest.</li>
+            <li>Test a dropped connection; confirm the job survives and results still fetch.</li>
+            <li>Verify hashes; record the manifest in <code>99 Provenance/jobs</code>; clean remote scratch.</li>
+            <li>Pick at most one bench tool (Graphify, Paper2Agent, d2, Kodama) for a real task.</li>
+          </ul>
+          <div class="gate"><strong>Gate:</strong> a lost local connection does not lose the job; every fetched artifact matches its hash; the remote scratch is gone or expired; the bench tool either replaced a step or was removed.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Do / don't -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>What keeps it from collapsing back into sprawl</h2>
+        <p>Most personal knowledge systems fail from duplication, not from missing features. These are the rules worth defending.</p>
+      </div>
+      <span class="tag warn">failure modes</span>
+    </div>
+    <div class="card-body">
+      <div class="do-dont">
+        <div class="do">
+          <h3>Do</h3>
+          <ul>
+            <li>Keep the vault folder structure you already have; add only the two new folders.</li>
+            <li>Make every generated note a <strong>draft with sources</strong>; promote by human verification.</li>
+            <li>Use NotebookLM for bounded reading-room questions and local oMLX for private material.</li>
+            <li>Keep one task system and one agent chat surface.</li>
+            <li>Let Notion be as visual as you like — Now, graph, widgets, mood — as long as it reads from vault metadata.</li>
+            <li>Version the vault and the control repo separately; back up both.</li>
+            <li>Store raw sources and manifests; let indexes and graphs be rebuilt.</li>
+            <li>Write job specs with data classification, limits, and expected outputs.</li>
+            <li>Use SSH aliases + Keychain for all institutional hosts and shares.</li>
+          </ul>
+        </div>
+        <div class="dont">
+          <h3>Don’t</h3>
+          <ul>
+            <li>Don’t mirror note bodies into Notion or hand-maintain two editable copies of the graph. A synced graph view is fine; a second note store is not.</li>
+            <li>Don’t sync the whole vault into NotebookLM or any cloud notebook.</li>
+            <li>Don’t put PHI, DUA/IRB data, credentials, or SSH details in the vault, repo, NotebookLM, or public cloud.</li>
+            <li>Don’t install five overlapping chat apps, transcription apps, or graph tools.</li>
+            <li>Don’t run heavy extraction, training, or pipeline work on a login node.</li>
+            <li>Don’t keep remote state as the only copy of anything.</li>
+            <li>Don’t let an agent delete, move, or silently overwrite canonical notes.</li>
+            <li>Don’t add a tool that has no named job or no return path.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout good" style="margin-top:14px"><strong>The test for any future tool:</strong> “What unique knowledge does this hold, and where does its output land in the vault?” If the answer is “nowhere”, it is a lens, a worker, or a toy — not part of the knowledge system.</div>
+    </div>
+  </section>
+
+  <!-- 10. Sources -->
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>Inputs behind this plan</h2>
+        <p>Repo descriptions above were checked against their READMEs; the architecture assumes the boundaries described in the attached Neoarchitecture page.</p>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="small">Key repository references used for the roster (not endorsements; check licenses and maintenance before adopting):</p>
+      <ul class="source-list">
+        <li><a href="https://github.com/musesum/DeepMuse">musesum/DeepMuse</a> — visual music synthesizer</li>
+        <li><a href="https://github.com/babianoo/kodama">babianoo/kodama</a> — video-to-Anki Japanese learning</li>
+        <li><a href="https://github.com/Graphify-Labs/graphify">Graphify-Labs/graphify</a> — Claude Code knowledge-graph skill</li>
+        <li><a href="https://github.com/jmiao24/Paper2Agent">jmiao24/Paper2Agent</a> — paper-to-MCP-agent system</li>
+        <li><a href="https://github.com/jundot/omlx">jundot/omlx</a> — local LLM inference for Mac</li>
+        <li><a href="https://github.com/microsoft/markitdown">microsoft/markitdown</a> — document-to-Markdown</li>
+        <li><a href="https://github.com/opendatalab/MinerU">opendatalab/MinerU</a> — complex PDF/OCR extraction</li>
+        <li><a href="https://github.com/rileytestut/Clip">rileytestut/Clip</a> — iOS clipboard manager</li>
+        <li><a href="https://github.com/storytold/photocraft">storytold/photocraft</a> — offline image editor</li>
+        <li><a href="https://github.com/storytold/craft-anything">storytold/craft-anything</a> — clean-room app study engine</li>
+        <li><a href="https://github.com/OpenCut-app/OpenCut">OpenCut-app/OpenCut</a> — open-source video editor</li>
+        <li><a href="https://github.com/ritua2/Basil">ritua2/Basil</a> — scientific app containerization/deployment</li>
+        <li><a href="https://github.com/steipete/RepoBar">steipete/RepoBar</a> — macOS GitHub menu bar app</li>
+        <li><a href="https://github.com/msveshnikov/allchat">msveshnikov/allchat</a> — multi-model chat app</li>
+      </ul>
+      <p class="small" style="margin-top:14px"><strong>Reddit threads read (14):</strong></p>
+      <ul class="source-list">
+        <li><a href="https://www.reddit.com/r/ObsidianMD/comments/1ykpmx2/what_are_your_best_obsidian_plugins_that/">r/ObsidianMD — best plugins that change the app</a></li>
+        <li><a href="https://www.reddit.com/r/ObsidianMD/comments/1ymwhzd/my_vault_world_building/">r/ObsidianMD — 43 GB worldbuilding vault</a></li>
+        <li><a href="https://www.reddit.com/r/ObsidianMD/comments/1yrcm89/obsidian_116_native_ios_and_android_interface/">r/ObsidianMD — Obsidian 1.16 release</a></li>
+        <li><a href="https://www.reddit.com/r/Notion/comments/1ymrirh/rebuilt_obsidian_graph_inside_notion_all_data/">r/Notion — rebuilt Obsidian graph inside Notion</a></li>
+        <li><a href="https://www.reddit.com/r/Notion/comments/1ync289/build_my_own_notion_mail_inspired_mail_client/">r/Notion — Notion Mail-inspired client</a></li>
+        <li><a href="https://www.reddit.com/r/Notion/comments/1ypeasw/i_built_a_working_photoshop_inside_notion/">r/Notion — Photoshop inside Notion</a></li>
+        <li><a href="https://www.reddit.com/r/Notion/comments/1yqjiyq/what_yall_think/">r/Notion — cozy room/music widget</a></li>
+        <li><a href="https://www.reddit.com/r/localfirst/comments/1yivqw1/gleanash_your_personal_reference_scrapbook_across/">r/localfirst — Gleanash art scrapbook</a></li>
+        <li><a href="https://www.reddit.com/r/secondbrain/comments/1ylhyfa/i_no_longer_use_obsidian_web_clipper/">r/secondbrain — local Web Clipper alternative (post removed)</a></li>
+        <li><a href="https://www.reddit.com/r/NoteTaking/comments/1yn6jd8/i_built_a_100_free_opensource_ipad_notes_pdf_app/">r/NoteTaking — OpenNotes iPad app</a></li>
+        <li><a href="https://www.reddit.com/r/SideProject/comments/1yqemcv/lumaring_drag_a_file_hold_option_and_100_local/">r/SideProject — LumaRing local file actions</a></li>
+        <li><a href="https://www.reddit.com/r/NativePortsOniOS/comments/1ymmry1/january_2027/">r/NativePortsOniOS — NX18 January 2027</a></li>
+        <li><a href="https://www.reddit.com/r/hyprland/comments/1ymcczw/i_turned_the_bottom_5_of_my_touchpad_into_a/">r/hyprland — touchpad edge window switcher</a></li>
+        <li><a href="https://www.reddit.com/r/LinuxPorn/comments/1ym6dl4/my_first_rice_what_do_u_think3/">r/LinuxPorn — first rice</a></li>
+        <li><a href="https://community.obsidian.md/plugins/atlas-vtt">Obsidian community — Atlas VTT</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Neo Knowledge OS</strong> · static, offline, no scripts · companion to <em>Neoarchitecture</em>. Built for one durable MacBook plus disposable institutional compute. Keep this page with the architecture diagrams; the next useful artifact is the two folder templates and the pack-export script.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,5 @@
+.DS_Store
+.trash/
+.smart-env/
+.obsidian/workspace*.json
+*.log

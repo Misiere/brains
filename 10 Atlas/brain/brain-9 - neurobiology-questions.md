@@ -1,0 +1,129 @@
+---
+type: atlas-section
+source: study.html#brain-9
+subject: brain
+tags:
+- atlas/subject/brain
+---
+
+# Neurobiology questions
+
+- What drives the activity patterns of the brain's connectome?
+- What are ways to identify a corpus callosum lesion?
+- What are the symptoms of a hemisection of the spinal cord, and what is the name for the syndrome?
+- What are cauda equina syndrome symptoms, and where do they arise from?
+- What is the impact of anterior spinal artery occlusion?
+- What nerve controls the triceps muscle and how?
+- What nerve controls lifting your foot upwards and how?
+- What lobe of the brain experiences damage with Broca’s aphasia?
+- Where exactly is Wernickes’ area?
+- What pro-regenerative effects do BDNF, growth hormone, 1,4-DPCA and retinoic acid have on neurons?
+- How do we separate dreams from memories?
+- How do you change the course of a disease, specifically Alzheimer’s?
+- How can the risk of Alzheimer's be lowered?
+- What would a cure for Alzheimer's require, and what makes a disease 'incurable'?
+- How do brain changes measurable during life (scans, blood tests) connect neurodegenerative pathology to the symptoms seen in clinic?
+- What are the stages from developing Alzheimer's, to detecting it, to symptoms, to living with it?
+- What is Frontotemporal Dementia, and what makes it different from alternative causes of MCI/Dementia?
+- Why is the prevalence of Alzheimer’s disease (AD) and related dementias (ADRD) projected to accelerate over the next 40 years?
+- In what stages does tau typically spread in Alzheimer's disease (Braak I–VI, often grouped as transentorhinal, limbic and neocortical)?
+- Where does tau pathology begin, and how does it advance throughout the neocortex?
+- How can examinations of regional tau deposition using the 18F-MK-6240 tracer improve diagnosis and shed insight into disease progression?
+- What are the remaining challenges in establishing optimal quantification approaches for high-dimensional, spatially-bound 18F-MK-6240 PET imaging data?
+- How can machine-learning approaches enhance the diagnostic accuracy of tau PET imaging?
+- Why is validation of these machine-learning approaches in diverse cohorts necessary to aid generalizability?
+- What does the limited research suggest regarding the dearth of tau PET imaging conducted in diverse ethnic and racial cohorts?
+- Why are findings regarding amyloid-beta (Aβ) PET positivity in non-Hispanic Black adults vs. non-Hispanic White (NHW) participants conflicting between studies like A4 and ARIC?
+- What does current research report regarding Aβ PET positivity in Hispanic adults relative to NHW adults?
+- Why is further validation of tau PET imaging in minority aging (MA) cohorts critical to prevent the worsening of existing health disparities in diagnosis and treatment?
+- How do disparities in SDoH affect the burden of cardiovascular risk factors (CVRFs) in Hispanic adults with Alzheimer’s?
+- What types of CVD lesions (e.g., white matter pathology, perivascular spaces) are associated with higher CVRF burdens?
+- How does CVD act as an independent contributor to cognitive decline, even among individuals with underlying AD pathology?
+- How many years before symptoms can white matter changes be detected in autosomal dominant Alzheimer's?
+- How does acute alcohol intoxication impair the hippocampal mechanism of pattern completion?
+- Why can a single fragmented visual stimulus trigger the late, unintended retrieval of an encoded memory?
+- What is neurolemma?
+- What are neurofibrils?
+- What are Nissl bodies around the nucleus?
+- Where is the axon hillock?
+- What is the endoneurium?
+- What cells wrap around or interact with axons?
+- What cells interact with tau and its phosphorylation?
+- Is retrosynthesis useful for anything regarding Alzheimer's research?
+- What cranial nerve is impacted in bells palsy?
+- How is dopamine affected in Parkinson's?
+- What bedside test helps diagnose myasthenia gravis? What is the first-line medication for essential tremor?
+- What antibody is associated with NMO?
+- If a patient has internuclear ophthalmoplegia, where is their lesion?
+- What genetic mutation is associated with Huntington’s disease, and why?
+- In locked-in syndrome, which part of the brain stem is impacted? What EEG finding is associated with hepatic encephalopathy?
+- What antibody is associated with fasciobrachial dystonic seizures?
+- Where does the VTA project, how, and why?
+- What, in detail, happens at and inside a Synapse?
+- Does a cavum septum pellucidi (a gap between the two leaflets of the septum pellucidum) usually cause symptoms?
+- What properties of gliomas let targeted toxins and radiolabelled tracers work?
+- What happens when one hemisphere loses blood flow, and how do left and right strokes differ?
+- How do a transient ischemic attack and a hemorrhagic stroke differ in cause and symptoms?
+- What can a CT scan or MRI not show?
+- What usually makes a meningioma benign, and can it become malignant?
+
+## Individual items
+
+- [[20 Atlas Items/brain/brain-9-001 - what-drives-the-activity-patterns-of-the-brain-s-connectome|brain-9-001]]
+- [[20 Atlas Items/brain/brain-9-002 - what-are-ways-to-identify-a-corpus-callosum-lesion|brain-9-002]]
+- [[20 Atlas Items/brain/brain-9-003 - what-are-the-symptoms-of-a-hemisection-of-the-spinal-cord-and-what-is-th|brain-9-003]]
+- [[20 Atlas Items/brain/brain-9-004 - what-are-cauda-equina-syndrome-symptoms-and-where-do-they-arise-from|brain-9-004]]
+- [[20 Atlas Items/brain/brain-9-005 - what-is-the-impact-of-anterior-spinal-artery-occlusion|brain-9-005]]
+- [[20 Atlas Items/brain/brain-9-006 - what-nerve-controls-the-triceps-muscle-and-how|brain-9-006]]
+- [[20 Atlas Items/brain/brain-9-007 - what-nerve-controls-lifting-your-foot-upwards-and-how|brain-9-007]]
+- [[20 Atlas Items/brain/brain-9-008 - what-lobe-of-the-brain-experiences-damage-with-brocas-aphasia|brain-9-008]]
+- [[20 Atlas Items/brain/brain-9-009 - where-exactly-is-wernickes-area|brain-9-009]]
+- [[20 Atlas Items/brain/brain-9-010 - what-pro-regenerative-effects-do-bdnf-growth-hormone-1-4-dpca-and-retino|brain-9-010]]
+- [[20 Atlas Items/brain/brain-9-011 - how-do-we-separate-dreams-from-memories|brain-9-011]]
+- [[20 Atlas Items/brain/brain-9-012 - how-do-you-change-the-course-of-a-disease-specifically-alzheimers|brain-9-012]]
+- [[20 Atlas Items/brain/brain-9-013 - how-can-the-risk-of-alzheimer-s-be-lowered|brain-9-013]]
+- [[20 Atlas Items/brain/brain-9-014 - what-would-a-cure-for-alzheimer-s-require-and-what-makes-a-disease-incur|brain-9-014]]
+- [[20 Atlas Items/brain/brain-9-015 - how-do-brain-changes-measurable-during-life-scans-blood-tests-connect-ne|brain-9-015]]
+- [[20 Atlas Items/brain/brain-9-016 - what-are-the-stages-from-developing-alzheimer-s-to-detecting-it-to-sympt|brain-9-016]]
+- [[20 Atlas Items/brain/brain-9-017 - what-is-frontotemporal-dementia-and-what-makes-it-different-from-alterna|brain-9-017]]
+- [[20 Atlas Items/brain/brain-9-018 - why-is-the-prevalence-of-alzheimers-disease-ad-and-related-dementias-adr|brain-9-018]]
+- [[20 Atlas Items/brain/brain-9-019 - in-what-stages-does-tau-typically-spread-in-alzheimer-s-disease-braak-iv|brain-9-019]]
+- [[20 Atlas Items/brain/brain-9-020 - where-does-tau-pathology-begin-and-how-does-it-advance-throughout-the-ne|brain-9-020]]
+- [[20 Atlas Items/brain/brain-9-021 - how-can-examinations-of-regional-tau-deposition-using-the-18f-mk-6240-tr|brain-9-021]]
+- [[20 Atlas Items/brain/brain-9-022 - what-are-the-remaining-challenges-in-establishing-optimal-quantification|brain-9-022]]
+- [[20 Atlas Items/brain/brain-9-023 - how-can-machine-learning-approaches-enhance-the-diagnostic-accuracy-of-t|brain-9-023]]
+- [[20 Atlas Items/brain/brain-9-024 - why-is-validation-of-these-machine-learning-approaches-in-diverse-cohort|brain-9-024]]
+- [[20 Atlas Items/brain/brain-9-025 - what-does-the-limited-research-suggest-regarding-the-dearth-of-tau-pet-i|brain-9-025]]
+- [[20 Atlas Items/brain/brain-9-026 - why-are-findings-regarding-amyloid-beta-a-pet-positivity-in-non-hispanic|brain-9-026]]
+- [[20 Atlas Items/brain/brain-9-027 - what-does-current-research-report-regarding-a-pet-positivity-in-hispanic|brain-9-027]]
+- [[20 Atlas Items/brain/brain-9-028 - why-is-further-validation-of-tau-pet-imaging-in-minority-aging-ma-cohort|brain-9-028]]
+- [[20 Atlas Items/brain/brain-9-029 - how-do-disparities-in-sdoh-affect-the-burden-of-cardiovascular-risk-fact|brain-9-029]]
+- [[20 Atlas Items/brain/brain-9-030 - what-types-of-cvd-lesions-e-g-white-matter-pathology-perivascular-spaces|brain-9-030]]
+- [[20 Atlas Items/brain/brain-9-031 - how-does-cvd-act-as-an-independent-contributor-to-cognitive-decline-even|brain-9-031]]
+- [[20 Atlas Items/brain/brain-9-032 - how-many-years-before-symptoms-can-white-matter-changes-be-detected-in-a|brain-9-032]]
+- [[20 Atlas Items/brain/brain-9-033 - how-does-acute-alcohol-intoxication-impair-the-hippocampal-mechanism-of-|brain-9-033]]
+- [[20 Atlas Items/brain/brain-9-034 - why-can-a-single-fragmented-visual-stimulus-trigger-the-late-unintended-|brain-9-034]]
+- [[20 Atlas Items/brain/brain-9-035 - what-is-neurolemma|brain-9-035]]
+- [[20 Atlas Items/brain/brain-9-036 - what-are-neurofibrils|brain-9-036]]
+- [[20 Atlas Items/brain/brain-9-037 - what-are-nissl-bodies-around-the-nucleus|brain-9-037]]
+- [[20 Atlas Items/brain/brain-9-038 - where-is-the-axon-hillock|brain-9-038]]
+- [[20 Atlas Items/brain/brain-9-039 - what-is-the-endoneurium|brain-9-039]]
+- [[20 Atlas Items/brain/brain-9-040 - what-cells-wrap-around-or-interact-with-axons|brain-9-040]]
+- [[20 Atlas Items/brain/brain-9-041 - what-cells-interact-with-tau-and-its-phosphorylation|brain-9-041]]
+- [[20 Atlas Items/brain/brain-9-042 - is-retrosynthesis-useful-for-anything-regarding-alzheimer-s-research|brain-9-042]]
+- [[20 Atlas Items/brain/brain-9-043 - what-cranial-nerve-is-impacted-in-bells-palsy|brain-9-043]]
+- [[20 Atlas Items/brain/brain-9-044 - how-is-dopamine-affected-in-parkinson-s|brain-9-044]]
+- [[20 Atlas Items/brain/brain-9-045 - what-bedside-test-helps-diagnose-myasthenia-gravis-what-is-the-first-lin|brain-9-045]]
+- [[20 Atlas Items/brain/brain-9-046 - what-antibody-is-associated-with-nmo|brain-9-046]]
+- [[20 Atlas Items/brain/brain-9-047 - if-a-patient-has-internuclear-ophthalmoplegia-where-is-their-lesion|brain-9-047]]
+- [[20 Atlas Items/brain/brain-9-048 - what-genetic-mutation-is-associated-with-huntingtons-disease-and-why|brain-9-048]]
+- [[20 Atlas Items/brain/brain-9-049 - in-locked-in-syndrome-which-part-of-the-brain-stem-is-impacted-what-eeg-|brain-9-049]]
+- [[20 Atlas Items/brain/brain-9-050 - what-antibody-is-associated-with-fasciobrachial-dystonic-seizures|brain-9-050]]
+- [[20 Atlas Items/brain/brain-9-051 - where-does-the-vta-project-how-and-why|brain-9-051]]
+- [[20 Atlas Items/brain/brain-9-052 - what-in-detail-happens-at-and-inside-a-synapse|brain-9-052]]
+- [[20 Atlas Items/brain/brain-9-053 - does-a-cavum-septum-pellucidi-a-gap-between-the-two-leaflets-of-the-sept|brain-9-053]]
+- [[20 Atlas Items/brain/brain-9-054 - what-properties-of-gliomas-let-targeted-toxins-and-radiolabelled-tracers|brain-9-054]]
+- [[20 Atlas Items/brain/brain-9-055 - what-happens-when-one-hemisphere-loses-blood-flow-and-how-do-left-and-ri|brain-9-055]]
+- [[20 Atlas Items/brain/brain-9-056 - how-do-a-transient-ischemic-attack-and-a-hemorrhagic-stroke-differ-in-ca|brain-9-056]]
+- [[20 Atlas Items/brain/brain-9-057 - what-can-a-ct-scan-or-mri-not-show|brain-9-057]]
+- [[20 Atlas Items/brain/brain-9-058 - what-usually-makes-a-meningioma-benign-and-can-it-become-malignant|brain-9-058]]

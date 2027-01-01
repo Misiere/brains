@@ -1,0 +1,198 @@
+{
+  "nodes": [
+    {
+      "id": "innate",
+      "type": "file",
+      "file": "30 Concepts/immunity-and-blood/innate - innate-immunity-and-inflammation.md",
+      "x": 3600,
+      "y": 1700,
+      "width": 360,
+      "height": 170,
+      "color": "#f19c9c"
+    },
+    {
+      "id": "complement",
+      "type": "file",
+      "file": "30 Concepts/immunity-and-blood/complement - complement.md",
+      "x": 4020,
+      "y": 1700,
+      "width": 360,
+      "height": 170,
+      "color": "#f19c9c"
+    },
+    {
+      "id": "antibody",
+      "type": "file",
+      "file": "30 Concepts/immunity-and-blood/antibody - antibodies.md",
+      "x": 4440,
+      "y": 1700,
+      "width": 360,
+      "height": 170,
+      "color": "#f19c9c"
+    },
+    {
+      "id": "clonal",
+      "type": "file",
+      "file": "30 Concepts/immunity-and-blood/clonal - clonal-selection.md",
+      "x": 4860,
+      "y": 1700,
+      "width": 360,
+      "height": 170,
+      "color": "#f19c9c"
+    },
+    {
+      "id": "mhc",
+      "type": "file",
+      "file": "30 Concepts/immunity-and-blood/mhc - mhc-and-t-cell-recognition.md",
+      "x": 3600,
+      "y": 1930,
+      "width": 360,
+      "height": 170,
+      "color": "#f19c9c"
+    },
+    {
+      "id": "cytokines",
+      "type": "file",
+      "file": "30 Concepts/immunity-and-blood/cytokines - cytokines-and-t-helper-cells.md",
+      "x": 4020,
+      "y": 1930,
+      "width": 360,
+      "height": 170,
+      "color": "#f19c9c"
+    },
+    {
+      "id": "vaccine",
+      "type": "file",
+      "file": "30 Concepts/immunity-and-blood/vaccine - vaccination-and-memory.md",
+      "x": 4440,
+      "y": 1930,
+      "width": 360,
+      "height": 170,
+      "color": "#f19c9c"
+    },
+    {
+      "id": "coag",
+      "type": "file",
+      "file": "30 Concepts/immunity-and-blood/coag - haemostasis-and-coagulation.md",
+      "x": 4860,
+      "y": 1930,
+      "width": 360,
+      "height": 170,
+      "color": "#f19c9c"
+    },
+    {
+      "id": "abo",
+      "type": "file",
+      "file": "30 Concepts/immunity-and-blood/abo - abo-blood-groups.md",
+      "x": 3600,
+      "y": 2160,
+      "width": 360,
+      "height": 170,
+      "color": "#f19c9c"
+    },
+    {
+      "id": "hematopoiesis",
+      "type": "file",
+      "file": "30 Concepts/immunity-and-blood/hematopoiesis - blood-cell-formation.md",
+      "x": 4020,
+      "y": 2160,
+      "width": 360,
+      "height": 170,
+      "color": "#f19c9c"
+    },
+    {
+      "id": "microglia",
+      "type": "file",
+      "file": "30 Concepts/immunity-and-blood/microglia - microglia-and-neuroinflammation.md",
+      "x": 4440,
+      "y": 2160,
+      "width": 360,
+      "height": 170,
+      "color": "#f19c9c"
+    },
+    {
+      "id": "mg",
+      "type": "file",
+      "file": "30 Concepts/immunity-and-blood/mg - myasthenia-gravis.md",
+      "x": 4860,
+      "y": 2160,
+      "width": 360,
+      "height": 170,
+      "color": "#f19c9c"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-90",
+      "fromNode": "innate",
+      "fromSide": "right",
+      "toNode": "complement",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "activates — Microbial surfaces trigger the complement cascade."
+    },
+    {
+      "id": "edge-91",
+      "fromNode": "innate",
+      "fromSide": "right",
+      "toNode": "cytokines",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "releases — Activated macrophages release IL-1, IL-6 and TNF."
+    },
+    {
+      "id": "edge-92",
+      "fromNode": "clonal",
+      "fromSide": "right",
+      "toNode": "antibody",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "explains — Each B-cell clone makes one antibody specificity."
+    },
+    {
+      "id": "edge-93",
+      "fromNode": "mhc",
+      "fromSide": "right",
+      "toNode": "cytokines",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "directs — Helper T cells activated via MHC II choose a cytokine programme."
+    },
+    {
+      "id": "edge-94",
+      "fromNode": "antibody",
+      "fromSide": "right",
+      "toNode": "vaccine",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "basis of — Memory B cells produce faster, better antibodies on re-exposure."
+    },
+    {
+      "id": "edge-95",
+      "fromNode": "clonal",
+      "fromSide": "right",
+      "toNode": "vaccine",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "explains — Vaccines expand the matching clones ahead of infection."
+    },
+    {
+      "id": "edge-96",
+      "fromNode": "hematopoiesis",
+      "fromSide": "right",
+      "toNode": "antibody",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "produces — Bone-marrow stem cells give rise to B cells."
+    },
+    {
+      "id": "edge-97",
+      "fromNode": "abo",
+      "fromSide": "right",
+      "toNode": "antibody",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "targeted by — Natural anti-A and anti-B antibodies attack mismatched red cells."
+    }
+  ]
+}
